@@ -1,5 +1,10 @@
 import OMAReductions.R_oeis_a399669_R1
 
+open OMA.S_oeis_a399669 OMA.R_oeis_a399669_R1 in
+theorem OMA.k (n p : ℕ) (h : p.Prime ∧ p < 2 * n ∧ ¬ (2 * n - p).Prime ∧ (2 * n + 2 - p).Prime := by refine ⟨by norm_num, by omega, by norm_num, by norm_num⟩) :
+    ∃ p : ℕ, p.Prime ∧ p < 2 * n ∧ ¬ (2 * n - p).Prime ∧ (2 * n + 2 - p).Prime := ⟨p, h⟩
+
+
 namespace OMA.A399669Certificate
 
 private def Claim (n : ℕ) : Prop :=
@@ -9,290 +14,86 @@ private def Claim (n : ℕ) : Prop :=
 private theorem block106 (n : ℕ) (hl : 106 ≤ n) (hu : n ≤ 125) :
     Claim n := by
   interval_cases n
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨23, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨37, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 23, OMA.k _ 11, OMA.k _ 13, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 7, OMA.k _ 37, OMA.k _ 11, OMA.k _ 13]
 
 private theorem block126 (n : ℕ) (hl : 126 ≤ n) (hu : n ≤ 145) :
     Claim n := by
   interval_cases n
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨67, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 67, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 7, OMA.k _ 13, OMA.k _ 11]
 
 private theorem block146 (n : ℕ) (hl : 146 ≤ n) (hu : n ≤ 165) :
     Claim n := by
   interval_cases n
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨79, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨31, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨109, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 13, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 79, OMA.k _ 11, OMA.k _ 13,
+    OMA.k _ 31, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 19, OMA.k _ 11, OMA.k _ 13, OMA.k _ 109]
 
 private theorem block166 (n : ℕ) (hl : 166 ≤ n) (hu : n ≤ 185) :
     Claim n := by
   interval_cases n
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨29, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨31, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 29, OMA.k _ 11,
+    OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 31, OMA.k _ 3, OMA.k _ 5]
 
 private theorem block186 (n : ℕ) (hl : 186 ≤ n) (hu : n ≤ 205) :
     Claim n := by
   interval_cases n
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 19, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 7, OMA.k _ 13, OMA.k _ 3]
 
 private theorem block206 (n : ℕ) (hl : 206 ≤ n) (hu : n ≤ 225) :
     Claim n := by
   interval_cases n
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨17, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨31, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 5, OMA.k _ 7, OMA.k _ 17, OMA.k _ 11, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7,
+    OMA.k _ 19, OMA.k _ 11, OMA.k _ 13, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 31, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3]
 
 private theorem block226 (n : ℕ) (hl : 226 ≤ n) (hu : n ≤ 245) :
     Claim n := by
   interval_cases n
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨31, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 5, OMA.k _ 7, OMA.k _ 19, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7,
+    OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 19, OMA.k _ 11, OMA.k _ 13, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 31, OMA.k _ 3, OMA.k _ 5]
 
 private theorem block246 (n : ℕ) (hl : 246 ≤ n) (hu : n ≤ 265) :
     Claim n := by
   interval_cases n
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨31, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 13, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 19, OMA.k _ 11, OMA.k _ 13, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 7, OMA.k _ 31, OMA.k _ 11]
 
 private theorem block266 (n : ℕ) (hl : 266 ≤ n) (hu : n ≤ 285) :
     Claim n := by
   interval_cases n
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨37, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨17, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨43, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨47, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 13, OMA.k _ 37, OMA.k _ 17, OMA.k _ 19, OMA.k _ 43, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 47, OMA.k _ 11, OMA.k _ 3, OMA.k _ 5,
+    OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3]
 
 private theorem block286 (n : ℕ) (hl : 286 ≤ n) (hu : n ≤ 305) :
     Claim n := by
   interval_cases n
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨31, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨17, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨31, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 5, OMA.k _ 7, OMA.k _ 31, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 17,
+    OMA.k _ 11, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 7, OMA.k _ 31, OMA.k _ 3, OMA.k _ 5]
 
 private theorem block306 (n : ℕ) (hl : 306 ≤ n) (hu : n ≤ 325) :
     Claim n := by
   interval_cases n
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨23, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 13, OMA.k _ 11,
+    OMA.k _ 13, OMA.k _ 19, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 23, OMA.k _ 11, OMA.k _ 3,
+    OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5]
 
 private theorem block326 (n : ℕ) (hl : 326 ≤ n) (hu : n ≤ 345) :
     Claim n := by
   interval_cases n
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨37, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨11, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨13, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨43, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨3, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨5, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨7, by norm_num, by omega, by norm_num, by norm_num⟩
-  · exact ⟨19, by norm_num, by omega, by norm_num, by norm_num⟩
+  exacts [OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 37,
+    OMA.k _ 11, OMA.k _ 13, OMA.k _ 43, OMA.k _ 3, OMA.k _ 5, OMA.k _ 3, OMA.k _ 5, OMA.k _ 7,
+    OMA.k _ 3, OMA.k _ 5, OMA.k _ 7, OMA.k _ 19]
 
 theorem solve : OMA.R_oeis_a399669_R1.H1 := by
   intro n hn hlo
