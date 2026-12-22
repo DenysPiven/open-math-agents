@@ -1,6 +1,11 @@
 import OMAReductions.R_oeis_a325142_R1_H2_R1_H2_R1
 import Mathlib
 
+open  OMA.R_oeis_a325142_R1_H2_R1_H2_R1 in
+theorem OMA.k (n k : ℕ) (h : (n - k).Prime ∧ (n + k).Prime := by refine ⟨?_, ?_⟩ <;> norm_num) :
+    ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime := ⟨k, h⟩
+
+
 namespace OMA.Sol_oeis_a325142_R1_H2_R1_H2_R1_H2
 
 set_option maxRecDepth 100000 in
@@ -9,3036 +14,418 @@ theorem C3001 : ∀ n : ℕ, 3001 ≤ n → n ≤ 3500 → 2 ≤ n →
     ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime := by
   intro n h1 h2 x0
   interval_cases n
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨165, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨56, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨132, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨121, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨130, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨114, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨129, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨210, ?_, ?_⟩ <;> norm_num
-  · refine ⟨159, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨70, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨49, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨123, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨106, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96, ?_, ?_⟩ <;> norm_num
-  · refine ⟨189, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨153, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨141, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨49, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨56, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨49, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨171, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
+  exacts [OMA.k _ 0, OMA.k _ 39, OMA.k _ 34, OMA.k _ 33, OMA.k _ 6, OMA.k _ 5, OMA.k _ 54,
+    OMA.k _ 81, OMA.k _ 10, OMA.k _ 9, OMA.k _ 0, OMA.k _ 11, OMA.k _ 96, OMA.k _ 75, OMA.k _ 4,
+    OMA.k _ 45, OMA.k _ 6, OMA.k _ 19, OMA.k _ 0, OMA.k _ 21, OMA.k _ 2, OMA.k _ 165, OMA.k _ 0,
+    OMA.k _ 13, OMA.k _ 24, OMA.k _ 15, OMA.k _ 56, OMA.k _ 9, OMA.k _ 60, OMA.k _ 7, OMA.k _ 30,
+    OMA.k _ 9, OMA.k _ 34, OMA.k _ 15, OMA.k _ 132, OMA.k _ 13, OMA.k _ 0, OMA.k _ 81, OMA.k _ 2,
+    OMA.k _ 21, OMA.k _ 0, OMA.k _ 19, OMA.k _ 6, OMA.k _ 45, OMA.k _ 4, OMA.k _ 75, OMA.k _ 36,
+    OMA.k _ 121, OMA.k _ 0, OMA.k _ 39, OMA.k _ 10, OMA.k _ 15, OMA.k _ 30, OMA.k _ 13, OMA.k _ 6,
+    OMA.k _ 33, OMA.k _ 130, OMA.k _ 9, OMA.k _ 60, OMA.k _ 19, OMA.k _ 0, OMA.k _ 21, OMA.k _ 26,
+    OMA.k _ 3, OMA.k _ 24, OMA.k _ 17, OMA.k _ 0, OMA.k _ 69, OMA.k _ 20, OMA.k _ 9, OMA.k _ 48,
+    OMA.k _ 11, OMA.k _ 6, OMA.k _ 63, OMA.k _ 8, OMA.k _ 105, OMA.k _ 114, OMA.k _ 11, OMA.k _ 0,
+    OMA.k _ 39, OMA.k _ 2, OMA.k _ 81, OMA.k _ 0, OMA.k _ 5, OMA.k _ 24, OMA.k _ 3, OMA.k _ 50,
+    OMA.k _ 21, OMA.k _ 0, OMA.k _ 29, OMA.k _ 30, OMA.k _ 129, OMA.k _ 26, OMA.k _ 15, OMA.k _ 72,
+    OMA.k _ 13, OMA.k _ 210, OMA.k _ 159, OMA.k _ 10, OMA.k _ 21, OMA.k _ 18, OMA.k _ 19,
+    OMA.k _ 66, OMA.k _ 15, OMA.k _ 16, OMA.k _ 57, OMA.k _ 84, OMA.k _ 29, OMA.k _ 0, OMA.k _ 27,
+    OMA.k _ 70, OMA.k _ 51, OMA.k _ 24, OMA.k _ 5, OMA.k _ 6, OMA.k _ 75, OMA.k _ 50, OMA.k _ 51,
+    OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 81, OMA.k _ 14, OMA.k _ 45, OMA.k _ 42, OMA.k _ 37,
+    OMA.k _ 60, OMA.k _ 9, OMA.k _ 8, OMA.k _ 51, OMA.k _ 90, OMA.k _ 49, OMA.k _ 54, OMA.k _ 123,
+    OMA.k _ 46, OMA.k _ 27, OMA.k _ 0, OMA.k _ 29, OMA.k _ 30, OMA.k _ 51, OMA.k _ 22, OMA.k _ 21,
+    OMA.k _ 24, OMA.k _ 23, OMA.k _ 24, OMA.k _ 57, OMA.k _ 106, OMA.k _ 39, OMA.k _ 60,
+    OMA.k _ 13, OMA.k _ 30, OMA.k _ 15, OMA.k _ 16, OMA.k _ 33, OMA.k _ 36, OMA.k _ 35, OMA.k _ 96,
+    OMA.k _ 189, OMA.k _ 22, OMA.k _ 93, OMA.k _ 42, OMA.k _ 25, OMA.k _ 0, OMA.k _ 27, OMA.k _ 2,
+    OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 33, OMA.k _ 50, OMA.k _ 9, OMA.k _ 36,
+    OMA.k _ 7, OMA.k _ 6, OMA.k _ 153, OMA.k _ 10, OMA.k _ 9, OMA.k _ 12, OMA.k _ 11, OMA.k _ 0,
+    OMA.k _ 141, OMA.k _ 20, OMA.k _ 3, OMA.k _ 18, OMA.k _ 5, OMA.k _ 0, OMA.k _ 21, OMA.k _ 2,
+    OMA.k _ 27, OMA.k _ 0, OMA.k _ 11, OMA.k _ 24, OMA.k _ 27, OMA.k _ 8, OMA.k _ 33, OMA.k _ 6,
+    OMA.k _ 11, OMA.k _ 18, OMA.k _ 9, OMA.k _ 20, OMA.k _ 15, OMA.k _ 0, OMA.k _ 13, OMA.k _ 24,
+    OMA.k _ 3, OMA.k _ 44, OMA.k _ 21, OMA.k _ 0, OMA.k _ 7, OMA.k _ 42, OMA.k _ 9, OMA.k _ 4,
+    OMA.k _ 45, OMA.k _ 6, OMA.k _ 13, OMA.k _ 0, OMA.k _ 81, OMA.k _ 2, OMA.k _ 33, OMA.k _ 0,
+    OMA.k _ 31, OMA.k _ 6, OMA.k _ 33, OMA.k _ 4, OMA.k _ 45, OMA.k _ 24, OMA.k _ 25, OMA.k _ 0,
+    OMA.k _ 21, OMA.k _ 22, OMA.k _ 69, OMA.k _ 24, OMA.k _ 17, OMA.k _ 18, OMA.k _ 15, OMA.k _ 16,
+    OMA.k _ 21, OMA.k _ 18, OMA.k _ 11, OMA.k _ 12, OMA.k _ 105, OMA.k _ 14, OMA.k _ 15,
+    OMA.k _ 54, OMA.k _ 25, OMA.k _ 60, OMA.k _ 81, OMA.k _ 58, OMA.k _ 21, OMA.k _ 0, OMA.k _ 1,
+    OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 39,
+    OMA.k _ 10, OMA.k _ 9, OMA.k _ 60, OMA.k _ 7, OMA.k _ 6, OMA.k _ 57, OMA.k _ 46, OMA.k _ 39,
+    OMA.k _ 60, OMA.k _ 49, OMA.k _ 0, OMA.k _ 51, OMA.k _ 56, OMA.k _ 45, OMA.k _ 24, OMA.k _ 23,
+    OMA.k _ 24, OMA.k _ 21, OMA.k _ 20, OMA.k _ 21, OMA.k _ 78, OMA.k _ 25, OMA.k _ 24, OMA.k _ 63,
+    OMA.k _ 14, OMA.k _ 15, OMA.k _ 36, OMA.k _ 31, OMA.k _ 18, OMA.k _ 33, OMA.k _ 32, OMA.k _ 21,
+    OMA.k _ 36, OMA.k _ 35, OMA.k _ 24, OMA.k _ 75, OMA.k _ 26, OMA.k _ 45, OMA.k _ 0, OMA.k _ 1,
+    OMA.k _ 0, OMA.k _ 45, OMA.k _ 4, OMA.k _ 3, OMA.k _ 54, OMA.k _ 7, OMA.k _ 0, OMA.k _ 51,
+    OMA.k _ 10, OMA.k _ 3, OMA.k _ 12, OMA.k _ 11, OMA.k _ 0, OMA.k _ 15, OMA.k _ 8, OMA.k _ 3,
+    OMA.k _ 96, OMA.k _ 5, OMA.k _ 0, OMA.k _ 69, OMA.k _ 2, OMA.k _ 9, OMA.k _ 0, OMA.k _ 5,
+    OMA.k _ 6, OMA.k _ 3, OMA.k _ 4, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 75,
+    OMA.k _ 10, OMA.k _ 27, OMA.k _ 12, OMA.k _ 7, OMA.k _ 6, OMA.k _ 9, OMA.k _ 8, OMA.k _ 21,
+    OMA.k _ 18, OMA.k _ 19, OMA.k _ 0, OMA.k _ 15, OMA.k _ 2, OMA.k _ 15, OMA.k _ 0, OMA.k _ 25,
+    OMA.k _ 42, OMA.k _ 21, OMA.k _ 8, OMA.k _ 9, OMA.k _ 6, OMA.k _ 7, OMA.k _ 36, OMA.k _ 33,
+    OMA.k _ 14, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 105, OMA.k _ 44, OMA.k _ 93,
+    OMA.k _ 6, OMA.k _ 5, OMA.k _ 6, OMA.k _ 21, OMA.k _ 22, OMA.k _ 63, OMA.k _ 0, OMA.k _ 1,
+    OMA.k _ 0, OMA.k _ 15, OMA.k _ 14, OMA.k _ 15, OMA.k _ 30, OMA.k _ 35, OMA.k _ 78, OMA.k _ 9,
+    OMA.k _ 8, OMA.k _ 9, OMA.k _ 24, OMA.k _ 23, OMA.k _ 72, OMA.k _ 27, OMA.k _ 26, OMA.k _ 45,
+    OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 21, OMA.k _ 20, OMA.k _ 63, OMA.k _ 66, OMA.k _ 37,
+    OMA.k _ 36, OMA.k _ 9, OMA.k _ 8, OMA.k _ 57, OMA.k _ 12, OMA.k _ 11, OMA.k _ 30, OMA.k _ 45,
+    OMA.k _ 44, OMA.k _ 63, OMA.k _ 0, OMA.k _ 49, OMA.k _ 48, OMA.k _ 3, OMA.k _ 22, OMA.k _ 21,
+    OMA.k _ 0, OMA.k _ 43, OMA.k _ 42, OMA.k _ 45, OMA.k _ 44, OMA.k _ 45, OMA.k _ 30, OMA.k _ 13,
+    OMA.k _ 48, OMA.k _ 171, OMA.k _ 10, OMA.k _ 33, OMA.k _ 36, OMA.k _ 35, OMA.k _ 36,
+    OMA.k _ 21, OMA.k _ 38, OMA.k _ 39, OMA.k _ 18, OMA.k _ 25, OMA.k _ 0, OMA.k _ 27, OMA.k _ 22,
+    OMA.k _ 63, OMA.k _ 24, OMA.k _ 25, OMA.k _ 78, OMA.k _ 27, OMA.k _ 8, OMA.k _ 69, OMA.k _ 84,
+    OMA.k _ 55, OMA.k _ 12, OMA.k _ 87, OMA.k _ 14, OMA.k _ 15, OMA.k _ 0, OMA.k _ 17, OMA.k _ 18,
+    OMA.k _ 39, OMA.k _ 4, OMA.k _ 63, OMA.k _ 6, OMA.k _ 7, OMA.k _ 0, OMA.k _ 9, OMA.k _ 2,
+    OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 21, OMA.k _ 58, OMA.k _ 39, OMA.k _ 60, OMA.k _ 17, OMA.k _ 42,
+    OMA.k _ 15, OMA.k _ 14, OMA.k _ 21, OMA.k _ 12, OMA.k _ 11, OMA.k _ 18, OMA.k _ 75, OMA.k _ 16,
+    OMA.k _ 15, OMA.k _ 72, OMA.k _ 25, OMA.k _ 24, OMA.k _ 39, OMA.k _ 22, OMA.k _ 21, OMA.k _ 0,
+    OMA.k _ 25, OMA.k _ 24, OMA.k _ 33, OMA.k _ 4, OMA.k _ 33, OMA.k _ 30, OMA.k _ 29, OMA.k _ 0,
+    OMA.k _ 33]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C3501 : ∀ n : ℕ, 3501 ≤ n → n ≤ 4000 → 2 ≤ n → 
     ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime := by
   intro n h1 h2 x0
   interval_cases n
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨117, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨228, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨150, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨114, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨150, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨68, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨82, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨62, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨92, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨162, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨192, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨62, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨52, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
+  exacts [OMA.k _ 10, OMA.k _ 39, OMA.k _ 36, OMA.k _ 13, OMA.k _ 6, OMA.k _ 117, OMA.k _ 40,
+    OMA.k _ 9, OMA.k _ 18, OMA.k _ 19, OMA.k _ 0, OMA.k _ 21, OMA.k _ 14, OMA.k _ 3, OMA.k _ 24,
+    OMA.k _ 17, OMA.k _ 0, OMA.k _ 105, OMA.k _ 8, OMA.k _ 9, OMA.k _ 60, OMA.k _ 5, OMA.k _ 6,
+    OMA.k _ 33, OMA.k _ 8, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2,
+    OMA.k _ 15, OMA.k _ 0, OMA.k _ 5, OMA.k _ 6, OMA.k _ 3, OMA.k _ 4, OMA.k _ 9, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 15, OMA.k _ 4, OMA.k _ 3, OMA.k _ 12, OMA.k _ 13, OMA.k _ 0,
+    OMA.k _ 9, OMA.k _ 8, OMA.k _ 9, OMA.k _ 228, OMA.k _ 5, OMA.k _ 6, OMA.k _ 27, OMA.k _ 16,
+    OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 21, OMA.k _ 20, OMA.k _ 21, OMA.k _ 30,
+    OMA.k _ 7, OMA.k _ 6, OMA.k _ 27, OMA.k _ 26, OMA.k _ 39, OMA.k _ 12, OMA.k _ 11, OMA.k _ 0,
+    OMA.k _ 45, OMA.k _ 34, OMA.k _ 33, OMA.k _ 18, OMA.k _ 5, OMA.k _ 6, OMA.k _ 39, OMA.k _ 38,
+    OMA.k _ 33, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 93, OMA.k _ 28, OMA.k _ 27, OMA.k _ 6,
+    OMA.k _ 5, OMA.k _ 18, OMA.k _ 33, OMA.k _ 32, OMA.k _ 21, OMA.k _ 0, OMA.k _ 13, OMA.k _ 12,
+    OMA.k _ 63, OMA.k _ 16, OMA.k _ 15, OMA.k _ 18, OMA.k _ 7, OMA.k _ 30, OMA.k _ 21, OMA.k _ 10,
+    OMA.k _ 33, OMA.k _ 12, OMA.k _ 25, OMA.k _ 0, OMA.k _ 15, OMA.k _ 28, OMA.k _ 3, OMA.k _ 150,
+    OMA.k _ 5, OMA.k _ 0, OMA.k _ 57, OMA.k _ 2, OMA.k _ 57, OMA.k _ 0, OMA.k _ 5, OMA.k _ 12,
+    OMA.k _ 3, OMA.k _ 38, OMA.k _ 9, OMA.k _ 0, OMA.k _ 7, OMA.k _ 12, OMA.k _ 33, OMA.k _ 4,
+    OMA.k _ 15, OMA.k _ 48, OMA.k _ 7, OMA.k _ 0, OMA.k _ 39, OMA.k _ 10, OMA.k _ 3, OMA.k _ 42,
+    OMA.k _ 23, OMA.k _ 0, OMA.k _ 21, OMA.k _ 32, OMA.k _ 3, OMA.k _ 18, OMA.k _ 29, OMA.k _ 0,
+    OMA.k _ 27, OMA.k _ 14, OMA.k _ 63, OMA.k _ 24, OMA.k _ 11, OMA.k _ 42, OMA.k _ 27, OMA.k _ 8,
+    OMA.k _ 21, OMA.k _ 114, OMA.k _ 17, OMA.k _ 18, OMA.k _ 63, OMA.k _ 14, OMA.k _ 15, OMA.k _ 0,
+    OMA.k _ 17, OMA.k _ 30, OMA.k _ 39, OMA.k _ 46, OMA.k _ 27, OMA.k _ 6, OMA.k _ 7, OMA.k _ 24,
+    OMA.k _ 9, OMA.k _ 32, OMA.k _ 27, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2,
+    OMA.k _ 33, OMA.k _ 0, OMA.k _ 19, OMA.k _ 48, OMA.k _ 21, OMA.k _ 10, OMA.k _ 9, OMA.k _ 150,
+    OMA.k _ 7, OMA.k _ 12, OMA.k _ 15, OMA.k _ 10, OMA.k _ 45, OMA.k _ 12, OMA.k _ 19, OMA.k _ 0,
+    OMA.k _ 69, OMA.k _ 16, OMA.k _ 3, OMA.k _ 24, OMA.k _ 5, OMA.k _ 0, OMA.k _ 21, OMA.k _ 2,
+    OMA.k _ 9, OMA.k _ 0, OMA.k _ 25, OMA.k _ 6, OMA.k _ 147, OMA.k _ 4, OMA.k _ 33, OMA.k _ 90,
+    OMA.k _ 11, OMA.k _ 0, OMA.k _ 9, OMA.k _ 68, OMA.k _ 15, OMA.k _ 54, OMA.k _ 5, OMA.k _ 18,
+    OMA.k _ 45, OMA.k _ 16, OMA.k _ 9, OMA.k _ 0, OMA.k _ 19, OMA.k _ 12, OMA.k _ 45, OMA.k _ 4,
+    OMA.k _ 15, OMA.k _ 54, OMA.k _ 7, OMA.k _ 0, OMA.k _ 51, OMA.k _ 10, OMA.k _ 3, OMA.k _ 30,
+    OMA.k _ 35, OMA.k _ 0, OMA.k _ 33, OMA.k _ 26, OMA.k _ 3, OMA.k _ 60, OMA.k _ 29, OMA.k _ 0,
+    OMA.k _ 21, OMA.k _ 82, OMA.k _ 51, OMA.k _ 24, OMA.k _ 17, OMA.k _ 48, OMA.k _ 75, OMA.k _ 14,
+    OMA.k _ 21, OMA.k _ 30, OMA.k _ 11, OMA.k _ 18, OMA.k _ 51, OMA.k _ 14, OMA.k _ 15, OMA.k _ 78,
+    OMA.k _ 23, OMA.k _ 66, OMA.k _ 39, OMA.k _ 20, OMA.k _ 33, OMA.k _ 0, OMA.k _ 35, OMA.k _ 30,
+    OMA.k _ 3, OMA.k _ 4, OMA.k _ 27, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 9, OMA.k _ 32,
+    OMA.k _ 75, OMA.k _ 6, OMA.k _ 5, OMA.k _ 48, OMA.k _ 57, OMA.k _ 16, OMA.k _ 45, OMA.k _ 0,
+    OMA.k _ 13, OMA.k _ 12, OMA.k _ 15, OMA.k _ 14, OMA.k _ 93, OMA.k _ 18, OMA.k _ 7, OMA.k _ 60,
+    OMA.k _ 9, OMA.k _ 62, OMA.k _ 57, OMA.k _ 12, OMA.k _ 31, OMA.k _ 0, OMA.k _ 27, OMA.k _ 2,
+    OMA.k _ 27, OMA.k _ 0, OMA.k _ 5, OMA.k _ 90, OMA.k _ 3, OMA.k _ 22, OMA.k _ 75, OMA.k _ 0,
+    OMA.k _ 43, OMA.k _ 72, OMA.k _ 27, OMA.k _ 14, OMA.k _ 15, OMA.k _ 12, OMA.k _ 13, OMA.k _ 42,
+    OMA.k _ 9, OMA.k _ 10, OMA.k _ 75, OMA.k _ 18, OMA.k _ 37, OMA.k _ 90, OMA.k _ 15, OMA.k _ 58,
+    OMA.k _ 27, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 27, OMA.k _ 22, OMA.k _ 93, OMA.k _ 6,
+    OMA.k _ 5, OMA.k _ 60, OMA.k _ 33, OMA.k _ 92, OMA.k _ 99, OMA.k _ 0, OMA.k _ 13, OMA.k _ 12,
+    OMA.k _ 15, OMA.k _ 14, OMA.k _ 15, OMA.k _ 42, OMA.k _ 7, OMA.k _ 48, OMA.k _ 9, OMA.k _ 10,
+    OMA.k _ 75, OMA.k _ 66, OMA.k _ 43, OMA.k _ 0, OMA.k _ 15, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 57, OMA.k _ 8, OMA.k _ 33, OMA.k _ 6, OMA.k _ 5, OMA.k _ 162,
+    OMA.k _ 57, OMA.k _ 28, OMA.k _ 15, OMA.k _ 0, OMA.k _ 13, OMA.k _ 12, OMA.k _ 15, OMA.k _ 14,
+    OMA.k _ 21, OMA.k _ 48, OMA.k _ 7, OMA.k _ 18, OMA.k _ 9, OMA.k _ 50, OMA.k _ 147, OMA.k _ 42,
+    OMA.k _ 13, OMA.k _ 0, OMA.k _ 45, OMA.k _ 2, OMA.k _ 27, OMA.k _ 0, OMA.k _ 29, OMA.k _ 6,
+    OMA.k _ 33, OMA.k _ 4, OMA.k _ 33, OMA.k _ 24, OMA.k _ 35, OMA.k _ 0, OMA.k _ 27, OMA.k _ 28,
+    OMA.k _ 15, OMA.k _ 30, OMA.k _ 13, OMA.k _ 48, OMA.k _ 15, OMA.k _ 20, OMA.k _ 9, OMA.k _ 18,
+    OMA.k _ 11, OMA.k _ 192, OMA.k _ 21, OMA.k _ 14, OMA.k _ 15, OMA.k _ 24, OMA.k _ 17, OMA.k _ 0,
+    OMA.k _ 105, OMA.k _ 2, OMA.k _ 21, OMA.k _ 0, OMA.k _ 5, OMA.k _ 6, OMA.k _ 3, OMA.k _ 4,
+    OMA.k _ 27, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 45, OMA.k _ 0,
+    OMA.k _ 5, OMA.k _ 6, OMA.k _ 3, OMA.k _ 4, OMA.k _ 39, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0,
+    OMA.k _ 15, OMA.k _ 10, OMA.k _ 87, OMA.k _ 12, OMA.k _ 7, OMA.k _ 6, OMA.k _ 9, OMA.k _ 8,
+    OMA.k _ 63, OMA.k _ 60, OMA.k _ 25, OMA.k _ 0, OMA.k _ 63, OMA.k _ 2, OMA.k _ 57, OMA.k _ 0,
+    OMA.k _ 19, OMA.k _ 18, OMA.k _ 39, OMA.k _ 62, OMA.k _ 75, OMA.k _ 36, OMA.k _ 35, OMA.k _ 12,
+    OMA.k _ 33, OMA.k _ 10, OMA.k _ 69, OMA.k _ 30, OMA.k _ 29, OMA.k _ 42, OMA.k _ 39, OMA.k _ 40,
+    OMA.k _ 57, OMA.k _ 36, OMA.k _ 23, OMA.k _ 0, OMA.k _ 21, OMA.k _ 38, OMA.k _ 51, OMA.k _ 42,
+    OMA.k _ 29, OMA.k _ 30, OMA.k _ 27, OMA.k _ 28, OMA.k _ 45, OMA.k _ 30, OMA.k _ 11, OMA.k _ 48,
+    OMA.k _ 33, OMA.k _ 38, OMA.k _ 39, OMA.k _ 36, OMA.k _ 17, OMA.k _ 18, OMA.k _ 63, OMA.k _ 20,
+    OMA.k _ 69, OMA.k _ 0, OMA.k _ 23, OMA.k _ 60, OMA.k _ 81, OMA.k _ 26, OMA.k _ 27, OMA.k _ 6,
+    OMA.k _ 7, OMA.k _ 30, OMA.k _ 9, OMA.k _ 52, OMA.k _ 57]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C4001 : ∀ n : ℕ, 4001 ≤ n → n ≤ 4500 → 2 ≤ n → 
     ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime := by
   intro n h1 h2 x0
   interval_cases n
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55, ?_, ?_⟩ <;> norm_num
-  · refine ⟨114, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨174, ?_, ?_⟩ <;> norm_num
-  · refine ⟨41, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨64, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨41, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨56, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨70, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨61, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨123, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨68, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨68, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨110, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46, ?_, ?_⟩ <;> norm_num
-  · refine ⟨123, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨62, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨47, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨111, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨153, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨111, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨85, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨132, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
+  exacts [OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 87, OMA.k _ 0, OMA.k _ 5,
+    OMA.k _ 42, OMA.k _ 3, OMA.k _ 8, OMA.k _ 9, OMA.k _ 0, OMA.k _ 7, OMA.k _ 12, OMA.k _ 3,
+    OMA.k _ 4, OMA.k _ 75, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 105, OMA.k _ 4, OMA.k _ 3,
+    OMA.k _ 24, OMA.k _ 23, OMA.k _ 0, OMA.k _ 21, OMA.k _ 22, OMA.k _ 27, OMA.k _ 18, OMA.k _ 19,
+    OMA.k _ 66, OMA.k _ 15, OMA.k _ 14, OMA.k _ 15, OMA.k _ 36, OMA.k _ 11, OMA.k _ 12, OMA.k _ 33,
+    OMA.k _ 38, OMA.k _ 15, OMA.k _ 30, OMA.k _ 55, OMA.k _ 114, OMA.k _ 27, OMA.k _ 26,
+    OMA.k _ 45, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 39, OMA.k _ 4, OMA.k _ 3, OMA.k _ 36,
+    OMA.k _ 35, OMA.k _ 0, OMA.k _ 69, OMA.k _ 32, OMA.k _ 33, OMA.k _ 12, OMA.k _ 11, OMA.k _ 36,
+    OMA.k _ 15, OMA.k _ 8, OMA.k _ 45, OMA.k _ 60, OMA.k _ 11, OMA.k _ 42, OMA.k _ 21, OMA.k _ 20,
+    OMA.k _ 21, OMA.k _ 0, OMA.k _ 17, OMA.k _ 18, OMA.k _ 3, OMA.k _ 50, OMA.k _ 21, OMA.k _ 0,
+    OMA.k _ 31, OMA.k _ 30, OMA.k _ 9, OMA.k _ 10, OMA.k _ 27, OMA.k _ 6, OMA.k _ 7, OMA.k _ 66,
+    OMA.k _ 39, OMA.k _ 10, OMA.k _ 39, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 45, OMA.k _ 4,
+    OMA.k _ 3, OMA.k _ 174, OMA.k _ 41, OMA.k _ 0, OMA.k _ 27, OMA.k _ 10, OMA.k _ 9, OMA.k _ 24,
+    OMA.k _ 25, OMA.k _ 6, OMA.k _ 27, OMA.k _ 50, OMA.k _ 51, OMA.k _ 18, OMA.k _ 17, OMA.k _ 0,
+    OMA.k _ 21, OMA.k _ 14, OMA.k _ 15, OMA.k _ 24, OMA.k _ 17, OMA.k _ 60, OMA.k _ 39, OMA.k _ 8,
+    OMA.k _ 9, OMA.k _ 108, OMA.k _ 11, OMA.k _ 30, OMA.k _ 33, OMA.k _ 14, OMA.k _ 27, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 21, OMA.k _ 0, OMA.k _ 5, OMA.k _ 24,
+    OMA.k _ 3, OMA.k _ 64, OMA.k _ 39, OMA.k _ 0, OMA.k _ 13, OMA.k _ 12, OMA.k _ 15, OMA.k _ 10,
+    OMA.k _ 15, OMA.k _ 12, OMA.k _ 7, OMA.k _ 54, OMA.k _ 9, OMA.k _ 10, OMA.k _ 51, OMA.k _ 60,
+    OMA.k _ 25, OMA.k _ 0, OMA.k _ 63, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0,
+    OMA.k _ 69, OMA.k _ 50, OMA.k _ 69, OMA.k _ 90, OMA.k _ 37, OMA.k _ 12, OMA.k _ 75, OMA.k _ 10,
+    OMA.k _ 9, OMA.k _ 42, OMA.k _ 31, OMA.k _ 60, OMA.k _ 39, OMA.k _ 44, OMA.k _ 45, OMA.k _ 36,
+    OMA.k _ 43, OMA.k _ 0, OMA.k _ 39, OMA.k _ 22, OMA.k _ 21, OMA.k _ 48, OMA.k _ 29, OMA.k _ 90,
+    OMA.k _ 27, OMA.k _ 26, OMA.k _ 33, OMA.k _ 30, OMA.k _ 29, OMA.k _ 12, OMA.k _ 51, OMA.k _ 38,
+    OMA.k _ 39, OMA.k _ 36, OMA.k _ 17, OMA.k _ 36, OMA.k _ 57, OMA.k _ 20, OMA.k _ 21, OMA.k _ 42,
+    OMA.k _ 41, OMA.k _ 0, OMA.k _ 69, OMA.k _ 26, OMA.k _ 27, OMA.k _ 48, OMA.k _ 5, OMA.k _ 54,
+    OMA.k _ 51, OMA.k _ 8, OMA.k _ 9, OMA.k _ 0, OMA.k _ 59, OMA.k _ 60, OMA.k _ 3, OMA.k _ 4,
+    OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 9, OMA.k _ 10, OMA.k _ 21, OMA.k _ 6,
+    OMA.k _ 5, OMA.k _ 6, OMA.k _ 15, OMA.k _ 16, OMA.k _ 69, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0,
+    OMA.k _ 21, OMA.k _ 56, OMA.k _ 105, OMA.k _ 6, OMA.k _ 5, OMA.k _ 6, OMA.k _ 21, OMA.k _ 20,
+    OMA.k _ 21, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 15, OMA.k _ 14, OMA.k _ 15, OMA.k _ 6,
+    OMA.k _ 5, OMA.k _ 48, OMA.k _ 9, OMA.k _ 8, OMA.k _ 9, OMA.k _ 0, OMA.k _ 35, OMA.k _ 102,
+    OMA.k _ 3, OMA.k _ 4, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 9, OMA.k _ 10,
+    OMA.k _ 33, OMA.k _ 6, OMA.k _ 5, OMA.k _ 6, OMA.k _ 15, OMA.k _ 28, OMA.k _ 27, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 15, OMA.k _ 14, OMA.k _ 147, OMA.k _ 6, OMA.k _ 5, OMA.k _ 18,
+    OMA.k _ 9, OMA.k _ 8, OMA.k _ 81, OMA.k _ 0, OMA.k _ 13, OMA.k _ 12, OMA.k _ 3, OMA.k _ 70,
+    OMA.k _ 69, OMA.k _ 0, OMA.k _ 7, OMA.k _ 48, OMA.k _ 81, OMA.k _ 4, OMA.k _ 33, OMA.k _ 42,
+    OMA.k _ 43, OMA.k _ 0, OMA.k _ 39, OMA.k _ 28, OMA.k _ 27, OMA.k _ 48, OMA.k _ 61, OMA.k _ 60,
+    OMA.k _ 33, OMA.k _ 22, OMA.k _ 33, OMA.k _ 66, OMA.k _ 19, OMA.k _ 48, OMA.k _ 27, OMA.k _ 28,
+    OMA.k _ 15, OMA.k _ 24, OMA.k _ 25, OMA.k _ 42, OMA.k _ 33, OMA.k _ 20, OMA.k _ 21, OMA.k _ 30,
+    OMA.k _ 37, OMA.k _ 102, OMA.k _ 51, OMA.k _ 26, OMA.k _ 123, OMA.k _ 66, OMA.k _ 37,
+    OMA.k _ 0, OMA.k _ 45, OMA.k _ 68, OMA.k _ 33, OMA.k _ 42, OMA.k _ 5, OMA.k _ 6, OMA.k _ 63,
+    OMA.k _ 38, OMA.k _ 105, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 51, OMA.k _ 68, OMA.k _ 15,
+    OMA.k _ 6, OMA.k _ 5, OMA.k _ 18, OMA.k _ 63, OMA.k _ 10, OMA.k _ 9, OMA.k _ 0, OMA.k _ 13,
+    OMA.k _ 12, OMA.k _ 69, OMA.k _ 4, OMA.k _ 93, OMA.k _ 18, OMA.k _ 7, OMA.k _ 0, OMA.k _ 99,
+    OMA.k _ 32, OMA.k _ 3, OMA.k _ 12, OMA.k _ 35, OMA.k _ 0, OMA.k _ 27, OMA.k _ 8, OMA.k _ 147,
+    OMA.k _ 30, OMA.k _ 5, OMA.k _ 72, OMA.k _ 21, OMA.k _ 110, OMA.k _ 75, OMA.k _ 0, OMA.k _ 17,
+    OMA.k _ 48, OMA.k _ 87, OMA.k _ 14, OMA.k _ 105, OMA.k _ 30, OMA.k _ 17, OMA.k _ 42, OMA.k _ 9,
+    OMA.k _ 26, OMA.k _ 57, OMA.k _ 12, OMA.k _ 23, OMA.k _ 60, OMA.k _ 105, OMA.k _ 32,
+    OMA.k _ 33, OMA.k _ 0, OMA.k _ 29, OMA.k _ 30, OMA.k _ 3, OMA.k _ 46, OMA.k _ 123, OMA.k _ 0,
+    OMA.k _ 25, OMA.k _ 42, OMA.k _ 9, OMA.k _ 62, OMA.k _ 39, OMA.k _ 6, OMA.k _ 47, OMA.k _ 42,
+    OMA.k _ 15, OMA.k _ 16, OMA.k _ 111, OMA.k _ 0, OMA.k _ 13, OMA.k _ 72, OMA.k _ 39, OMA.k _ 50,
+    OMA.k _ 153, OMA.k _ 6, OMA.k _ 7, OMA.k _ 90, OMA.k _ 45, OMA.k _ 22, OMA.k _ 63, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 27, OMA.k _ 16, OMA.k _ 87, OMA.k _ 30, OMA.k _ 19, OMA.k _ 90,
+    OMA.k _ 21, OMA.k _ 10, OMA.k _ 9, OMA.k _ 24, OMA.k _ 13, OMA.k _ 12, OMA.k _ 15, OMA.k _ 14,
+    OMA.k _ 75, OMA.k _ 18, OMA.k _ 17, OMA.k _ 0, OMA.k _ 21, OMA.k _ 20, OMA.k _ 3, OMA.k _ 36,
+    OMA.k _ 5, OMA.k _ 0, OMA.k _ 75, OMA.k _ 2, OMA.k _ 111, OMA.k _ 0, OMA.k _ 5, OMA.k _ 30,
+    OMA.k _ 3, OMA.k _ 8, OMA.k _ 93, OMA.k _ 0, OMA.k _ 35, OMA.k _ 102, OMA.k _ 3, OMA.k _ 20,
+    OMA.k _ 21, OMA.k _ 0, OMA.k _ 17, OMA.k _ 18, OMA.k _ 15, OMA.k _ 16, OMA.k _ 45, OMA.k _ 12,
+    OMA.k _ 13, OMA.k _ 48, OMA.k _ 9, OMA.k _ 10, OMA.k _ 33, OMA.k _ 18, OMA.k _ 85, OMA.k _ 30,
+    OMA.k _ 15, OMA.k _ 28, OMA.k _ 33, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 33, OMA.k _ 22,
+    OMA.k _ 63, OMA.k _ 6, OMA.k _ 5, OMA.k _ 132, OMA.k _ 27, OMA.k _ 28, OMA.k _ 69, OMA.k _ 0,
+    OMA.k _ 13, OMA.k _ 12, OMA.k _ 87, OMA.k _ 16, OMA.k _ 15, OMA.k _ 18, OMA.k _ 7]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C4501 : ∀ n : ℕ, 4501 ≤ n → n ≤ 5000 → 2 ≤ n → 
     ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime := by
   intro n h1 h2 x0
   interval_cases n
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨52, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨138, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨117, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨132, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨117, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨132, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨47, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨41, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨120, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨162, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨112, ?_, ?_⟩ <;> norm_num
-  · refine ⟨111, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨88, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨120, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨111, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨117, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨74, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨65, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨53, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨91, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
+  exacts [OMA.k _ 18, OMA.k _ 21, OMA.k _ 10, OMA.k _ 57, OMA.k _ 12, OMA.k _ 13, OMA.k _ 0,
+    OMA.k _ 15, OMA.k _ 52, OMA.k _ 3, OMA.k _ 138, OMA.k _ 5, OMA.k _ 0, OMA.k _ 33, OMA.k _ 2,
+    OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 39, OMA.k _ 0,
+    OMA.k _ 43, OMA.k _ 42, OMA.k _ 117, OMA.k _ 20, OMA.k _ 21, OMA.k _ 108, OMA.k _ 17,
+    OMA.k _ 18, OMA.k _ 15, OMA.k _ 14, OMA.k _ 15, OMA.k _ 12, OMA.k _ 13, OMA.k _ 24, OMA.k _ 45,
+    OMA.k _ 22, OMA.k _ 21, OMA.k _ 132, OMA.k _ 19, OMA.k _ 24, OMA.k _ 93, OMA.k _ 22,
+    OMA.k _ 105, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 33, OMA.k _ 32, OMA.k _ 39, OMA.k _ 30,
+    OMA.k _ 7, OMA.k _ 6, OMA.k _ 93, OMA.k _ 10, OMA.k _ 9, OMA.k _ 78, OMA.k _ 37, OMA.k _ 0,
+    OMA.k _ 81, OMA.k _ 40, OMA.k _ 3, OMA.k _ 18, OMA.k _ 17, OMA.k _ 0, OMA.k _ 75, OMA.k _ 22,
+    OMA.k _ 21, OMA.k _ 78, OMA.k _ 11, OMA.k _ 24, OMA.k _ 117, OMA.k _ 8, OMA.k _ 15, OMA.k _ 60,
+    OMA.k _ 59, OMA.k _ 12, OMA.k _ 57, OMA.k _ 58, OMA.k _ 15, OMA.k _ 0, OMA.k _ 37, OMA.k _ 18,
+    OMA.k _ 63, OMA.k _ 4, OMA.k _ 69, OMA.k _ 132, OMA.k _ 7, OMA.k _ 0, OMA.k _ 45, OMA.k _ 10,
+    OMA.k _ 3, OMA.k _ 48, OMA.k _ 47, OMA.k _ 0, OMA.k _ 51, OMA.k _ 38, OMA.k _ 3, OMA.k _ 78,
+    OMA.k _ 19, OMA.k _ 0, OMA.k _ 87, OMA.k _ 38, OMA.k _ 15, OMA.k _ 84, OMA.k _ 41, OMA.k _ 12,
+    OMA.k _ 27, OMA.k _ 28, OMA.k _ 9, OMA.k _ 30, OMA.k _ 23, OMA.k _ 24, OMA.k _ 33, OMA.k _ 20,
+    OMA.k _ 21, OMA.k _ 72, OMA.k _ 17, OMA.k _ 0, OMA.k _ 99, OMA.k _ 20, OMA.k _ 27, OMA.k _ 78,
+    OMA.k _ 23, OMA.k _ 24, OMA.k _ 45, OMA.k _ 8, OMA.k _ 9, OMA.k _ 48, OMA.k _ 11, OMA.k _ 30,
+    OMA.k _ 87, OMA.k _ 14, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2,
+    OMA.k _ 21, OMA.k _ 0, OMA.k _ 5, OMA.k _ 6, OMA.k _ 3, OMA.k _ 4, OMA.k _ 9, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 69, OMA.k _ 4, OMA.k _ 3, OMA.k _ 18, OMA.k _ 7, OMA.k _ 0,
+    OMA.k _ 15, OMA.k _ 20, OMA.k _ 3, OMA.k _ 12, OMA.k _ 11, OMA.k _ 0, OMA.k _ 15, OMA.k _ 8,
+    OMA.k _ 63, OMA.k _ 24, OMA.k _ 5, OMA.k _ 120, OMA.k _ 21, OMA.k _ 8, OMA.k _ 51, OMA.k _ 0,
+    OMA.k _ 17, OMA.k _ 54, OMA.k _ 3, OMA.k _ 14, OMA.k _ 81, OMA.k _ 0, OMA.k _ 23, OMA.k _ 42,
+    OMA.k _ 9, OMA.k _ 20, OMA.k _ 45, OMA.k _ 6, OMA.k _ 35, OMA.k _ 36, OMA.k _ 15, OMA.k _ 32,
+    OMA.k _ 33, OMA.k _ 0, OMA.k _ 29, OMA.k _ 30, OMA.k _ 57, OMA.k _ 38, OMA.k _ 33, OMA.k _ 6,
+    OMA.k _ 25, OMA.k _ 60, OMA.k _ 21, OMA.k _ 22, OMA.k _ 81, OMA.k _ 0, OMA.k _ 25, OMA.k _ 54,
+    OMA.k _ 15, OMA.k _ 16, OMA.k _ 51, OMA.k _ 162, OMA.k _ 19, OMA.k _ 48, OMA.k _ 9, OMA.k _ 10,
+    OMA.k _ 75, OMA.k _ 36, OMA.k _ 13, OMA.k _ 66, OMA.k _ 15, OMA.k _ 40, OMA.k _ 63, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 75, OMA.k _ 4, OMA.k _ 3, OMA.k _ 6, OMA.k _ 5, OMA.k _ 0,
+    OMA.k _ 57, OMA.k _ 2, OMA.k _ 69, OMA.k _ 0, OMA.k _ 55, OMA.k _ 78, OMA.k _ 15, OMA.k _ 14,
+    OMA.k _ 75, OMA.k _ 48, OMA.k _ 11, OMA.k _ 18, OMA.k _ 9, OMA.k _ 40, OMA.k _ 15, OMA.k _ 42,
+    OMA.k _ 13, OMA.k _ 84, OMA.k _ 45, OMA.k _ 112, OMA.k _ 111, OMA.k _ 0, OMA.k _ 31,
+    OMA.k _ 30, OMA.k _ 33, OMA.k _ 4, OMA.k _ 27, OMA.k _ 36, OMA.k _ 25, OMA.k _ 0, OMA.k _ 27,
+    OMA.k _ 28, OMA.k _ 39, OMA.k _ 30, OMA.k _ 35, OMA.k _ 36, OMA.k _ 33, OMA.k _ 16, OMA.k _ 45,
+    OMA.k _ 18, OMA.k _ 19, OMA.k _ 12, OMA.k _ 21, OMA.k _ 14, OMA.k _ 15, OMA.k _ 24, OMA.k _ 17,
+    OMA.k _ 54, OMA.k _ 99, OMA.k _ 20, OMA.k _ 21, OMA.k _ 90, OMA.k _ 31, OMA.k _ 0, OMA.k _ 33,
+    OMA.k _ 2, OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 9,
+    OMA.k _ 0, OMA.k _ 5, OMA.k _ 6, OMA.k _ 3, OMA.k _ 4, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1,
+    OMA.k _ 0, OMA.k _ 15, OMA.k _ 10, OMA.k _ 147, OMA.k _ 12, OMA.k _ 7, OMA.k _ 6, OMA.k _ 9,
+    OMA.k _ 8, OMA.k _ 21, OMA.k _ 60, OMA.k _ 19, OMA.k _ 0, OMA.k _ 63, OMA.k _ 2, OMA.k _ 15,
+    OMA.k _ 0, OMA.k _ 59, OMA.k _ 90, OMA.k _ 69, OMA.k _ 88, OMA.k _ 9, OMA.k _ 120, OMA.k _ 7,
+    OMA.k _ 36, OMA.k _ 93, OMA.k _ 34, OMA.k _ 105, OMA.k _ 42, OMA.k _ 31, OMA.k _ 0, OMA.k _ 39,
+    OMA.k _ 44, OMA.k _ 75, OMA.k _ 36, OMA.k _ 35, OMA.k _ 24, OMA.k _ 39, OMA.k _ 22,
+    OMA.k _ 111, OMA.k _ 48, OMA.k _ 29, OMA.k _ 60, OMA.k _ 27, OMA.k _ 32, OMA.k _ 15,
+    OMA.k _ 30, OMA.k _ 55, OMA.k _ 60, OMA.k _ 117, OMA.k _ 20, OMA.k _ 51, OMA.k _ 36,
+    OMA.k _ 23, OMA.k _ 54, OMA.k _ 63, OMA.k _ 74, OMA.k _ 45, OMA.k _ 60, OMA.k _ 29, OMA.k _ 0,
+    OMA.k _ 69, OMA.k _ 46, OMA.k _ 105, OMA.k _ 66, OMA.k _ 5, OMA.k _ 36, OMA.k _ 51, OMA.k _ 8,
+    OMA.k _ 39, OMA.k _ 0, OMA.k _ 59, OMA.k _ 60, OMA.k _ 3, OMA.k _ 14, OMA.k _ 75, OMA.k _ 0,
+    OMA.k _ 65, OMA.k _ 78, OMA.k _ 9, OMA.k _ 50, OMA.k _ 21, OMA.k _ 6, OMA.k _ 53, OMA.k _ 24,
+    OMA.k _ 87, OMA.k _ 16, OMA.k _ 99, OMA.k _ 0, OMA.k _ 13, OMA.k _ 60, OMA.k _ 75, OMA.k _ 16,
+    OMA.k _ 63, OMA.k _ 24, OMA.k _ 7, OMA.k _ 36, OMA.k _ 21, OMA.k _ 10, OMA.k _ 69, OMA.k _ 30,
+    OMA.k _ 31, OMA.k _ 0, OMA.k _ 15, OMA.k _ 28, OMA.k _ 3, OMA.k _ 30, OMA.k _ 91, OMA.k _ 0,
+    OMA.k _ 21, OMA.k _ 8, OMA.k _ 81, OMA.k _ 24, OMA.k _ 5, OMA.k _ 54, OMA.k _ 27, OMA.k _ 14,
+    OMA.k _ 15, OMA.k _ 0, OMA.k _ 11, OMA.k _ 12, OMA.k _ 45, OMA.k _ 14, OMA.k _ 63, OMA.k _ 6,
+    OMA.k _ 7, OMA.k _ 24, OMA.k _ 9, OMA.k _ 40, OMA.k _ 21, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0,
+    OMA.k _ 3, OMA.k _ 2, OMA.k _ 33, OMA.k _ 0, OMA.k _ 5, OMA.k _ 30, OMA.k _ 3, OMA.k _ 10,
+    OMA.k _ 9, OMA.k _ 0, OMA.k _ 7, OMA.k _ 12, OMA.k _ 27, OMA.k _ 4, OMA.k _ 39, OMA.k _ 18,
+    OMA.k _ 7, OMA.k _ 0, OMA.k _ 15, OMA.k _ 16, OMA.k _ 3, OMA.k _ 12, OMA.k _ 13, OMA.k _ 0,
+    OMA.k _ 15, OMA.k _ 8, OMA.k _ 9, OMA.k _ 42, OMA.k _ 5, OMA.k _ 6, OMA.k _ 45, OMA.k _ 8,
+    OMA.k _ 33, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 15, OMA.k _ 0,
+    OMA.k _ 37, OMA.k _ 18, OMA.k _ 33, OMA.k _ 10, OMA.k _ 9, OMA.k _ 42, OMA.k _ 7, OMA.k _ 12,
+    OMA.k _ 39, OMA.k _ 10, OMA.k _ 15, OMA.k _ 18, OMA.k _ 13, OMA.k _ 0, OMA.k _ 15, OMA.k _ 20,
+    OMA.k _ 3, OMA.k _ 18, OMA.k _ 19, OMA.k _ 0, OMA.k _ 27, OMA.k _ 8, OMA.k _ 3, OMA.k _ 24,
+    OMA.k _ 5, OMA.k _ 0, OMA.k _ 81]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C5001 : ∀ n : ℕ, 5001 ≤ n → n ≤ 5500 → 2 ≤ n → 
     ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime := by
   intro n h1 h2 x0
   interval_cases n
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨165, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨79, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨110, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨300, ?_, ?_⟩ <;> norm_num
-  · refine ⟨129, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨41, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨162, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨77, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨132, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨47, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨177, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨41, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨165, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨171, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨150, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨77, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨165, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨107, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨114, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨117, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨120, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨88, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨53, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨64, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨67, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨126, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨123, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨150, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
+  exacts [OMA.k _ 2, OMA.k _ 9, OMA.k _ 0, OMA.k _ 5, OMA.k _ 6, OMA.k _ 3, OMA.k _ 4, OMA.k _ 15,
+    OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 9, OMA.k _ 10, OMA.k _ 45, OMA.k _ 6, OMA.k _ 5,
+    OMA.k _ 6, OMA.k _ 81, OMA.k _ 20, OMA.k _ 87, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 15,
+    OMA.k _ 14, OMA.k _ 33, OMA.k _ 24, OMA.k _ 59, OMA.k _ 30, OMA.k _ 9, OMA.k _ 8, OMA.k _ 45,
+    OMA.k _ 66, OMA.k _ 25, OMA.k _ 24, OMA.k _ 15, OMA.k _ 14, OMA.k _ 39, OMA.k _ 0, OMA.k _ 19,
+    OMA.k _ 18, OMA.k _ 39, OMA.k _ 34, OMA.k _ 33, OMA.k _ 6, OMA.k _ 35, OMA.k _ 54, OMA.k _ 39,
+    OMA.k _ 10, OMA.k _ 27, OMA.k _ 0, OMA.k _ 29, OMA.k _ 54, OMA.k _ 33, OMA.k _ 4, OMA.k _ 45,
+    OMA.k _ 90, OMA.k _ 19, OMA.k _ 0, OMA.k _ 21, OMA.k _ 38, OMA.k _ 39, OMA.k _ 24, OMA.k _ 13,
+    OMA.k _ 42, OMA.k _ 15, OMA.k _ 46, OMA.k _ 9, OMA.k _ 18, OMA.k _ 11, OMA.k _ 48, OMA.k _ 99,
+    OMA.k _ 14, OMA.k _ 105, OMA.k _ 24, OMA.k _ 25, OMA.k _ 0, OMA.k _ 69, OMA.k _ 2, OMA.k _ 21,
+    OMA.k _ 0, OMA.k _ 5, OMA.k _ 24, OMA.k _ 3, OMA.k _ 34, OMA.k _ 27, OMA.k _ 0, OMA.k _ 11,
+    OMA.k _ 12, OMA.k _ 9, OMA.k _ 10, OMA.k _ 15, OMA.k _ 6, OMA.k _ 7, OMA.k _ 18, OMA.k _ 57,
+    OMA.k _ 10, OMA.k _ 21, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 51, OMA.k _ 4, OMA.k _ 3,
+    OMA.k _ 66, OMA.k _ 7, OMA.k _ 0, OMA.k _ 165, OMA.k _ 10, OMA.k _ 3, OMA.k _ 60, OMA.k _ 35,
+    OMA.k _ 0, OMA.k _ 33, OMA.k _ 38, OMA.k _ 3, OMA.k _ 30, OMA.k _ 79, OMA.k _ 0, OMA.k _ 33,
+    OMA.k _ 110, OMA.k _ 45, OMA.k _ 24, OMA.k _ 23, OMA.k _ 102, OMA.k _ 27, OMA.k _ 20,
+    OMA.k _ 51, OMA.k _ 42, OMA.k _ 17, OMA.k _ 300, OMA.k _ 129, OMA.k _ 14, OMA.k _ 33,
+    OMA.k _ 36, OMA.k _ 17, OMA.k _ 30, OMA.k _ 51, OMA.k _ 32, OMA.k _ 27, OMA.k _ 90, OMA.k _ 29,
+    OMA.k _ 24, OMA.k _ 45, OMA.k _ 26, OMA.k _ 33, OMA.k _ 0, OMA.k _ 41, OMA.k _ 30, OMA.k _ 3,
+    OMA.k _ 38, OMA.k _ 45, OMA.k _ 0, OMA.k _ 35, OMA.k _ 42, OMA.k _ 75, OMA.k _ 10, OMA.k _ 39,
+    OMA.k _ 12, OMA.k _ 7, OMA.k _ 48, OMA.k _ 9, OMA.k _ 16, OMA.k _ 45, OMA.k _ 66, OMA.k _ 13,
+    OMA.k _ 0, OMA.k _ 21, OMA.k _ 2, OMA.k _ 57, OMA.k _ 0, OMA.k _ 25, OMA.k _ 6, OMA.k _ 87,
+    OMA.k _ 4, OMA.k _ 57, OMA.k _ 96, OMA.k _ 11, OMA.k _ 0, OMA.k _ 9, OMA.k _ 28, OMA.k _ 15,
+    OMA.k _ 96, OMA.k _ 5, OMA.k _ 162, OMA.k _ 87, OMA.k _ 40, OMA.k _ 9, OMA.k _ 0, OMA.k _ 19,
+    OMA.k _ 90, OMA.k _ 39, OMA.k _ 4, OMA.k _ 15, OMA.k _ 42, OMA.k _ 77, OMA.k _ 0, OMA.k _ 99,
+    OMA.k _ 10, OMA.k _ 33, OMA.k _ 30, OMA.k _ 31, OMA.k _ 6, OMA.k _ 33, OMA.k _ 26, OMA.k _ 27,
+    OMA.k _ 54, OMA.k _ 19, OMA.k _ 0, OMA.k _ 21, OMA.k _ 22, OMA.k _ 15, OMA.k _ 24, OMA.k _ 17,
+    OMA.k _ 18, OMA.k _ 45, OMA.k _ 20, OMA.k _ 9, OMA.k _ 132, OMA.k _ 11, OMA.k _ 12, OMA.k _ 51,
+    OMA.k _ 14, OMA.k _ 57, OMA.k _ 36, OMA.k _ 47, OMA.k _ 0, OMA.k _ 75, OMA.k _ 2, OMA.k _ 3,
+    OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 177, OMA.k _ 0, OMA.k _ 41,
+    OMA.k _ 42, OMA.k _ 69, OMA.k _ 32, OMA.k _ 165, OMA.k _ 54, OMA.k _ 17, OMA.k _ 36,
+    OMA.k _ 15, OMA.k _ 14, OMA.k _ 171, OMA.k _ 12, OMA.k _ 23, OMA.k _ 72, OMA.k _ 21,
+    OMA.k _ 20, OMA.k _ 27, OMA.k _ 18, OMA.k _ 23, OMA.k _ 24, OMA.k _ 21, OMA.k _ 22, OMA.k _ 63,
+    OMA.k _ 0, OMA.k _ 35, OMA.k _ 84, OMA.k _ 33, OMA.k _ 32, OMA.k _ 57, OMA.k _ 6, OMA.k _ 35,
+    OMA.k _ 150, OMA.k _ 9, OMA.k _ 10, OMA.k _ 75, OMA.k _ 0, OMA.k _ 77, OMA.k _ 48, OMA.k _ 3,
+    OMA.k _ 4, OMA.k _ 45, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 21, OMA.k _ 50, OMA.k _ 165,
+    OMA.k _ 12, OMA.k _ 107, OMA.k _ 60, OMA.k _ 9, OMA.k _ 8, OMA.k _ 57, OMA.k _ 12, OMA.k _ 11,
+    OMA.k _ 114, OMA.k _ 15, OMA.k _ 14, OMA.k _ 117, OMA.k _ 0, OMA.k _ 25, OMA.k _ 120,
+    OMA.k _ 3, OMA.k _ 22, OMA.k _ 21, OMA.k _ 0, OMA.k _ 43, OMA.k _ 108, OMA.k _ 3, OMA.k _ 26,
+    OMA.k _ 99, OMA.k _ 0, OMA.k _ 13, OMA.k _ 102, OMA.k _ 39, OMA.k _ 10, OMA.k _ 33, OMA.k _ 18,
+    OMA.k _ 7, OMA.k _ 90, OMA.k _ 15, OMA.k _ 88, OMA.k _ 87, OMA.k _ 12, OMA.k _ 25, OMA.k _ 0,
+    OMA.k _ 27, OMA.k _ 22, OMA.k _ 93, OMA.k _ 24, OMA.k _ 5, OMA.k _ 102, OMA.k _ 21, OMA.k _ 50,
+    OMA.k _ 99, OMA.k _ 0, OMA.k _ 53, OMA.k _ 12, OMA.k _ 57, OMA.k _ 14, OMA.k _ 105, OMA.k _ 42,
+    OMA.k _ 7, OMA.k _ 108, OMA.k _ 9, OMA.k _ 64, OMA.k _ 63, OMA.k _ 36, OMA.k _ 67, OMA.k _ 0,
+    OMA.k _ 39, OMA.k _ 2, OMA.k _ 69, OMA.k _ 0, OMA.k _ 29, OMA.k _ 126, OMA.k _ 45, OMA.k _ 32,
+    OMA.k _ 75, OMA.k _ 24, OMA.k _ 35, OMA.k _ 78, OMA.k _ 27, OMA.k _ 38, OMA.k _ 81, OMA.k _ 30,
+    OMA.k _ 17, OMA.k _ 42, OMA.k _ 15, OMA.k _ 20, OMA.k _ 45, OMA.k _ 18, OMA.k _ 23, OMA.k _ 48,
+    OMA.k _ 21, OMA.k _ 26, OMA.k _ 147, OMA.k _ 24, OMA.k _ 43, OMA.k _ 30, OMA.k _ 99,
+    OMA.k _ 28, OMA.k _ 33, OMA.k _ 0, OMA.k _ 31, OMA.k _ 36, OMA.k _ 3, OMA.k _ 34, OMA.k _ 63,
+    OMA.k _ 0, OMA.k _ 55, OMA.k _ 42, OMA.k _ 3, OMA.k _ 40, OMA.k _ 45, OMA.k _ 0, OMA.k _ 13,
+    OMA.k _ 48, OMA.k _ 3, OMA.k _ 10, OMA.k _ 51, OMA.k _ 0, OMA.k _ 7, OMA.k _ 78, OMA.k _ 15,
+    OMA.k _ 4, OMA.k _ 123, OMA.k _ 12, OMA.k _ 7, OMA.k _ 0, OMA.k _ 9, OMA.k _ 10, OMA.k _ 3,
+    OMA.k _ 30, OMA.k _ 5, OMA.k _ 0, OMA.k _ 27, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0, OMA.k _ 1,
+    OMA.k _ 0, OMA.k _ 21, OMA.k _ 22, OMA.k _ 9, OMA.k _ 150, OMA.k _ 7, OMA.k _ 6, OMA.k _ 45,
+    OMA.k _ 10, OMA.k _ 9, OMA.k _ 12, OMA.k _ 11, OMA.k _ 0, OMA.k _ 39, OMA.k _ 16, OMA.k _ 3,
+    OMA.k _ 36, OMA.k _ 5, OMA.k _ 0, OMA.k _ 39, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0, OMA.k _ 1,
+    OMA.k _ 0, OMA.k _ 27, OMA.k _ 4, OMA.k _ 3, OMA.k _ 30, OMA.k _ 29, OMA.k _ 0, OMA.k _ 33,
+    OMA.k _ 20, OMA.k _ 105, OMA.k _ 54, OMA.k _ 17, OMA.k _ 24, OMA.k _ 15, OMA.k _ 14,
+    OMA.k _ 21, OMA.k _ 18, OMA.k _ 11, OMA.k _ 18, OMA.k _ 21, OMA.k _ 14, OMA.k _ 15, OMA.k _ 66,
+    OMA.k _ 17, OMA.k _ 36, OMA.k _ 51, OMA.k _ 32, OMA.k _ 33, OMA.k _ 0, OMA.k _ 29, OMA.k _ 30,
+    OMA.k _ 3, OMA.k _ 4, OMA.k _ 27, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2,
+    OMA.k _ 39, OMA.k _ 0, OMA.k _ 35, OMA.k _ 36, OMA.k _ 15, OMA.k _ 16, OMA.k _ 39, OMA.k _ 12,
+    OMA.k _ 11, OMA.k _ 12, OMA.k _ 9, OMA.k _ 10, OMA.k _ 63, OMA.k _ 12, OMA.k _ 25, OMA.k _ 60,
+    OMA.k _ 21, OMA.k _ 20, OMA.k _ 21]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C5501 : ∀ n : ℕ, 5501 ≤ n → n ≤ 6000 → 2 ≤ n → 
     ∃ k : ℕ, (n - k).Prime ∧ (n + k).Prime := by
   intro n h1 h2 x0
   interval_cases n
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨65, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨126, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨70, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨61, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨56, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨61, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨64, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨204, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨156, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨77, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨135, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨225, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨56, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨4, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨5, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20, ?_, ?_⟩ <;> norm_num
-  · refine ⟨129, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨1, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨183, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨9, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨11, ?_, ?_⟩ <;> norm_num
-  · refine ⟨114, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46, ?_, ?_⟩ <;> norm_num
-  · refine ⟨129, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨62, ?_, ?_⟩ <;> norm_num
-  · refine ⟨171, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18, ?_, ?_⟩ <;> norm_num
-  · refine ⟨65, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57, ?_, ?_⟩ <;> norm_num
-  · refine ⟨2, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨8, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨6, ?_, ?_⟩ <;> norm_num
-  · refine ⟨53, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨70, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39, ?_, ?_⟩ <;> norm_num
-  · refine ⟨64, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨7, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨80, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30, ?_, ?_⟩ <;> norm_num
-  · refine ⟨79, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21, ?_, ?_⟩ <;> norm_num
-  · refine ⟨82, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24, ?_, ?_⟩ <;> norm_num
-  · refine ⟨83, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨14, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36, ?_, ?_⟩ <;> norm_num
-  · refine ⟨53, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51, ?_, ?_⟩ <;> norm_num
-  · refine ⟨100, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60, ?_, ?_⟩ <;> norm_num
-  · refine ⟨3, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105, ?_, ?_⟩ <;> norm_num
-  · refine ⟨0, ?_, ?_⟩ <;> norm_num
-  · refine ⟨49, ?_, ?_⟩ <;> norm_num
-  · refine ⟨132, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38, ?_, ?_⟩ <;> norm_num
-  · refine ⟨141, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54, ?_, ?_⟩ <;> norm_num
-  · refine ⟨13, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15, ?_, ?_⟩ <;> norm_num
-  · refine ⟨10, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45, ?_, ?_⟩ <;> norm_num
-  · refine ⟨12, ?_, ?_⟩ <;> norm_num
-  · refine ⟨47, ?_, ?_⟩ <;> norm_num
+  exacts [OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 57, OMA.k _ 0, OMA.k _ 65,
+    OMA.k _ 60, OMA.k _ 9, OMA.k _ 8, OMA.k _ 9, OMA.k _ 6, OMA.k _ 7, OMA.k _ 12, OMA.k _ 15,
+    OMA.k _ 10, OMA.k _ 39, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 51, OMA.k _ 4, OMA.k _ 3,
+    OMA.k _ 6, OMA.k _ 5, OMA.k _ 0, OMA.k _ 45, OMA.k _ 2, OMA.k _ 27, OMA.k _ 0, OMA.k _ 25,
+    OMA.k _ 30, OMA.k _ 57, OMA.k _ 28, OMA.k _ 33, OMA.k _ 36, OMA.k _ 19, OMA.k _ 18, OMA.k _ 33,
+    OMA.k _ 22, OMA.k _ 15, OMA.k _ 126, OMA.k _ 13, OMA.k _ 18, OMA.k _ 27, OMA.k _ 16,
+    OMA.k _ 21, OMA.k _ 42, OMA.k _ 19, OMA.k _ 30, OMA.k _ 21, OMA.k _ 70, OMA.k _ 27, OMA.k _ 36,
+    OMA.k _ 25, OMA.k _ 0, OMA.k _ 81, OMA.k _ 32, OMA.k _ 3, OMA.k _ 30, OMA.k _ 61, OMA.k _ 0,
+    OMA.k _ 87, OMA.k _ 8, OMA.k _ 3, OMA.k _ 84, OMA.k _ 5, OMA.k _ 0, OMA.k _ 69, OMA.k _ 2,
+    OMA.k _ 9, OMA.k _ 0, OMA.k _ 17, OMA.k _ 6, OMA.k _ 75, OMA.k _ 4, OMA.k _ 75, OMA.k _ 60,
+    OMA.k _ 11, OMA.k _ 0, OMA.k _ 9, OMA.k _ 56, OMA.k _ 57, OMA.k _ 54, OMA.k _ 5, OMA.k _ 60,
+    OMA.k _ 69, OMA.k _ 58, OMA.k _ 33, OMA.k _ 0, OMA.k _ 61, OMA.k _ 30, OMA.k _ 63, OMA.k _ 64,
+    OMA.k _ 27, OMA.k _ 96, OMA.k _ 25, OMA.k _ 42, OMA.k _ 69, OMA.k _ 38, OMA.k _ 21,
+    OMA.k _ 204, OMA.k _ 35, OMA.k _ 36, OMA.k _ 33, OMA.k _ 16, OMA.k _ 39, OMA.k _ 102,
+    OMA.k _ 29, OMA.k _ 30, OMA.k _ 39, OMA.k _ 40, OMA.k _ 33, OMA.k _ 24, OMA.k _ 25, OMA.k _ 36,
+    OMA.k _ 99, OMA.k _ 28, OMA.k _ 39, OMA.k _ 30, OMA.k _ 31, OMA.k _ 0, OMA.k _ 33, OMA.k _ 34,
+    OMA.k _ 57, OMA.k _ 156, OMA.k _ 55, OMA.k _ 60, OMA.k _ 39, OMA.k _ 8, OMA.k _ 9, OMA.k _ 60,
+    OMA.k _ 77, OMA.k _ 12, OMA.k _ 105, OMA.k _ 14, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0,
+    OMA.k _ 51, OMA.k _ 4, OMA.k _ 3, OMA.k _ 6, OMA.k _ 5, OMA.k _ 0, OMA.k _ 9, OMA.k _ 2,
+    OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 3, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0,
+    OMA.k _ 1, OMA.k _ 0, OMA.k _ 9, OMA.k _ 8, OMA.k _ 21, OMA.k _ 6, OMA.k _ 5, OMA.k _ 18,
+    OMA.k _ 27, OMA.k _ 16, OMA.k _ 15, OMA.k _ 0, OMA.k _ 13, OMA.k _ 12, OMA.k _ 21, OMA.k _ 16,
+    OMA.k _ 15, OMA.k _ 18, OMA.k _ 7, OMA.k _ 24, OMA.k _ 39, OMA.k _ 10, OMA.k _ 21, OMA.k _ 12,
+    OMA.k _ 29, OMA.k _ 0, OMA.k _ 27, OMA.k _ 16, OMA.k _ 3, OMA.k _ 30, OMA.k _ 5, OMA.k _ 0,
+    OMA.k _ 21, OMA.k _ 2, OMA.k _ 9, OMA.k _ 0, OMA.k _ 43, OMA.k _ 6, OMA.k _ 45, OMA.k _ 4,
+    OMA.k _ 39, OMA.k _ 42, OMA.k _ 11, OMA.k _ 0, OMA.k _ 9, OMA.k _ 14, OMA.k _ 45, OMA.k _ 12,
+    OMA.k _ 5, OMA.k _ 84, OMA.k _ 135, OMA.k _ 8, OMA.k _ 27, OMA.k _ 0, OMA.k _ 29, OMA.k _ 24,
+    OMA.k _ 3, OMA.k _ 22, OMA.k _ 27, OMA.k _ 0, OMA.k _ 25, OMA.k _ 18, OMA.k _ 63, OMA.k _ 20,
+    OMA.k _ 21, OMA.k _ 84, OMA.k _ 13, OMA.k _ 24, OMA.k _ 15, OMA.k _ 10, OMA.k _ 225,
+    OMA.k _ 12, OMA.k _ 13, OMA.k _ 48, OMA.k _ 75, OMA.k _ 16, OMA.k _ 45, OMA.k _ 66, OMA.k _ 43,
+    OMA.k _ 0, OMA.k _ 45, OMA.k _ 2, OMA.k _ 3, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 105,
+    OMA.k _ 4, OMA.k _ 3, OMA.k _ 36, OMA.k _ 31, OMA.k _ 0, OMA.k _ 33, OMA.k _ 40, OMA.k _ 69,
+    OMA.k _ 60, OMA.k _ 37, OMA.k _ 66, OMA.k _ 45, OMA.k _ 56, OMA.k _ 21, OMA.k _ 42, OMA.k _ 19,
+    OMA.k _ 18, OMA.k _ 21, OMA.k _ 20, OMA.k _ 15, OMA.k _ 48, OMA.k _ 17, OMA.k _ 24, OMA.k _ 75,
+    OMA.k _ 32, OMA.k _ 21, OMA.k _ 30, OMA.k _ 29, OMA.k _ 84, OMA.k _ 33, OMA.k _ 26, OMA.k _ 75,
+    OMA.k _ 36, OMA.k _ 29, OMA.k _ 0, OMA.k _ 63, OMA.k _ 2, OMA.k _ 39, OMA.k _ 0, OMA.k _ 43,
+    OMA.k _ 6, OMA.k _ 75, OMA.k _ 4, OMA.k _ 39, OMA.k _ 72, OMA.k _ 11, OMA.k _ 0, OMA.k _ 9,
+    OMA.k _ 14, OMA.k _ 45, OMA.k _ 12, OMA.k _ 5, OMA.k _ 54, OMA.k _ 15, OMA.k _ 8, OMA.k _ 21,
+    OMA.k _ 0, OMA.k _ 11, OMA.k _ 24, OMA.k _ 3, OMA.k _ 22, OMA.k _ 15, OMA.k _ 0, OMA.k _ 59,
+    OMA.k _ 18, OMA.k _ 3, OMA.k _ 10, OMA.k _ 69, OMA.k _ 0, OMA.k _ 7, OMA.k _ 24, OMA.k _ 33,
+    OMA.k _ 4, OMA.k _ 39, OMA.k _ 78, OMA.k _ 7, OMA.k _ 0, OMA.k _ 21, OMA.k _ 16, OMA.k _ 3,
+    OMA.k _ 18, OMA.k _ 13, OMA.k _ 0, OMA.k _ 15, OMA.k _ 22, OMA.k _ 9, OMA.k _ 18, OMA.k _ 11,
+    OMA.k _ 6, OMA.k _ 27, OMA.k _ 8, OMA.k _ 15, OMA.k _ 24, OMA.k _ 11, OMA.k _ 0, OMA.k _ 27,
+    OMA.k _ 2, OMA.k _ 15, OMA.k _ 0, OMA.k _ 5, OMA.k _ 6, OMA.k _ 3, OMA.k _ 4, OMA.k _ 9,
+    OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 9, OMA.k _ 4, OMA.k _ 3, OMA.k _ 6, OMA.k _ 5,
+    OMA.k _ 0, OMA.k _ 9, OMA.k _ 2, OMA.k _ 9, OMA.k _ 0, OMA.k _ 5, OMA.k _ 6, OMA.k _ 3,
+    OMA.k _ 4, OMA.k _ 15, OMA.k _ 0, OMA.k _ 1, OMA.k _ 0, OMA.k _ 9, OMA.k _ 10, OMA.k _ 51,
+    OMA.k _ 6, OMA.k _ 5, OMA.k _ 6, OMA.k _ 27, OMA.k _ 20, OMA.k _ 129, OMA.k _ 0, OMA.k _ 1,
+    OMA.k _ 0, OMA.k _ 15, OMA.k _ 14, OMA.k _ 183, OMA.k _ 18, OMA.k _ 17, OMA.k _ 36, OMA.k _ 9,
+    OMA.k _ 8, OMA.k _ 33, OMA.k _ 12, OMA.k _ 11, OMA.k _ 114, OMA.k _ 33, OMA.k _ 28, OMA.k _ 27,
+    OMA.k _ 0, OMA.k _ 29, OMA.k _ 108, OMA.k _ 3, OMA.k _ 22, OMA.k _ 21, OMA.k _ 0, OMA.k _ 23,
+    OMA.k _ 48, OMA.k _ 105, OMA.k _ 46, OMA.k _ 129, OMA.k _ 30, OMA.k _ 13, OMA.k _ 42,
+    OMA.k _ 15, OMA.k _ 10, OMA.k _ 93, OMA.k _ 12, OMA.k _ 37, OMA.k _ 36, OMA.k _ 21, OMA.k _ 62,
+    OMA.k _ 171, OMA.k _ 18, OMA.k _ 65, OMA.k _ 0, OMA.k _ 57, OMA.k _ 2, OMA.k _ 147, OMA.k _ 0,
+    OMA.k _ 25, OMA.k _ 78, OMA.k _ 51, OMA.k _ 8, OMA.k _ 75, OMA.k _ 6, OMA.k _ 53, OMA.k _ 108,
+    OMA.k _ 75, OMA.k _ 70, OMA.k _ 15, OMA.k _ 0, OMA.k _ 13, OMA.k _ 102, OMA.k _ 39, OMA.k _ 64,
+    OMA.k _ 63, OMA.k _ 42, OMA.k _ 7, OMA.k _ 90, OMA.k _ 81, OMA.k _ 80, OMA.k _ 93, OMA.k _ 102,
+    OMA.k _ 29, OMA.k _ 0, OMA.k _ 27, OMA.k _ 32, OMA.k _ 87, OMA.k _ 30, OMA.k _ 79, OMA.k _ 78,
+    OMA.k _ 21, OMA.k _ 82, OMA.k _ 81, OMA.k _ 24, OMA.k _ 83, OMA.k _ 42, OMA.k _ 63, OMA.k _ 14,
+    OMA.k _ 99, OMA.k _ 42, OMA.k _ 17, OMA.k _ 102, OMA.k _ 75, OMA.k _ 34, OMA.k _ 93,
+    OMA.k _ 36, OMA.k _ 53, OMA.k _ 96, OMA.k _ 51, OMA.k _ 100, OMA.k _ 27, OMA.k _ 0, OMA.k _ 29,
+    OMA.k _ 60, OMA.k _ 3, OMA.k _ 58, OMA.k _ 105, OMA.k _ 0, OMA.k _ 49, OMA.k _ 132, OMA.k _ 63,
+    OMA.k _ 38, OMA.k _ 141, OMA.k _ 54, OMA.k _ 13, OMA.k _ 42, OMA.k _ 15, OMA.k _ 10,
+    OMA.k _ 45, OMA.k _ 12, OMA.k _ 47]
 
 end OMA.Sol_oeis_a325142_R1_H2_R1_H2_R1_H2
 
