@@ -10,6 +10,8 @@ modulo 3 because no factor of the divisor sum can be divisible by 3.
 open Finset
 private def wt (s : Finset ℕ) := ∑ x ∈ s, x
 private def hits (s : Finset ℕ) (i : ℕ) := ∃ t ⊆ s, wt t = i
+private lemma kk_ {s : Finset ℕ} {i : ℕ} (t : Finset ℕ) (a : t ⊆ s := by decide)
+    (b : wt t = i := by decide) : hits s i := ⟨t,a,b⟩
 private def band (s : Finset ℕ) (a : ℕ) :=
   ∀ i, a ≤ i → i + a ≤ wt s → hits s i
 
@@ -239,54 +241,14 @@ private lemma initial : band start 12 := by
   change i+12 ≤ 71 at hi
   have u : i ≤ 59 := by omega
   interval_cases i
-  · exact ⟨{3,9},by decide,by decide⟩
-  · exact ⟨{13},by decide,by decide⟩
-  · exact ⟨{1,13},by decide,by decide⟩
-  · exact ⟨{15},by decide,by decide⟩
-  · exact ⟨{1,15},by decide,by decide⟩
-  · exact ⟨{1,3,13},by decide,by decide⟩
-  · exact ⟨{3,15},by decide,by decide⟩
-  · exact ⟨{1,3,15},by decide,by decide⟩
-  · exact ⟨{5,15},by decide,by decide⟩
-  · exact ⟨{1,5,15},by decide,by decide⟩
-  · exact ⟨{9,13},by decide,by decide⟩
-  · exact ⟨{1,9,13},by decide,by decide⟩
-  · exact ⟨{9,15},by decide,by decide⟩
-  · exact ⟨{25},by decide,by decide⟩
-  · exact ⟨{1,25},by decide,by decide⟩
-  · exact ⟨{3,9,15},by decide,by decide⟩
-  · exact ⟨{3,25},by decide,by decide⟩
-  · exact ⟨{1,3,25},by decide,by decide⟩
-  · exact ⟨{5,25},by decide,by decide⟩
-  · exact ⟨{1,5,25},by decide,by decide⟩
-  · exact ⟨{1,3,13,15},by decide,by decide⟩
-  · exact ⟨{3,5,25},by decide,by decide⟩
-  · exact ⟨{9,25},by decide,by decide⟩
-  · exact ⟨{1,9,25},by decide,by decide⟩
-  · exact ⟨{3,5,13,15},by decide,by decide⟩
-  · exact ⟨{3,9,25},by decide,by decide⟩
-  · exact ⟨{13,25},by decide,by decide⟩
-  · exact ⟨{1,13,25},by decide,by decide⟩
-  · exact ⟨{15,25},by decide,by decide⟩
-  · exact ⟨{1,15,25},by decide,by decide⟩
-  · exact ⟨{1,3,13,25},by decide,by decide⟩
-  · exact ⟨{3,15,25},by decide,by decide⟩
-  · exact ⟨{1,3,15,25},by decide,by decide⟩
-  · exact ⟨{5,15,25},by decide,by decide⟩
-  · exact ⟨{1,5,15,25},by decide,by decide⟩
-  · exact ⟨{9,13,25},by decide,by decide⟩
-  · exact ⟨{1,9,13,25},by decide,by decide⟩
-  · exact ⟨{9,15,25},by decide,by decide⟩
-  · exact ⟨{1,9,15,25},by decide,by decide⟩
-  · exact ⟨{1,3,9,13,25},by decide,by decide⟩
-  · exact ⟨{3,9,15,25},by decide,by decide⟩
-  · exact ⟨{13,15,25},by decide,by decide⟩
-  · exact ⟨{1,13,15,25},by decide,by decide⟩
-  · exact ⟨{1,5,9,15,25},by decide,by decide⟩
-  · exact ⟨{3,13,15,25},by decide,by decide⟩
-  · exact ⟨{1,3,13,15,25},by decide,by decide⟩
-  · exact ⟨{5,13,15,25},by decide,by decide⟩
-  · exact ⟨{1,5,13,15,25},by decide,by decide⟩
+  exacts [kk_ {3,9},kk_ {13},kk_ {1,13},kk_ {15},kk_ {1,15},kk_ {1,3,13},kk_ {3,15},kk_ {1,3,15},
+    kk_ {5,15},kk_ {1,5,15},kk_ {9,13},kk_ {1,9,13},kk_ {9,15},kk_ {25},kk_ {1,25},kk_ {3,9,15},
+    kk_ {3,25},kk_ {1,3,25},kk_ {5,25},kk_ {1,5,25},kk_ {1,3,13,15},kk_ {3,5,25},kk_ {9,25},
+    kk_ {1,9,25},kk_ {3,5,13,15},kk_ {3,9,25},kk_ {13,25},kk_ {1,13,25},kk_ {15,25},kk_ {1,15,25},
+    kk_ {1,3,13,25},kk_ {3,15,25},kk_ {1,3,15,25},kk_ {5,15,25},kk_ {1,5,15,25},kk_ {9,13,25},
+    kk_ {1,9,13,25},kk_ {9,15,25},kk_ {1,9,15,25},kk_ {1,3,9,13,25},kk_ {3,9,15,25},
+    kk_ {13,15,25},kk_ {1,13,15,25},kk_ {1,5,9,15,25},kk_ {3,13,15,25},kk_ {1,3,13,15,25},
+    kk_ {5,13,15,25},kk_ {1,5,13,15,25}]
 private lemma smallH {n E D : ℕ} (odd : Odd n) (mult : 4 ∣ D)
     (pos : 0<E) (lo : E<12) (eq : 2*n+E = D) : E=2 ∨ E=6 ∨ E=10 := by
   obtain ⟨w,hw⟩ := odd
@@ -403,8 +365,7 @@ private lemma boxH (t p q r s : ℕ) (T : t.Prime) (P : p.Prime) (Q : q.Prime) (
       (by decide : 52514%3=0 ∨ 52514%3=2) T (by clear * - ht hp hq hr hs; omega)) P (by clear * - ht hp hq hr hs; omega)) Q (by clear * - ht hp hq hr hs; omega)) R (by clear * - ht hp hq hr hs; omega)) S (by clear * - ht hp hq hr hs; omega)
     change _ = 0 ∨ _ = 1 at v
     exact False.elim (noTwo (dvd_mul_of_dvd_left (by decide) _) v eq)
-  · exact ⟨{1,5},by decide,by decide⟩
-  · exact ⟨{1,9},by decide,by decide⟩
+  exacts [kk_ {1,5},kk_ {1,9}]
 
 private lemma caseH :
   let closes := fun (slots : List (ℕ × ℕ × Bool)) (next remaining bound : ℕ) =>

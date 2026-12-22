@@ -11,6 +11,8 @@ a modulus for the tail rule out the residual cases.
 open Finset
 private def wt (s : Finset ℕ) := ∑ x ∈ s, x
 private def hits (s : Finset ℕ) (i : ℕ) := ∃ t ⊆ s, wt t = i
+private lemma kk_ {s : Finset ℕ} {i : ℕ} (t : Finset ℕ) (a : t ⊆ s := by decide)
+    (b : wt t = i := by decide) : hits s i := ⟨t,a,b⟩
 private def band (s : Finset ℕ) (a : ℕ) :=
   ∀ i, a ≤ i → i + a ≤ wt s → hits s i
 
@@ -305,114 +307,27 @@ private lemma initial : band start 23 := by
   change i+23 ≤ 153 at hi
   have top : i ≤ 130 := by omega
   interval_cases i
-  · exact ⟨{23},by decide,by decide⟩
-  · exact ⟨{9,15},by decide,by decide⟩
-  · exact ⟨{25},by decide,by decide⟩
-  · exact ⟨{3,23},by decide,by decide⟩
-  · exact ⟨{3,9,15},by decide,by decide⟩
-  · exact ⟨{5,23},by decide,by decide⟩
-  · exact ⟨{29},by decide,by decide⟩
-  · exact ⟨{5,25},by decide,by decide⟩
-  · exact ⟨{3,5,23},by decide,by decide⟩
-  · exact ⟨{9,23},by decide,by decide⟩
-  · exact ⟨{1,9,23},by decide,by decide⟩
-  · exact ⟨{9,25},by decide,by decide⟩
-  · exact ⟨{3,9,23},by decide,by decide⟩
-  · exact ⟨{1,3,9,23},by decide,by decide⟩
-  · exact ⟨{5,9,23},by decide,by decide⟩
-  · exact ⟨{15,23},by decide,by decide⟩
-  · exact ⟨{1,15,23},by decide,by decide⟩
-  · exact ⟨{15,25},by decide,by decide⟩
-  · exact ⟨{3,15,23},by decide,by decide⟩
-  · exact ⟨{1,3,15,23},by decide,by decide⟩
-  · exact ⟨{43},by decide,by decide⟩
-  · exact ⟨{15,29},by decide,by decide⟩
-  · exact ⟨{5,15,25},by decide,by decide⟩
-  · exact ⟨{3,43},by decide,by decide⟩
-  · exact ⟨{9,15,23},by decide,by decide⟩
-  · exact ⟨{23,25},by decide,by decide⟩
-  · exact ⟨{9,15,25},by decide,by decide⟩
-  · exact ⟨{3,9,15,23},by decide,by decide⟩
-  · exact ⟨{3,23,25},by decide,by decide⟩
-  · exact ⟨{23,29},by decide,by decide⟩
-  · exact ⟨{5,23,25},by decide,by decide⟩
-  · exact ⟨{25,29},by decide,by decide⟩
-  · exact ⟨{3,23,29},by decide,by decide⟩
-  · exact ⟨{3,5,23,25},by decide,by decide⟩
-  · exact ⟨{9,23,25},by decide,by decide⟩
-  · exact ⟨{15,43},by decide,by decide⟩
-  · exact ⟨{5,25,29},by decide,by decide⟩
-  · exact ⟨{3,9,23,25},by decide,by decide⟩
-  · exact ⟨{9,23,29},by decide,by decide⟩
-  · exact ⟨{5,9,23,25},by decide,by decide⟩
-  · exact ⟨{15,23,25},by decide,by decide⟩
-  · exact ⟨{1,15,23,25},by decide,by decide⟩
-  · exact ⟨{3,5,9,23,25},by decide,by decide⟩
-  · exact ⟨{23,43},by decide,by decide⟩
-  · exact ⟨{15,23,29},by decide,by decide⟩
-  · exact ⟨{25,43},by decide,by decide⟩
-  · exact ⟨{15,25,29},by decide,by decide⟩
-  · exact ⟨{3,15,23,29},by decide,by decide⟩
-  · exact ⟨{5,23,43},by decide,by decide⟩
-  · exact ⟨{29,43},by decide,by decide⟩
-  · exact ⟨{5,25,43},by decide,by decide⟩
-  · exact ⟨{5,15,25,29},by decide,by decide⟩
-  · exact ⟨{9,23,43},by decide,by decide⟩
-  · exact ⟨{9,15,23,29},by decide,by decide⟩
-  · exact ⟨{23,25,29},by decide,by decide⟩
-  · exact ⟨{9,15,25,29},by decide,by decide⟩
-  · exact ⟨{3,9,15,23,29},by decide,by decide⟩
-  · exact ⟨{3,23,25,29},by decide,by decide⟩
-  · exact ⟨{15,23,43},by decide,by decide⟩
-  · exact ⟨{5,23,25,29},by decide,by decide⟩
-  · exact ⟨{15,25,43},by decide,by decide⟩
-  · exact ⟨{3,15,23,43},by decide,by decide⟩
-  · exact ⟨{3,5,23,25,29},by decide,by decide⟩
-  · exact ⟨{9,23,25,29},by decide,by decide⟩
-  · exact ⟨{15,29,43},by decide,by decide⟩
-  · exact ⟨{5,15,25,43},by decide,by decide⟩
-  · exact ⟨{3,9,23,25,29},by decide,by decide⟩
-  · exact ⟨{9,15,23,43},by decide,by decide⟩
-  · exact ⟨{23,25,43},by decide,by decide⟩
-  · exact ⟨{15,23,25,29},by decide,by decide⟩
-  · exact ⟨{1,15,23,25,29},by decide,by decide⟩
-  · exact ⟨{3,23,25,43},by decide,by decide⟩
-  · exact ⟨{23,29,43},by decide,by decide⟩
-  · exact ⟨{5,23,25,43},by decide,by decide⟩
-  · exact ⟨{25,29,43},by decide,by decide⟩
-  · exact ⟨{3,23,29,43},by decide,by decide⟩
-  · exact ⟨{3,5,23,25,43},by decide,by decide⟩
-  · exact ⟨{9,23,25,43},by decide,by decide⟩
-  · exact ⟨{9,15,23,25,29},by decide,by decide⟩
-  · exact ⟨{5,25,29,43},by decide,by decide⟩
-  · exact ⟨{3,9,23,25,43},by decide,by decide⟩
-  · exact ⟨{9,23,29,43},by decide,by decide⟩
-  · exact ⟨{5,9,23,25,43},by decide,by decide⟩
-  · exact ⟨{15,23,25,43},by decide,by decide⟩
-  · exact ⟨{1,15,23,25,43},by decide,by decide⟩
-  · exact ⟨{3,5,9,23,25,43},by decide,by decide⟩
-  · exact ⟨{3,15,23,25,43},by decide,by decide⟩
-  · exact ⟨{15,23,29,43},by decide,by decide⟩
-  · exact ⟨{5,15,23,25,43},by decide,by decide⟩
-  · exact ⟨{15,25,29,43},by decide,by decide⟩
-  · exact ⟨{3,15,23,29,43},by decide,by decide⟩
-  · exact ⟨{3,5,15,23,25,43},by decide,by decide⟩
-  · exact ⟨{9,15,23,25,43},by decide,by decide⟩
-  · exact ⟨{1,9,15,23,25,43},by decide,by decide⟩
-  · exact ⟨{5,15,25,29,43},by decide,by decide⟩
-  · exact ⟨{3,9,15,23,25,43},by decide,by decide⟩
-  · exact ⟨{9,15,23,29,43},by decide,by decide⟩
-  · exact ⟨{23,25,29,43},by decide,by decide⟩
-  · exact ⟨{9,15,25,29,43},by decide,by decide⟩
-  · exact ⟨{3,9,15,23,29,43},by decide,by decide⟩
-  · exact ⟨{3,23,25,29,43},by decide,by decide⟩
-  · exact ⟨{5,9,15,23,29,43},by decide,by decide⟩
-  · exact ⟨{5,23,25,29,43},by decide,by decide⟩
-  · exact ⟨{5,9,15,25,29,43},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,23,29,43},by decide,by decide⟩
-  · exact ⟨{3,5,23,25,29,43},by decide,by decide⟩
-  · exact ⟨{9,23,25,29,43},by decide,by decide⟩
-  · exact ⟨{1,9,23,25,29,43},by decide,by decide⟩
+  exacts [kk_ {23},kk_ {9,15},kk_ {25},kk_ {3,23},kk_ {3,9,15},kk_ {5,23},kk_ {29},kk_ {5,25},
+    kk_ {3,5,23},kk_ {9,23},kk_ {1,9,23},kk_ {9,25},kk_ {3,9,23},kk_ {1,3,9,23},kk_ {5,9,23},
+    kk_ {15,23},kk_ {1,15,23},kk_ {15,25},kk_ {3,15,23},kk_ {1,3,15,23},kk_ {43},kk_ {15,29},
+    kk_ {5,15,25},kk_ {3,43},kk_ {9,15,23},kk_ {23,25},kk_ {9,15,25},kk_ {3,9,15,23},
+    kk_ {3,23,25},kk_ {23,29},kk_ {5,23,25},kk_ {25,29},kk_ {3,23,29},kk_ {3,5,23,25},
+    kk_ {9,23,25},kk_ {15,43},kk_ {5,25,29},kk_ {3,9,23,25},kk_ {9,23,29},kk_ {5,9,23,25},
+    kk_ {15,23,25},kk_ {1,15,23,25},kk_ {3,5,9,23,25},kk_ {23,43},kk_ {15,23,29},kk_ {25,43},
+    kk_ {15,25,29},kk_ {3,15,23,29},kk_ {5,23,43},kk_ {29,43},kk_ {5,25,43},kk_ {5,15,25,29},
+    kk_ {9,23,43},kk_ {9,15,23,29},kk_ {23,25,29},kk_ {9,15,25,29},kk_ {3,9,15,23,29},
+    kk_ {3,23,25,29},kk_ {15,23,43},kk_ {5,23,25,29},kk_ {15,25,43},kk_ {3,15,23,43},
+    kk_ {3,5,23,25,29},kk_ {9,23,25,29},kk_ {15,29,43},kk_ {5,15,25,43},kk_ {3,9,23,25,29},
+    kk_ {9,15,23,43},kk_ {23,25,43},kk_ {15,23,25,29},kk_ {1,15,23,25,29},kk_ {3,23,25,43},
+    kk_ {23,29,43},kk_ {5,23,25,43},kk_ {25,29,43},kk_ {3,23,29,43},kk_ {3,5,23,25,43},
+    kk_ {9,23,25,43},kk_ {9,15,23,25,29},kk_ {5,25,29,43},kk_ {3,9,23,25,43},kk_ {9,23,29,43},
+    kk_ {5,9,23,25,43},kk_ {15,23,25,43},kk_ {1,15,23,25,43},kk_ {3,5,9,23,25,43},
+    kk_ {3,15,23,25,43},kk_ {15,23,29,43},kk_ {5,15,23,25,43},kk_ {15,25,29,43},
+    kk_ {3,15,23,29,43},kk_ {3,5,15,23,25,43},kk_ {9,15,23,25,43},kk_ {1,9,15,23,25,43},
+    kk_ {5,15,25,29,43},kk_ {3,9,15,23,25,43},kk_ {9,15,23,29,43},kk_ {23,25,29,43},
+    kk_ {9,15,25,29,43},kk_ {3,9,15,23,29,43},kk_ {3,23,25,29,43},kk_ {5,9,15,23,29,43},
+    kk_ {5,23,25,29,43},kk_ {5,9,15,25,29,43},kk_ {3,5,9,15,23,29,43},kk_ {3,5,23,25,29,43},
+    kk_ {9,23,25,29,43},kk_ {1,9,23,25,29,43}]
 
 private def divisorsList : List ℕ := [1, 3, 5, 9, 15, 23, 25, 29, 43, 45, 69, 75, 87, 115, 129, 145, 207, 215, 225, 261, 345, 387, 435, 575, 645, 667, 725, 841, 989, 1035, 1075, 1247, 1305, 1725, 1935, 2001, 2175, 2523, 2967, 3225, 3335, 3741, 4205, 4945, 5175, 6003, 6235, 6525, 7569, 8901, 9675, 10005, 11223, 12615, 14835, 16675, 18705, 19343, 21025, 24725, 28681, 30015, 31175, 36163, 37845, 44505, 50025, 56115, 58029, 63075, 74175, 86043, 93525, 96715, 108489, 143405, 150075, 174087, 180815, 189225, 222525, 258129, 280575, 290145, 325467, 430215, 483575, 542445, 717025, 831749, 870435, 904075, 1290645, 1450725, 1627335, 2151075, 2495247, 2712225, 4158745, 4352175, 6453225, 7485741, 8136675, 12476235, 20793725, 37428705, 62381175]
 set_option maxRecDepth 6000 in
@@ -610,15 +525,8 @@ private lemma solve {a b c : ℕ} {p0 p1 p2 p3 a0 a1 a2 a3 : ℕ}
   · clear he
     have h : E = 4 ∨ E = 6 ∨ E = 8 ∨ E = 10 ∨ E = 12 ∨ E = 14 ∨ E = 16 ∨ E = 18 ∨ E = 20 := by omega
     rcases h with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-    · exact ⟨{1,3},by decide,by decide⟩
-    · exact ⟨{1,5},by decide,by decide⟩
-    · exact ⟨{3,5},by decide,by decide⟩
-    · exact ⟨{1,9},by decide,by decide⟩
-    · exact ⟨{3,9},by decide,by decide⟩
-    · exact ⟨{5,9},by decide,by decide⟩
-    · exact ⟨{1,15},by decide,by decide⟩
-    · exact ⟨{3,15},by decide,by decide⟩
-    · exact ⟨{5,15},by decide,by decide⟩
+    exacts [kk_ {1,3},kk_ {1,5},kk_ {3,5},kk_ {1,9},kk_ {3,9},kk_ {5,9},kk_ {1,15},kk_ {3,15},
+      kk_ {5,15}]
   have eq : E = 2 ∨ E = 22 := not_not.mp ne
   exfalso
   have dv : Nat.gcd (D a b c) (F a b c) ∣ 22 := by

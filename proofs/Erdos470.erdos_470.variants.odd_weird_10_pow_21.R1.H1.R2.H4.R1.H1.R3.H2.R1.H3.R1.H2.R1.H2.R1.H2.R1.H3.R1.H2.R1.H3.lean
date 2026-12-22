@@ -10,6 +10,8 @@ absorbs overlaps even when a prefix prime occurs with higher multiplicity.
 open Finset
 private def wt (s : Finset ℕ) := ∑ x ∈ s, x
 private def hits (s : Finset ℕ) (i : ℕ) := ∃ t ⊆ s, wt t = i
+private lemma kk_ {s : Finset ℕ} {i : ℕ} (t : Finset ℕ) (a : t ⊆ s := by decide)
+    (b : wt t = i := by decide) : hits s i := ⟨t,a,b⟩
 private def band (s : Finset ℕ) (a : ℕ) :=
   ∀ i, a ≤ i → i + a ≤ wt s → hits s i
 
@@ -196,56 +198,14 @@ private lemma initial : band start 12 := by
   change i+12 ≤ 73 at hi
   have top : i ≤ 61 := by omega
   interval_cases i
-  · exact ⟨{3,9},by decide,by decide⟩
-  · exact ⟨{13},by decide,by decide⟩
-  · exact ⟨{5,9},by decide,by decide⟩
-  · exact ⟨{15},by decide,by decide⟩
-  · exact ⟨{3,13},by decide,by decide⟩
-  · exact ⟨{3,5,9},by decide,by decide⟩
-  · exact ⟨{5,13},by decide,by decide⟩
-  · exact ⟨{1,5,13},by decide,by decide⟩
-  · exact ⟨{5,15},by decide,by decide⟩
-  · exact ⟨{3,5,13},by decide,by decide⟩
-  · exact ⟨{9,13},by decide,by decide⟩
-  · exact ⟨{1,9,13},by decide,by decide⟩
-  · exact ⟨{9,15},by decide,by decide⟩
-  · exact ⟨{3,9,13},by decide,by decide⟩
-  · exact ⟨{1,3,9,13},by decide,by decide⟩
-  · exact ⟨{27},by decide,by decide⟩
-  · exact ⟨{13,15},by decide,by decide⟩
-  · exact ⟨{5,9,15},by decide,by decide⟩
-  · exact ⟨{3,27},by decide,by decide⟩
-  · exact ⟨{3,13,15},by decide,by decide⟩
-  · exact ⟨{5,27},by decide,by decide⟩
-  · exact ⟨{5,13,15},by decide,by decide⟩
-  · exact ⟨{1,5,13,15},by decide,by decide⟩
-  · exact ⟨{3,5,27},by decide,by decide⟩
-  · exact ⟨{9,27},by decide,by decide⟩
-  · exact ⟨{9,13,15},by decide,by decide⟩
-  · exact ⟨{1,9,13,15},by decide,by decide⟩
-  · exact ⟨{3,9,27},by decide,by decide⟩
-  · exact ⟨{13,27},by decide,by decide⟩
-  · exact ⟨{5,9,27},by decide,by decide⟩
-  · exact ⟨{15,27},by decide,by decide⟩
-  · exact ⟨{3,13,27},by decide,by decide⟩
-  · exact ⟨{3,5,9,27},by decide,by decide⟩
-  · exact ⟨{5,13,27},by decide,by decide⟩
-  · exact ⟨{1,5,13,27},by decide,by decide⟩
-  · exact ⟨{5,15,27},by decide,by decide⟩
-  · exact ⟨{3,5,13,27},by decide,by decide⟩
-  · exact ⟨{9,13,27},by decide,by decide⟩
-  · exact ⟨{1,9,13,27},by decide,by decide⟩
-  · exact ⟨{9,15,27},by decide,by decide⟩
-  · exact ⟨{3,9,13,27},by decide,by decide⟩
-  · exact ⟨{1,3,9,13,27},by decide,by decide⟩
-  · exact ⟨{5,9,13,27},by decide,by decide⟩
-  · exact ⟨{13,15,27},by decide,by decide⟩
-  · exact ⟨{5,9,15,27},by decide,by decide⟩
-  · exact ⟨{3,5,9,13,27},by decide,by decide⟩
-  · exact ⟨{3,13,15,27},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,27},by decide,by decide⟩
-  · exact ⟨{5,13,15,27},by decide,by decide⟩
-  · exact ⟨{1,5,13,15,27},by decide,by decide⟩
+  exacts [kk_ {3,9},kk_ {13},kk_ {5,9},kk_ {15},kk_ {3,13},kk_ {3,5,9},kk_ {5,13},kk_ {1,5,13},
+    kk_ {5,15},kk_ {3,5,13},kk_ {9,13},kk_ {1,9,13},kk_ {9,15},kk_ {3,9,13},kk_ {1,3,9,13},
+    kk_ {27},kk_ {13,15},kk_ {5,9,15},kk_ {3,27},kk_ {3,13,15},kk_ {5,27},kk_ {5,13,15},
+    kk_ {1,5,13,15},kk_ {3,5,27},kk_ {9,27},kk_ {9,13,15},kk_ {1,9,13,15},kk_ {3,9,27},
+    kk_ {13,27},kk_ {5,9,27},kk_ {15,27},kk_ {3,13,27},kk_ {3,5,9,27},kk_ {5,13,27},
+    kk_ {1,5,13,27},kk_ {5,15,27},kk_ {3,5,13,27},kk_ {9,13,27},kk_ {1,9,13,27},kk_ {9,15,27},
+    kk_ {3,9,13,27},kk_ {1,3,9,13,27},kk_ {5,9,13,27},kk_ {13,15,27},kk_ {5,9,15,27},
+    kk_ {3,5,9,13,27},kk_ {3,13,15,27},kk_ {3,5,9,15,27},kk_ {5,13,15,27},kk_ {1,5,13,15,27}]
 
 private def divisorsList : List ℕ := [1, 3, 5, 9, 13, 15, 27, 39, 45, 61, 65, 81, 117, 135, 151, 183, 195, 305, 351, 405, 453, 549, 585, 755, 793, 915, 1053, 1359, 1647, 1755, 1963, 2265, 2379, 2745, 3965, 4077, 4941, 5265, 5889, 6795, 7137, 8235, 9211, 9815, 11895, 12231, 17667, 20385, 21411, 24705, 27633, 29445, 35685, 46055, 53001, 61155, 64233, 82899, 88335, 107055, 119743, 138165, 159003, 248697, 265005, 321165, 359229, 414495, 598715, 746091, 795015, 1077687, 1243485, 1796145, 3233061, 3730455, 5388435, 9699183, 16165305]
 set_option maxRecDepth 6000 in
