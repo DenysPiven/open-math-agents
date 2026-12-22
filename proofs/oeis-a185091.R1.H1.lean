@@ -1,406 +1,67 @@
 import OMAReductions.R_oeis_a185091_R1
 
+open OMA.S_oeis_a185091 OMA.R_oeis_a185091_R1 in
+theorem kk_ (n p q : ℕ) (h : noncomposite p ∧ noncomposite q ∧ 2 * n - 1 = 2 * p + q := by refine ⟨by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩) :
+    ∃ p q : ℕ, noncomposite p ∧ noncomposite q ∧ 2 * n - 1 = 2 * p + q := ⟨p, q, h⟩
 set_option maxHeartbeats 0 in
 theorem OMA.solution : OMA.R_oeis_a185091_R1.H1 := by
   unfold OMA.R_oeis_a185091_R1.H1
   intro n hn2 hn
   interval_cases n
-  · exact ⟨1, 1, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 3, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 5, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 7, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 7, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 11, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 13, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 13, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 17, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 19, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 19, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 23, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 23, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 23, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 29, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 31, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 31, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 31, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 37, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 37, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 41, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 43, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 43, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 47, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 47, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 47, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 53, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 53, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 53, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 59, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 61, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 61, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 61, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 67, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 67, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 71, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 73, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 73, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 73, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 79, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 79, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 83, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 83, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 83, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 89, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 89, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 89, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 83, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 97, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 97, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 101, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 103, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 103, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 107, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 109, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 109, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 113, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 113, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 113, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 107, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 113, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 103, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 113, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 127, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 127, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 131, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 131, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 131, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 137, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 139, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 139, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 139, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 137, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 139, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 149, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 151, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 151, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 151, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 157, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 157, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 157, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 163, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 163, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 167, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 167, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 167, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 173, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 173, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 173, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 179, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 181, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 181, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 181, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 179, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 181, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 191, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 193, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 193, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 197, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 199, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 199, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 199, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 197, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 199, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 197, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 211, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 211, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 211, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 197, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 211, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨13, 197, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 223, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 223, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 227, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 229, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 229, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 233, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 233, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 233, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 239, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 241, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 241, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 241, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 239, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 241, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 251, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 251, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 251, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 257, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 257, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 257, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 263, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 263, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 263, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 269, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 271, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 271, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 271, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 277, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 277, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 281, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 283, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 283, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 283, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 281, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 283, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 293, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 293, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 293, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨19, 263, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 293, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 283, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 293, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 307, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 307, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 311, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 313, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 313, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 317, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 317, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 317, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 311, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 317, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 307, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 317, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 331, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 331, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 331, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 337, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 337, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 337, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 331, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 337, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 347, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 349, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 349, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 353, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 353, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 353, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 359, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 359, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 359, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 353, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 367, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 367, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 367, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 373, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 373, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 373, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 379, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 379, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 383, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 383, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 383, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 389, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 389, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 389, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 383, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 397, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 397, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 401, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 401, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 401, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨13, 383, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 409, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 409, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 409, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨17, 383, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 409, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 419, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 421, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 421, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 421, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 419, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 421, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 431, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 433, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 433, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 433, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 439, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 439, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 443, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 443, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 443, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 449, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 449, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 449, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 443, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 457, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 457, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 461, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 463, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 463, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 467, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 467, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 467, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 461, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 467, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 457, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 479, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 479, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 479, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨13, 461, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 487, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 487, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 491, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 491, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 491, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨19, 461, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 499, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 499, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 503, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 503, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 503, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 509, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 509, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 509, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 503, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 509, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 499, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 521, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 523, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 523, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 523, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 521, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 523, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 521, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 523, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨41, 457, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨19, 503, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 541, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 541, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 541, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 547, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 547, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 547, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 541, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 547, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 557, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 557, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 557, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 563, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 563, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 563, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 569, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 571, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 571, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 571, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 577, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 577, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 577, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 571, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 577, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 587, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 587, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 587, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 593, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 593, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 593, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 599, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 601, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 601, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 601, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 607, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 607, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 607, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 613, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 613, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 617, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 619, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 619, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 619, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 617, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 619, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 617, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 631, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 631, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 631, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 617, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 631, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 641, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 643, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 643, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 647, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 647, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 647, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 653, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 653, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 653, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 659, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 661, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 661, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 661, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 659, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 661, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 659, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 673, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 673, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 677, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 677, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 677, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 683, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 683, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 683, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 677, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 691, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 691, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 691, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 677, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 691, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 701, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 701, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 701, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨13, 683, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 709, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 709, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 709, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨13, 691, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 709, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 719, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 719, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 719, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨13, 701, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 727, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 727, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 727, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 733, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 733, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 733, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 739, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 739, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 743, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 743, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 743, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨37, 677, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 751, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 751, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 751, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 757, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 757, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 761, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 761, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 761, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨13, 743, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 769, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 769, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 773, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 773, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 773, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨19, 743, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 773, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨17, 751, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨7, 773, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 787, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨2, 787, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨3, 787, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨11, 773, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨5, 787, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
-  · exact ⟨1, 797, by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num [OMA.S_oeis_a185091.noncomposite], by norm_num⟩
+  exacts [kk_ _ 1 1, kk_ _ 1 3, kk_ _ 1 5, kk_ _ 1 7, kk_ _ 2 7, kk_ _ 1 11, kk_ _ 1 13,
+    kk_ _ 2 13, kk_ _ 1 17, kk_ _ 1 19, kk_ _ 2 19, kk_ _ 1 23, kk_ _ 2 23, kk_ _ 3 23, kk_ _ 1 29,
+    kk_ _ 1 31, kk_ _ 2 31, kk_ _ 3 31, kk_ _ 1 37, kk_ _ 2 37, kk_ _ 1 41, kk_ _ 1 43, kk_ _ 2 43,
+    kk_ _ 1 47, kk_ _ 2 47, kk_ _ 3 47, kk_ _ 1 53, kk_ _ 2 53, kk_ _ 3 53, kk_ _ 1 59, kk_ _ 1 61,
+    kk_ _ 2 61, kk_ _ 3 61, kk_ _ 1 67, kk_ _ 2 67, kk_ _ 1 71, kk_ _ 1 73, kk_ _ 2 73, kk_ _ 3 73,
+    kk_ _ 1 79, kk_ _ 2 79, kk_ _ 1 83, kk_ _ 2 83, kk_ _ 3 83, kk_ _ 1 89, kk_ _ 2 89, kk_ _ 3 89,
+    kk_ _ 7 83, kk_ _ 1 97, kk_ _ 2 97, kk_ _ 1 101, kk_ _ 1 103, kk_ _ 2 103, kk_ _ 1 107,
+    kk_ _ 1 109, kk_ _ 2 109, kk_ _ 1 113, kk_ _ 2 113, kk_ _ 3 113, kk_ _ 7 107, kk_ _ 5 113,
+    kk_ _ 11 103, kk_ _ 7 113, kk_ _ 1 127, kk_ _ 2 127, kk_ _ 1 131, kk_ _ 2 131, kk_ _ 3 131,
+    kk_ _ 1 137, kk_ _ 1 139, kk_ _ 2 139, kk_ _ 3 139, kk_ _ 5 137, kk_ _ 5 139, kk_ _ 1 149,
+    kk_ _ 1 151, kk_ _ 2 151, kk_ _ 3 151, kk_ _ 1 157, kk_ _ 2 157, kk_ _ 3 157, kk_ _ 1 163,
+    kk_ _ 2 163, kk_ _ 1 167, kk_ _ 2 167, kk_ _ 3 167, kk_ _ 1 173, kk_ _ 2 173, kk_ _ 3 173,
+    kk_ _ 1 179, kk_ _ 1 181, kk_ _ 2 181, kk_ _ 3 181, kk_ _ 5 179, kk_ _ 5 181, kk_ _ 1 191,
+    kk_ _ 1 193, kk_ _ 2 193, kk_ _ 1 197, kk_ _ 1 199, kk_ _ 2 199, kk_ _ 3 199, kk_ _ 5 197,
+    kk_ _ 5 199, kk_ _ 7 197, kk_ _ 1 211, kk_ _ 2 211, kk_ _ 3 211, kk_ _ 11 197, kk_ _ 5 211,
+    kk_ _ 13 197, kk_ _ 1 223, kk_ _ 2 223, kk_ _ 1 227, kk_ _ 1 229, kk_ _ 2 229, kk_ _ 1 233,
+    kk_ _ 2 233, kk_ _ 3 233, kk_ _ 1 239, kk_ _ 1 241, kk_ _ 2 241, kk_ _ 3 241, kk_ _ 5 239,
+    kk_ _ 5 241, kk_ _ 1 251, kk_ _ 2 251, kk_ _ 3 251, kk_ _ 1 257, kk_ _ 2 257, kk_ _ 3 257,
+    kk_ _ 1 263, kk_ _ 2 263, kk_ _ 3 263, kk_ _ 1 269, kk_ _ 1 271, kk_ _ 2 271, kk_ _ 3 271,
+    kk_ _ 1 277, kk_ _ 2 277, kk_ _ 1 281, kk_ _ 1 283, kk_ _ 2 283, kk_ _ 3 283, kk_ _ 5 281,
+    kk_ _ 5 283, kk_ _ 1 293, kk_ _ 2 293, kk_ _ 3 293, kk_ _ 19 263, kk_ _ 5 293, kk_ _ 11 283,
+    kk_ _ 7 293, kk_ _ 1 307, kk_ _ 2 307, kk_ _ 1 311, kk_ _ 1 313, kk_ _ 2 313, kk_ _ 1 317,
+    kk_ _ 2 317, kk_ _ 3 317, kk_ _ 7 311, kk_ _ 5 317, kk_ _ 11 307, kk_ _ 7 317, kk_ _ 1 331,
+    kk_ _ 2 331, kk_ _ 3 331, kk_ _ 1 337, kk_ _ 2 337, kk_ _ 3 337, kk_ _ 7 331, kk_ _ 5 337,
+    kk_ _ 1 347, kk_ _ 1 349, kk_ _ 2 349, kk_ _ 1 353, kk_ _ 2 353, kk_ _ 3 353, kk_ _ 1 359,
+    kk_ _ 2 359, kk_ _ 3 359, kk_ _ 7 353, kk_ _ 1 367, kk_ _ 2 367, kk_ _ 3 367, kk_ _ 1 373,
+    kk_ _ 2 373, kk_ _ 3 373, kk_ _ 1 379, kk_ _ 2 379, kk_ _ 1 383, kk_ _ 2 383, kk_ _ 3 383,
+    kk_ _ 1 389, kk_ _ 2 389, kk_ _ 3 389, kk_ _ 7 383, kk_ _ 1 397, kk_ _ 2 397, kk_ _ 1 401,
+    kk_ _ 2 401, kk_ _ 3 401, kk_ _ 13 383, kk_ _ 1 409, kk_ _ 2 409, kk_ _ 3 409, kk_ _ 17 383,
+    kk_ _ 5 409, kk_ _ 1 419, kk_ _ 1 421, kk_ _ 2 421, kk_ _ 3 421, kk_ _ 5 419, kk_ _ 5 421,
+    kk_ _ 1 431, kk_ _ 1 433, kk_ _ 2 433, kk_ _ 3 433, kk_ _ 1 439, kk_ _ 2 439, kk_ _ 1 443,
+    kk_ _ 2 443, kk_ _ 3 443, kk_ _ 1 449, kk_ _ 2 449, kk_ _ 3 449, kk_ _ 7 443, kk_ _ 1 457,
+    kk_ _ 2 457, kk_ _ 1 461, kk_ _ 1 463, kk_ _ 2 463, kk_ _ 1 467, kk_ _ 2 467, kk_ _ 3 467,
+    kk_ _ 7 461, kk_ _ 5 467, kk_ _ 11 457, kk_ _ 1 479, kk_ _ 2 479, kk_ _ 3 479, kk_ _ 13 461,
+    kk_ _ 1 487, kk_ _ 2 487, kk_ _ 1 491, kk_ _ 2 491, kk_ _ 3 491, kk_ _ 19 461, kk_ _ 1 499,
+    kk_ _ 2 499, kk_ _ 1 503, kk_ _ 2 503, kk_ _ 3 503, kk_ _ 1 509, kk_ _ 2 509, kk_ _ 3 509,
+    kk_ _ 7 503, kk_ _ 5 509, kk_ _ 11 499, kk_ _ 1 521, kk_ _ 1 523, kk_ _ 2 523, kk_ _ 3 523,
+    kk_ _ 5 521, kk_ _ 5 523, kk_ _ 7 521, kk_ _ 7 523, kk_ _ 41 457, kk_ _ 19 503, kk_ _ 1 541,
+    kk_ _ 2 541, kk_ _ 3 541, kk_ _ 1 547, kk_ _ 2 547, kk_ _ 3 547, kk_ _ 7 541, kk_ _ 5 547,
+    kk_ _ 1 557, kk_ _ 2 557, kk_ _ 3 557, kk_ _ 1 563, kk_ _ 2 563, kk_ _ 3 563, kk_ _ 1 569,
+    kk_ _ 1 571, kk_ _ 2 571, kk_ _ 3 571, kk_ _ 1 577, kk_ _ 2 577, kk_ _ 3 577, kk_ _ 7 571,
+    kk_ _ 5 577, kk_ _ 1 587, kk_ _ 2 587, kk_ _ 3 587, kk_ _ 1 593, kk_ _ 2 593, kk_ _ 3 593,
+    kk_ _ 1 599, kk_ _ 1 601, kk_ _ 2 601, kk_ _ 3 601, kk_ _ 1 607, kk_ _ 2 607, kk_ _ 3 607,
+    kk_ _ 1 613, kk_ _ 2 613, kk_ _ 1 617, kk_ _ 1 619, kk_ _ 2 619, kk_ _ 3 619, kk_ _ 5 617,
+    kk_ _ 5 619, kk_ _ 7 617, kk_ _ 1 631, kk_ _ 2 631, kk_ _ 3 631, kk_ _ 11 617, kk_ _ 5 631,
+    kk_ _ 1 641, kk_ _ 1 643, kk_ _ 2 643, kk_ _ 1 647, kk_ _ 2 647, kk_ _ 3 647, kk_ _ 1 653,
+    kk_ _ 2 653, kk_ _ 3 653, kk_ _ 1 659, kk_ _ 1 661, kk_ _ 2 661, kk_ _ 3 661, kk_ _ 5 659,
+    kk_ _ 5 661, kk_ _ 7 659, kk_ _ 1 673, kk_ _ 2 673, kk_ _ 1 677, kk_ _ 2 677, kk_ _ 3 677,
+    kk_ _ 1 683, kk_ _ 2 683, kk_ _ 3 683, kk_ _ 7 677, kk_ _ 1 691, kk_ _ 2 691, kk_ _ 3 691,
+    kk_ _ 11 677, kk_ _ 5 691, kk_ _ 1 701, kk_ _ 2 701, kk_ _ 3 701, kk_ _ 13 683, kk_ _ 1 709,
+    kk_ _ 2 709, kk_ _ 3 709, kk_ _ 13 691, kk_ _ 5 709, kk_ _ 1 719, kk_ _ 2 719, kk_ _ 3 719,
+    kk_ _ 13 701, kk_ _ 1 727, kk_ _ 2 727, kk_ _ 3 727, kk_ _ 1 733, kk_ _ 2 733, kk_ _ 3 733,
+    kk_ _ 1 739, kk_ _ 2 739, kk_ _ 1 743, kk_ _ 2 743, kk_ _ 3 743, kk_ _ 37 677, kk_ _ 1 751,
+    kk_ _ 2 751, kk_ _ 3 751, kk_ _ 1 757, kk_ _ 2 757, kk_ _ 1 761, kk_ _ 2 761, kk_ _ 3 761,
+    kk_ _ 13 743, kk_ _ 1 769, kk_ _ 2 769, kk_ _ 1 773, kk_ _ 2 773, kk_ _ 3 773, kk_ _ 19 743,
+    kk_ _ 5 773, kk_ _ 17 751, kk_ _ 7 773, kk_ _ 1 787, kk_ _ 2 787, kk_ _ 3 787, kk_ _ 11 773,
+    kk_ _ 5 787, kk_ _ 1 797]
