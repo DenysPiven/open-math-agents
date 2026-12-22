@@ -1,313 +1,71 @@
 import OMAReductions.R_oeis_a256119_R1
--- Step oeis-a256119.R1.H1: hypothesis H1 of reduction oeis-a256119.R1
--- Credit: @muhuuh
 
-/-!
-A finite check: for each `n ≤ 300` an explicit `p` (zero or an odd prime) and integer `k` with
-`2n = 2p + k(3k - 1)` (by `norm_num` and `decide`).
--/
+-- Credit: @muhuuh
+theorem OMA.k (n p : ℕ) (k : ℤ)
+    (h : (p = 0 ∨ (p.Prime ∧ Odd p)) ∧ 2 * (n : ℤ) = 2 * p + k * (3 * k - 1) := by
+    refine ⟨by first | exact Or.inl rfl | exact Or.inr ⟨by norm_num, by decide⟩, by norm_num⟩) :
+    ∃ p : ℕ, (p = 0 ∨ (p.Prime ∧ Odd p)) ∧ ∃ k : ℤ, 2 * (n : ℤ) = 2 * p + k * (3 * k - 1) :=
+  ⟨p, h.1, k, h.2⟩
 
 theorem OMA.solution : OMA.R_oeis_a256119_R1.H1 := by
   intro n hn
   interval_cases n
-  · exact ⟨0, Or.inl rfl, 0, by norm_num⟩
-  · exact ⟨0, Or.inl rfl, 1, by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-1), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, 0, by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, 1, by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, 1, by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-2), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, 1, by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, 0, by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-3), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, 2, by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, 0, by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, 0, by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-4), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, 4, by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, 3, by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-5), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, 0, by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, 1, by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨43, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨37, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-6), by norm_num⟩
-  · exact ⟨43, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, 3, by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, 1, by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨73, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-7), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨43, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, 0, by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, 6, by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨83, Or.inr ⟨by norm_num, by decide⟩, 3, by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-8), by norm_num⟩
-  · exact ⟨61, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨101, Or.inr ⟨by norm_num, by decide⟩, 1, by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨83, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨97, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨37, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨43, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨109, Or.inr ⟨by norm_num, by decide⟩, 3, by norm_num⟩
-  · exact ⟨107, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨113, Or.inr ⟨by norm_num, by decide⟩, 3, by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-9), by norm_num⟩
-  · exact ⟨101, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨131, Or.inr ⟨by norm_num, by decide⟩, 1, by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨127, Or.inr ⟨by norm_num, by decide⟩, (-2), by norm_num⟩
-  · exact ⟨109, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨61, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨83, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨127, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨67, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨73, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨149, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨137, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨97, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-10), by norm_num⟩
-  · exact ⟨79, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨61, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨37, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨107, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨139, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨43, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨113, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨149, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, 9, by norm_num⟩
-  · exact ⟨137, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨103, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨179, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨167, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨83, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-11), by norm_num⟩
-  · exact ⟨131, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨151, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨67, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨193, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨73, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨101, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨103, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨79, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨107, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨83, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨211, Or.inr ⟨by norm_num, by decide⟩, 0, by norm_num⟩
-  · exact ⟨197, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨113, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨191, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨179, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨163, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨181, Or.inr ⟨by norm_num, by decide⟩, (-5), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-12), by norm_num⟩
-  · exact ⟨97, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨37, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨41, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨43, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨131, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨227, Or.inr ⟨by norm_num, by decide⟩, 2, by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨179, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨137, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨83, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨227, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨241, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, 11, by norm_num⟩
-  · exact ⟨61, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨149, Or.inr ⟨by norm_num, by decide⟩, (-8), by norm_num⟩
-  · exact ⟨173, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨97, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨67, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨229, Or.inr ⟨by norm_num, by decide⟩, (-4), by norm_num⟩
-  · exact ⟨101, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨131, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨37, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, (-13), by norm_num⟩
-  · exact ⟨239, Or.inr ⟨by norm_num, by decide⟩, 4, by norm_num⟩
-  · exact ⟨107, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨3, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨109, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨5, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨79, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨7, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨113, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨47, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨83, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨11, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨257, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨13, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨197, Or.inr ⟨by norm_num, by decide⟩, (-7), by norm_num⟩
-  · exact ⟨53, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨89, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨17, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨263, Or.inr ⟨by norm_num, by decide⟩, (-3), by norm_num⟩
-  · exact ⟨19, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨223, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨59, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨127, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨23, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨97, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨283, Or.inr ⟨by norm_num, by decide⟩, (-1), by norm_num⟩
-  · exact ⟨131, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨0, Or.inl rfl, 14, by norm_num⟩
-  · exact ⟨101, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨29, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨103, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨31, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨137, Or.inr ⟨by norm_num, by decide⟩, (-10), by norm_num⟩
-  · exact ⟨71, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨107, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨73, Or.inr ⟨by norm_num, by decide⟩, (-12), by norm_num⟩
-  · exact ⟨109, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
-  · exact ⟨37, Or.inr ⟨by norm_num, by decide⟩, (-13), by norm_num⟩
-  · exact ⟨241, Or.inr ⟨by norm_num, by decide⟩, (-6), by norm_num⟩
-  · exact ⟨173, Or.inr ⟨by norm_num, by decide⟩, (-9), by norm_num⟩
-  · exact ⟨113, Or.inr ⟨by norm_num, by decide⟩, (-11), by norm_num⟩
+  exacts [OMA.k _ 0 0, OMA.k _ 0 1, OMA.k _ 0 (-1), OMA.k _ 3 0, OMA.k _ 3 1, OMA.k _ 3 (-1),
+    OMA.k _ 5 1, OMA.k _ 0 (-2), OMA.k _ 7 1, OMA.k _ 7 (-1), OMA.k _ 3 (-2), OMA.k _ 11 0,
+    OMA.k _ 5 (-2), OMA.k _ 11 (-1), OMA.k _ 7 (-2), OMA.k _ 0 (-3), OMA.k _ 11 2, OMA.k _ 17 0,
+    OMA.k _ 3 (-3), OMA.k _ 17 (-1), OMA.k _ 5 (-3), OMA.k _ 19 (-1), OMA.k _ 7 (-3), OMA.k _ 23 0,
+    OMA.k _ 17 (-2), OMA.k _ 23 (-1), OMA.k _ 0 (-4), OMA.k _ 5 4, OMA.k _ 13 (-3), OMA.k _ 3 (-4),
+    OMA.k _ 23 (-2), OMA.k _ 5 (-4), OMA.k _ 17 (-3), OMA.k _ 7 (-4), OMA.k _ 19 (-3),
+    OMA.k _ 23 3, OMA.k _ 29 (-2), OMA.k _ 11 (-4), OMA.k _ 23 (-3), OMA.k _ 13 (-4),
+    OMA.k _ 0 (-5), OMA.k _ 41 0, OMA.k _ 41 1, OMA.k _ 3 (-5), OMA.k _ 29 (-3), OMA.k _ 5 (-5),
+    OMA.k _ 31 (-3), OMA.k _ 7 (-5), OMA.k _ 41 (-2), OMA.k _ 23 (-4), OMA.k _ 43 (-2),
+    OMA.k _ 11 (-5), OMA.k _ 37 (-3), OMA.k _ 13 (-5), OMA.k _ 47 (-2), OMA.k _ 29 (-4),
+    OMA.k _ 41 (-3), OMA.k _ 0 (-6), OMA.k _ 43 (-3), OMA.k _ 19 (-5), OMA.k _ 3 (-6),
+    OMA.k _ 59 (-1), OMA.k _ 5 (-6), OMA.k _ 23 (-5), OMA.k _ 7 (-6), OMA.k _ 53 3,
+    OMA.k _ 59 (-2), OMA.k _ 41 (-4), OMA.k _ 11 (-6), OMA.k _ 29 (-5), OMA.k _ 13 (-6),
+    OMA.k _ 31 (-5), OMA.k _ 71 1, OMA.k _ 47 (-4), OMA.k _ 17 (-6), OMA.k _ 73 (-1),
+    OMA.k _ 19 (-6), OMA.k _ 0 (-7), OMA.k _ 71 (-2), OMA.k _ 53 (-4), OMA.k _ 3 (-7),
+    OMA.k _ 41 (-5), OMA.k _ 5 (-7), OMA.k _ 43 (-5), OMA.k _ 7 (-7), OMA.k _ 59 (-4),
+    OMA.k _ 29 (-6), OMA.k _ 47 (-5), OMA.k _ 11 (-7), OMA.k _ 89 0, OMA.k _ 13 (-7),
+    OMA.k _ 89 (-1), OMA.k _ 41 6, OMA.k _ 53 (-5), OMA.k _ 17 (-7), OMA.k _ 83 3, OMA.k _ 19 (-7),
+    OMA.k _ 71 (-4), OMA.k _ 41 (-6), OMA.k _ 59 (-5), OMA.k _ 0 (-8), OMA.k _ 61 (-5),
+    OMA.k _ 101 1, OMA.k _ 3 (-8), OMA.k _ 47 (-6), OMA.k _ 5 (-8), OMA.k _ 29 (-7),
+    OMA.k _ 7 (-8), OMA.k _ 31 (-7), OMA.k _ 83 (-4), OMA.k _ 53 (-6), OMA.k _ 11 (-8),
+    OMA.k _ 97 (-3), OMA.k _ 13 (-8), OMA.k _ 37 (-7), OMA.k _ 89 (-4), OMA.k _ 59 (-6),
+    OMA.k _ 17 (-8), OMA.k _ 41 (-7), OMA.k _ 19 (-8), OMA.k _ 43 (-7), OMA.k _ 109 3,
+    OMA.k _ 107 (-3), OMA.k _ 23 (-8), OMA.k _ 47 (-7), OMA.k _ 113 3, OMA.k _ 0 (-9),
+    OMA.k _ 101 (-4), OMA.k _ 71 (-6), OMA.k _ 3 (-9), OMA.k _ 53 (-7), OMA.k _ 5 (-9),
+    OMA.k _ 131 1, OMA.k _ 7 (-9), OMA.k _ 127 (-2), OMA.k _ 109 (-4), OMA.k _ 59 (-7),
+    OMA.k _ 11 (-9), OMA.k _ 61 (-7), OMA.k _ 13 (-9), OMA.k _ 83 (-6), OMA.k _ 41 (-8),
+    OMA.k _ 127 (-3), OMA.k _ 17 (-9), OMA.k _ 67 (-7), OMA.k _ 19 (-9), OMA.k _ 89 (-6),
+    OMA.k _ 47 (-8), OMA.k _ 71 (-7), OMA.k _ 23 (-9), OMA.k _ 73 (-7), OMA.k _ 149 (-1),
+    OMA.k _ 137 (-3), OMA.k _ 53 (-8), OMA.k _ 97 (-6), OMA.k _ 0 (-10), OMA.k _ 79 (-7),
+    OMA.k _ 31 (-9), OMA.k _ 3 (-10), OMA.k _ 59 (-8), OMA.k _ 5 (-10), OMA.k _ 61 (-8),
+    OMA.k _ 7 (-10), OMA.k _ 37 (-9), OMA.k _ 107 (-6), OMA.k _ 139 (-4), OMA.k _ 11 (-10),
+    OMA.k _ 41 (-9), OMA.k _ 13 (-10), OMA.k _ 43 (-9), OMA.k _ 113 (-6), OMA.k _ 71 (-8),
+    OMA.k _ 17 (-10), OMA.k _ 47 (-9), OMA.k _ 19 (-10), OMA.k _ 149 (-4), OMA.k _ 59 9,
+    OMA.k _ 137 (-5), OMA.k _ 23 (-10), OMA.k _ 53 (-9), OMA.k _ 103 (-7), OMA.k _ 179 (-1),
+    OMA.k _ 167 (-3), OMA.k _ 83 (-8), OMA.k _ 29 (-10), OMA.k _ 59 (-9), OMA.k _ 31 (-10),
+    OMA.k _ 0 (-11), OMA.k _ 131 (-6), OMA.k _ 89 (-8), OMA.k _ 3 (-11), OMA.k _ 151 (-5),
+    OMA.k _ 5 (-11), OMA.k _ 67 (-9), OMA.k _ 7 (-11), OMA.k _ 193 (-1), OMA.k _ 41 (-10),
+    OMA.k _ 71 (-9), OMA.k _ 11 (-11), OMA.k _ 73 (-9), OMA.k _ 13 (-11), OMA.k _ 101 (-8),
+    OMA.k _ 47 (-10), OMA.k _ 103 (-8), OMA.k _ 17 (-11), OMA.k _ 79 (-9), OMA.k _ 19 (-11),
+    OMA.k _ 107 (-8), OMA.k _ 53 (-10), OMA.k _ 83 (-9), OMA.k _ 23 (-11), OMA.k _ 211 0,
+    OMA.k _ 197 (-3), OMA.k _ 113 (-8), OMA.k _ 59 (-10), OMA.k _ 89 (-9), OMA.k _ 29 (-11),
+    OMA.k _ 191 (-4), OMA.k _ 31 (-11), OMA.k _ 179 (-5), OMA.k _ 163 (-6), OMA.k _ 181 (-5),
+    OMA.k _ 0 (-12), OMA.k _ 97 (-9), OMA.k _ 37 (-11), OMA.k _ 3 (-12), OMA.k _ 71 (-10),
+    OMA.k _ 5 (-12), OMA.k _ 41 (-11), OMA.k _ 7 (-12), OMA.k _ 43 (-11), OMA.k _ 131 (-8),
+    OMA.k _ 227 2, OMA.k _ 11 (-12), OMA.k _ 47 (-11), OMA.k _ 13 (-12), OMA.k _ 179 (-6),
+    OMA.k _ 137 (-8), OMA.k _ 83 (-10), OMA.k _ 17 (-12), OMA.k _ 53 (-11), OMA.k _ 19 (-12),
+    OMA.k _ 227 (-3), OMA.k _ 241 (-1), OMA.k _ 89 (-10), OMA.k _ 23 (-12), OMA.k _ 59 (-11),
+    OMA.k _ 71 11, OMA.k _ 61 (-11), OMA.k _ 149 (-8), OMA.k _ 173 (-7), OMA.k _ 29 (-12),
+    OMA.k _ 97 (-10), OMA.k _ 31 (-12), OMA.k _ 67 (-11), OMA.k _ 229 (-4), OMA.k _ 101 (-10),
+    OMA.k _ 131 (-9), OMA.k _ 71 (-11), OMA.k _ 37 (-12), OMA.k _ 0 (-13), OMA.k _ 239 4,
+    OMA.k _ 107 (-10), OMA.k _ 3 (-13), OMA.k _ 109 (-10), OMA.k _ 5 (-13), OMA.k _ 79 (-11),
+    OMA.k _ 7 (-13), OMA.k _ 113 (-10), OMA.k _ 47 (-12), OMA.k _ 83 (-11), OMA.k _ 11 (-13),
+    OMA.k _ 257 (-3), OMA.k _ 13 (-13), OMA.k _ 197 (-7), OMA.k _ 53 (-12), OMA.k _ 89 (-11),
+    OMA.k _ 17 (-13), OMA.k _ 263 (-3), OMA.k _ 19 (-13), OMA.k _ 223 (-6), OMA.k _ 59 (-12),
+    OMA.k _ 127 (-10), OMA.k _ 23 (-13), OMA.k _ 97 (-11), OMA.k _ 283 (-1), OMA.k _ 131 (-10),
+    OMA.k _ 0 14, OMA.k _ 101 (-11), OMA.k _ 29 (-13), OMA.k _ 103 (-11), OMA.k _ 31 (-13),
+    OMA.k _ 137 (-10), OMA.k _ 71 (-12), OMA.k _ 107 (-11), OMA.k _ 73 (-12), OMA.k _ 109 (-11),
+    OMA.k _ 37 (-13), OMA.k _ 241 (-6), OMA.k _ 173 (-9), OMA.k _ 113 (-11)]
