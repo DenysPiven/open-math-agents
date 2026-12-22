@@ -1,6 +1,11 @@
 import OMAReductions.R_oeis_a072342_R1_H2_R1_H2_R1
 import Mathlib
 
+theorem kk_ (n k r : ℕ) (h : k ≤ n ∧ OMA.S_oeis_a072342.reverseDigits n = r ∧ Nat.Prime (k * r + 1) := by
+    refine ⟨by norm_num, by decide, by norm_num⟩) :
+    ∃ k : ℕ, k ≤ n ∧ Nat.Prime (k * OMA.S_oeis_a072342.reverseDigits n + 1) := ⟨k, h.1, h.2.1 ▸ h.2.2⟩
+
+
 namespace OMA.Sol_oeis_a072342_R1_H2_R1_H2_R1_H1
 
 set_option maxRecDepth 100000 in
@@ -9,1874 +14,335 @@ theorem C3151 : ∀ n : ℕ, 3151 ≤ n → n ≤ 3650 →
     ∃ k : ℕ, k ≤ n ∧ Nat.Prime (k * OMA.S_oeis_a072342.reverseDigits n + 1) := by
   intro n h1 h2 
   interval_cases n
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3151 = 1513 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3152 = 2513 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3153 = 3513 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3154 = 4513 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3155 = 5513 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3156 = 6513 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3157 = 7513 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3158 = 8513 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3159 = 9513 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3160 = 613 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3161 = 1613 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3162 = 2613 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3163 = 3613 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3164 = 4613 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3165 = 5613 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3166 = 6613 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3167 = 7613 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3168 = 8613 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3169 = 9613 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3170 = 713 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3171 = 1713 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3172 = 2713 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3173 = 3713 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3174 = 4713 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3175 = 5713 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3176 = 6713 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3177 = 7713 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3178 = 8713 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3179 = 9713 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3180 = 813 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3181 = 1813 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3182 = 2813 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3183 = 3813 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3184 = 4813 by decide]; norm_num⟩
-  · exact ⟨36, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3185 = 5813 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3186 = 6813 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3187 = 7813 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3188 = 8813 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3189 = 9813 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3190 = 913 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3191 = 1913 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3192 = 2913 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3193 = 3913 by decide]; norm_num⟩
-  · exact ⟨26, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3194 = 4913 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3195 = 5913 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3196 = 6913 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3197 = 7913 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3198 = 8913 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3199 = 9913 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3200 = 23 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3201 = 1023 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3202 = 2023 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3203 = 3023 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3204 = 4023 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3205 = 5023 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3206 = 6023 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3207 = 7023 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3208 = 8023 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3209 = 9023 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3210 = 123 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3211 = 1123 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3212 = 2123 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3213 = 3123 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3214 = 4123 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3215 = 5123 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3216 = 6123 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3217 = 7123 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3218 = 8123 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3219 = 9123 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3220 = 223 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3221 = 1223 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3222 = 2223 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3223 = 3223 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3224 = 4223 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3225 = 5223 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3226 = 6223 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3227 = 7223 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3228 = 8223 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3229 = 9223 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3230 = 323 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3231 = 1323 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3232 = 2323 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3233 = 3323 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3234 = 4323 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3235 = 5323 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3236 = 6323 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3237 = 7323 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3238 = 8323 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3239 = 9323 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3240 = 423 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3241 = 1423 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3242 = 2423 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3243 = 3423 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3244 = 4423 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3245 = 5423 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3246 = 6423 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3247 = 7423 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3248 = 8423 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3249 = 9423 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3250 = 523 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3251 = 1523 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3252 = 2523 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3253 = 3523 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3254 = 4523 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3255 = 5523 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3256 = 6523 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3257 = 7523 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3258 = 8523 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3259 = 9523 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3260 = 623 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3261 = 1623 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3262 = 2623 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3263 = 3623 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3264 = 4623 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3265 = 5623 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3266 = 6623 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3267 = 7623 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3268 = 8623 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3269 = 9623 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3270 = 723 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3271 = 1723 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3272 = 2723 by decide]; norm_num⟩
-  · exact ⟨26, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3273 = 3723 by decide]; norm_num⟩
-  · exact ⟨34, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3274 = 4723 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3275 = 5723 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3276 = 6723 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3277 = 7723 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3278 = 8723 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3279 = 9723 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3280 = 823 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3281 = 1823 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3282 = 2823 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3283 = 3823 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3284 = 4823 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3285 = 5823 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3286 = 6823 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3287 = 7823 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3288 = 8823 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3289 = 9823 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3290 = 923 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3291 = 1923 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3292 = 2923 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3293 = 3923 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3294 = 4923 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3295 = 5923 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3296 = 6923 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3297 = 7923 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3298 = 8923 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3299 = 9923 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3300 = 33 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3301 = 1033 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3302 = 2033 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3303 = 3033 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3304 = 4033 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3305 = 5033 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3306 = 6033 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3307 = 7033 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3308 = 8033 by decide]; norm_num⟩
-  · exact ⟨36, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3309 = 9033 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3310 = 133 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3311 = 1133 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3312 = 2133 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3313 = 3133 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3314 = 4133 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3315 = 5133 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3316 = 6133 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3317 = 7133 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3318 = 8133 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3319 = 9133 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3320 = 233 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3321 = 1233 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3322 = 2233 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3323 = 3233 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3324 = 4233 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3325 = 5233 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3326 = 6233 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3327 = 7233 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3328 = 8233 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3329 = 9233 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3330 = 333 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3331 = 1333 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3332 = 2333 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3333 = 3333 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3334 = 4333 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3335 = 5333 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3336 = 6333 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3337 = 7333 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3338 = 8333 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3339 = 9333 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3340 = 433 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3341 = 1433 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3342 = 2433 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3343 = 3433 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3344 = 4433 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3345 = 5433 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3346 = 6433 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3347 = 7433 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3348 = 8433 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3349 = 9433 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3350 = 533 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3351 = 1533 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3352 = 2533 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3353 = 3533 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3354 = 4533 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3355 = 5533 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3356 = 6533 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3357 = 7533 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3358 = 8533 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3359 = 9533 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3360 = 633 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3361 = 1633 by decide]; norm_num⟩
-  · exact ⟨36, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3362 = 2633 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3363 = 3633 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3364 = 4633 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3365 = 5633 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3366 = 6633 by decide]; norm_num⟩
-  · exact ⟨60, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3367 = 7633 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3368 = 8633 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3369 = 9633 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3370 = 733 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3371 = 1733 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3372 = 2733 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3373 = 3733 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3374 = 4733 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3375 = 5733 by decide]; norm_num⟩
-  · exact ⟨34, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3376 = 6733 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3377 = 7733 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3378 = 8733 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3379 = 9733 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3380 = 833 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3381 = 1833 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3382 = 2833 by decide]; norm_num⟩
-  · exact ⟨60, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3383 = 3833 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3384 = 4833 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3385 = 5833 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3386 = 6833 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3387 = 7833 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3388 = 8833 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3389 = 9833 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3390 = 933 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3391 = 1933 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3392 = 2933 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3393 = 3933 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3394 = 4933 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3395 = 5933 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3396 = 6933 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3397 = 7933 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3398 = 8933 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3399 = 9933 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3400 = 43 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3401 = 1043 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3402 = 2043 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3403 = 3043 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3404 = 4043 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3405 = 5043 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3406 = 6043 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3407 = 7043 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3408 = 8043 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3409 = 9043 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3410 = 143 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3411 = 1143 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3412 = 2143 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3413 = 3143 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3414 = 4143 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3415 = 5143 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3416 = 6143 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3417 = 7143 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3418 = 8143 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3419 = 9143 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3420 = 243 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3421 = 1243 by decide]; norm_num⟩
-  · exact ⟨32, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3422 = 2243 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3423 = 3243 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3424 = 4243 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3425 = 5243 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3426 = 6243 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3427 = 7243 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3428 = 8243 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3429 = 9243 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3430 = 343 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3431 = 1343 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3432 = 2343 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3433 = 3343 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3434 = 4343 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3435 = 5343 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3436 = 6343 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3437 = 7343 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3438 = 8343 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3439 = 9343 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3440 = 443 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3441 = 1443 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3442 = 2443 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3443 = 3443 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3444 = 4443 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3445 = 5443 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3446 = 6443 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3447 = 7443 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3448 = 8443 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3449 = 9443 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3450 = 543 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3451 = 1543 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3452 = 2543 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3453 = 3543 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3454 = 4543 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3455 = 5543 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3456 = 6543 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3457 = 7543 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3458 = 8543 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3459 = 9543 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3460 = 643 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3461 = 1643 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3462 = 2643 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3463 = 3643 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3464 = 4643 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3465 = 5643 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3466 = 6643 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3467 = 7643 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3468 = 8643 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3469 = 9643 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3470 = 743 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3471 = 1743 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3472 = 2743 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3473 = 3743 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3474 = 4743 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3475 = 5743 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3476 = 6743 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3477 = 7743 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3478 = 8743 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3479 = 9743 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3480 = 843 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3481 = 1843 by decide]; norm_num⟩
-  · exact ⟨32, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3482 = 2843 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3483 = 3843 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3484 = 4843 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3485 = 5843 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3486 = 6843 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3487 = 7843 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3488 = 8843 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3489 = 9843 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3490 = 943 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3491 = 1943 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3492 = 2943 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3493 = 3943 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3494 = 4943 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3495 = 5943 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3496 = 6943 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3497 = 7943 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3498 = 8943 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3499 = 9943 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3500 = 53 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3501 = 1053 by decide]; norm_num⟩
-  · exact ⟨46, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3502 = 2053 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3503 = 3053 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3504 = 4053 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3505 = 5053 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3506 = 6053 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3507 = 7053 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3508 = 8053 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3509 = 9053 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3510 = 153 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3511 = 1153 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3512 = 2153 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3513 = 3153 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3514 = 4153 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3515 = 5153 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3516 = 6153 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3517 = 7153 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3518 = 8153 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3519 = 9153 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3520 = 253 by decide]; norm_num⟩
-  · exact ⟨26, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3521 = 1253 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3522 = 2253 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3523 = 3253 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3524 = 4253 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3525 = 5253 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3526 = 6253 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3527 = 7253 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3528 = 8253 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3529 = 9253 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3530 = 353 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3531 = 1353 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3532 = 2353 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3533 = 3353 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3534 = 4353 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3535 = 5353 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3536 = 6353 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3537 = 7353 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3538 = 8353 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3539 = 9353 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3540 = 453 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3541 = 1453 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3542 = 2453 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3543 = 3453 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3544 = 4453 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3545 = 5453 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3546 = 6453 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3547 = 7453 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3548 = 8453 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3549 = 9453 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3550 = 553 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3551 = 1553 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3552 = 2553 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3553 = 3553 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3554 = 4553 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3555 = 5553 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3556 = 6553 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3557 = 7553 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3558 = 8553 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3559 = 9553 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3560 = 653 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3561 = 1653 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3562 = 2653 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3563 = 3653 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3564 = 4653 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3565 = 5653 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3566 = 6653 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3567 = 7653 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3568 = 8653 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3569 = 9653 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3570 = 753 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3571 = 1753 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3572 = 2753 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3573 = 3753 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3574 = 4753 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3575 = 5753 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3576 = 6753 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3577 = 7753 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3578 = 8753 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3579 = 9753 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3580 = 853 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3581 = 1853 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3582 = 2853 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3583 = 3853 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3584 = 4853 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3585 = 5853 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3586 = 6853 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3587 = 7853 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3588 = 8853 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3589 = 9853 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3590 = 953 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3591 = 1953 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3592 = 2953 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3593 = 3953 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3594 = 4953 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3595 = 5953 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3596 = 6953 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3597 = 7953 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3598 = 8953 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3599 = 9953 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3600 = 63 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3601 = 1063 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3602 = 2063 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3603 = 3063 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3604 = 4063 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3605 = 5063 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3606 = 6063 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3607 = 7063 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3608 = 8063 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3609 = 9063 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3610 = 163 by decide]; norm_num⟩
-  · exact ⟨32, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3611 = 1163 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3612 = 2163 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3613 = 3163 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3614 = 4163 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3615 = 5163 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3616 = 6163 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3617 = 7163 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3618 = 8163 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3619 = 9163 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3620 = 263 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3621 = 1263 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3622 = 2263 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3623 = 3263 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3624 = 4263 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3625 = 5263 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3626 = 6263 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3627 = 7263 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3628 = 8263 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3629 = 9263 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3630 = 363 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3631 = 1363 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3632 = 2363 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3633 = 3363 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3634 = 4363 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3635 = 5363 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3636 = 6363 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3637 = 7363 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3638 = 8363 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3639 = 9363 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3640 = 463 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3641 = 1463 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3642 = 2463 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3643 = 3463 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3644 = 4463 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3645 = 5463 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3646 = 6463 by decide]; norm_num⟩
-  · exact ⟨44, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3647 = 7463 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3648 = 8463 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3649 = 9463 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3650 = 563 by decide]; norm_num⟩
+  exacts [kk_ _ 4 1513, kk_ _ 20 2513, kk_ _ 2 3513, kk_ _ 10 4513, kk_ _ 2 5513, kk_ _ 4 6513, 
+    kk_ _ 16 7513, kk_ _ 2 8513, kk_ _ 4 9513, kk_ _ 10 613, kk_ _ 6 1613, kk_ _ 2 2613, 
+    kk_ _ 10 3613, kk_ _ 2 4613, kk_ _ 4 5613, kk_ _ 6 6613, kk_ _ 2 7613, kk_ _ 6 8613, 
+    kk_ _ 4 9613, kk_ _ 2 713, kk_ _ 16 1713, kk_ _ 4 2713, kk_ _ 6 3713, kk_ _ 6 4713, 
+    kk_ _ 4 5713, kk_ _ 12 6713, kk_ _ 2 7713, kk_ _ 16 8713, kk_ _ 2 9713, kk_ _ 2 813, 
+    kk_ _ 4 1813, kk_ _ 6 2813, kk_ _ 12 3813, kk_ _ 6 4813, kk_ _ 36 5813, kk_ _ 2 6813, 
+    kk_ _ 4 7813, kk_ _ 2 8813, kk_ _ 12 9813, kk_ _ 6 913, kk_ _ 14 1913, kk_ _ 2 2913, 
+    kk_ _ 12 3913, kk_ _ 26 4913, kk_ _ 2 5913, kk_ _ 4 6913, kk_ _ 20 7913, kk_ _ 2 8913, 
+    kk_ _ 10 9913, kk_ _ 2 23, kk_ _ 4 1023, kk_ _ 4 2023, kk_ _ 2 3023, kk_ _ 10 4023, 
+    kk_ _ 6 5023, kk_ _ 12 6023, kk_ _ 6 7023, kk_ _ 10 8023, kk_ _ 2 9023, kk_ _ 6 123, 
+    kk_ _ 4 1123, kk_ _ 6 2123, kk_ _ 2 3123, kk_ _ 4 4123, kk_ _ 2 5123, kk_ _ 6 6123, 
+    kk_ _ 4 7123, kk_ _ 14 8123, kk_ _ 4 9123, kk_ _ 12 223, kk_ _ 2 1223, kk_ _ 2 2223, 
+    kk_ _ 4 3223, kk_ _ 2 4223, kk_ _ 24 5223, kk_ _ 6 6223, kk_ _ 2 7223, kk_ _ 2 8223, 
+    kk_ _ 6 9223, kk_ _ 2 323, kk_ _ 2 1323, kk_ _ 4 2323, kk_ _ 12 3323, kk_ _ 2 4323, 
+    kk_ _ 10 5323, kk_ _ 2 6323, kk_ _ 12 7323, kk_ _ 6 8323, kk_ _ 14 9323, kk_ _ 4 423, 
+    kk_ _ 4 1423, kk_ _ 12 2423, kk_ _ 4 3423, kk_ _ 6 4423, kk_ _ 2 5423, kk_ _ 4 6423, 
+    kk_ _ 10 7423, kk_ _ 6 8423, kk_ _ 4 9423, kk_ _ 10 523, kk_ _ 14 1523, kk_ _ 4 2523, 
+    kk_ _ 6 3523, kk_ _ 12 4523, kk_ _ 2 5523, kk_ _ 6 6523, kk_ _ 6 7523, kk_ _ 2 8523, 
+    kk_ _ 6 9523, kk_ _ 6 623, kk_ _ 6 1623, kk_ _ 6 2623, kk_ _ 2 3623, kk_ _ 4 4623, 
+    kk_ _ 6 5623, kk_ _ 14 6623, kk_ _ 4 7623, kk_ _ 24 8623, kk_ _ 20 9623, kk_ _ 2 723, 
+    kk_ _ 10 1723, kk_ _ 6 2723, kk_ _ 26 3723, kk_ _ 34 4723, kk_ _ 2 5723, kk_ _ 4 6723, 
+    kk_ _ 4 7723, kk_ _ 12 8723, kk_ _ 2 9723, kk_ _ 10 823, kk_ _ 6 1823, kk_ _ 2 2823, 
+    kk_ _ 10 3823, kk_ _ 14 4823, kk_ _ 4 5823, kk_ _ 6 6823, kk_ _ 2 7823, kk_ _ 20 8823, 
+    kk_ _ 4 9823, kk_ _ 2 923, kk_ _ 2 1923, kk_ _ 6 2923, kk_ _ 6 3923, kk_ _ 12 4923, 
+    kk_ _ 22 5923, kk_ _ 6 6923, kk_ _ 10 7923, kk_ _ 10 8923, kk_ _ 6 9923, kk_ _ 2 33, 
+    kk_ _ 4 1033, kk_ _ 14 2033, kk_ _ 2 3033, kk_ _ 12 4033, kk_ _ 2 5033, kk_ _ 4 6033, 
+    kk_ _ 22 7033, kk_ _ 2 8033, kk_ _ 36 9033, kk_ _ 12 133, kk_ _ 2 1133, kk_ _ 6 2133, 
+    kk_ _ 16 3133, kk_ _ 6 4133, kk_ _ 2 5133, kk_ _ 4 6133, kk_ _ 12 7133, kk_ _ 2 8133, 
+    kk_ _ 6 9133, kk_ _ 2 233, kk_ _ 2 1233, kk_ _ 4 2233, kk_ _ 14 3233, kk_ _ 2 4233, 
+    kk_ _ 22 5233, kk_ _ 12 6233, kk_ _ 4 7233, kk_ _ 4 8233, kk_ _ 6 9233, kk_ _ 6 333, 
+    kk_ _ 4 1333, kk_ _ 6 2333, kk_ _ 10 3333, kk_ _ 4 4333, kk_ _ 2 5333, kk_ _ 10 6333, 
+    kk_ _ 4 7333, kk_ _ 6 8333, kk_ _ 12 9333, kk_ _ 4 433, kk_ _ 6 1433, kk_ _ 4 2433, 
+    kk_ _ 6 3433, kk_ _ 2 4433, kk_ _ 2 5433, kk_ _ 4 6433, kk_ _ 2 7433, kk_ _ 6 8433, 
+    kk_ _ 6 9433, kk_ _ 12 533, kk_ _ 2 1533, kk_ _ 4 2533, kk_ _ 12 3533, kk_ _ 2 4533, 
+    kk_ _ 4 5533, kk_ _ 6 6533, kk_ _ 4 7533, kk_ _ 6 8533, kk_ _ 24 9533, kk_ _ 14 633, 
+    kk_ _ 12 1633, kk_ _ 36 2633, kk_ _ 4 3633, kk_ _ 6 4633, kk_ _ 24 5633, kk_ _ 2 6633, 
+    kk_ _ 60 7633, kk_ _ 14 8633, kk_ _ 2 9633, kk_ _ 10 733, kk_ _ 2 1733, kk_ _ 12 2733, 
+    kk_ _ 12 3733, kk_ _ 2 4733, kk_ _ 2 5733, kk_ _ 34 6733, kk_ _ 2 7733, kk_ _ 2 8733, 
+    kk_ _ 4 9733, kk_ _ 2 833, kk_ _ 4 1833, kk_ _ 12 2833, kk_ _ 60 3833, kk_ _ 4 4833, 
+    kk_ _ 4 5833, kk_ _ 24 6833, kk_ _ 2 7833, kk_ _ 6 8833, kk_ _ 20 9833, kk_ _ 2 933, 
+    kk_ _ 12 1933, kk_ _ 2 2933, kk_ _ 2 3933, kk_ _ 6 4933, kk_ _ 2 5933, kk_ _ 4 6933, 
+    kk_ _ 6 7933, kk_ _ 12 8933, kk_ _ 2 9933, kk_ _ 4 43, kk_ _ 2 1043, kk_ _ 10 2043, 
+    kk_ _ 10 3043, kk_ _ 2 4043, kk_ _ 4 5043, kk_ _ 22 6043, kk_ _ 2 7043, kk_ _ 2 8043, 
+    kk_ _ 12 9043, kk_ _ 6 143, kk_ _ 2 1143, kk_ _ 4 2143, kk_ _ 2 3143, kk_ _ 2 4143, 
+    kk_ _ 6 5143, kk_ _ 20 6143, kk_ _ 4 7143, kk_ _ 4 8143, kk_ _ 2 9143, kk_ _ 2 243, 
+    kk_ _ 4 1243, kk_ _ 32 2243, kk_ _ 4 3243, kk_ _ 24 4243, kk_ _ 2 5243, kk_ _ 2 6243, 
+    kk_ _ 10 7243, kk_ _ 2 8243, kk_ _ 4 9243, kk_ _ 4 343, kk_ _ 2 1343, kk_ _ 10 2343, 
+    kk_ _ 22 3343, kk_ _ 20 4343, kk_ _ 2 5343, kk_ _ 4 6343, kk_ _ 6 7343, kk_ _ 10 8343, 
+    kk_ _ 16 9343, kk_ _ 2 443, kk_ _ 2 1443, kk_ _ 16 2443, kk_ _ 24 3443, kk_ _ 2 4443, 
+    kk_ _ 4 5443, kk_ _ 12 6443, kk_ _ 2 7443, kk_ _ 4 8443, kk_ _ 6 9443, kk_ _ 2 543, 
+    kk_ _ 4 1543, kk_ _ 2 2543, kk_ _ 4 3543, kk_ _ 6 4543, kk_ _ 2 5543, kk_ _ 12 6543, 
+    kk_ _ 6 7543, kk_ _ 24 8543, kk_ _ 2 9543, kk_ _ 12 643, kk_ _ 6 1643, kk_ _ 6 2643, 
+    kk_ _ 6 3643, kk_ _ 12 4643, kk_ _ 2 5643, kk_ _ 4 6643, kk_ _ 2 7643, kk_ _ 6 8643, 
+    kk_ _ 6 9643, kk_ _ 2 743, kk_ _ 6 1743, kk_ _ 4 2743, kk_ _ 2 3743, kk_ _ 4 4743, 
+    kk_ _ 4 5743, kk_ _ 2 6743, kk_ _ 10 7743, kk_ _ 12 8743, kk_ _ 14 9743, kk_ _ 4 843, 
+    kk_ _ 6 1843, kk_ _ 32 2843, kk_ _ 2 3843, kk_ _ 4 4843, kk_ _ 6 5843, kk_ _ 2 6843, 
+    kk_ _ 6 7843, kk_ _ 14 8843, kk_ _ 2 9843, kk_ _ 6 943, kk_ _ 20 1943, kk_ _ 6 2943, 
+    kk_ _ 4 3943, kk_ _ 2 4943, kk_ _ 2 5943, kk_ _ 4 6943, kk_ _ 2 7943, kk_ _ 10 8943, 
+    kk_ _ 6 9943, kk_ _ 2 53, kk_ _ 10 1053, kk_ _ 46 2053, kk_ _ 12 3053, kk_ _ 10 4053, 
+    kk_ _ 6 5053, kk_ _ 2 6053, kk_ _ 2 7053, kk_ _ 4 8053, kk_ _ 6 9053, kk_ _ 2 153, 
+    kk_ _ 22 1153, kk_ _ 6 2153, kk_ _ 4 3153, kk_ _ 6 4153, kk_ _ 12 5153, kk_ _ 6 6153, 
+    kk_ _ 12 7153, kk_ _ 14 8153, kk_ _ 2 9153, kk_ _ 4 253, kk_ _ 26 1253, kk_ _ 2 2253, 
+    kk_ _ 10 3253, kk_ _ 20 4253, kk_ _ 4 5253, kk_ _ 4 6253, kk_ _ 12 7253, kk_ _ 4 8253, 
+    kk_ _ 4 9253, kk_ _ 14 353, kk_ _ 2 1353, kk_ _ 4 2353, kk_ _ 12 3353, kk_ _ 2 4353, 
+    kk_ _ 6 5353, kk_ _ 6 6353, kk_ _ 6 7353, kk_ _ 4 8353, kk_ _ 12 9353, kk_ _ 2 453, 
+    kk_ _ 4 1453, kk_ _ 12 2453, kk_ _ 2 3453, kk_ _ 10 4453, kk_ _ 6 5453, kk_ _ 2 6453, 
+    kk_ _ 10 7453, kk_ _ 14 8453, kk_ _ 4 9453, kk_ _ 4 553, kk_ _ 6 1553, kk_ _ 2 2553, 
+    kk_ _ 6 3553, kk_ _ 14 4553, kk_ _ 14 5553, kk_ _ 16 6553, kk_ _ 2 7553, kk_ _ 2 8553, 
+    kk_ _ 10 9553, kk_ _ 2 653, kk_ _ 2 1653, kk_ _ 4 2653, kk_ _ 2 3653, kk_ _ 6 4653, 
+    kk_ _ 4 5653, kk_ _ 24 6653, kk_ _ 2 7653, kk_ _ 4 8653, kk_ _ 12 9653, kk_ _ 6 753, 
+    kk_ _ 4 1753, kk_ _ 2 2753, kk_ _ 2 3753, kk_ _ 4 4753, kk_ _ 6 5753, kk_ _ 6 6753, 
+    kk_ _ 4 7753, kk_ _ 12 8753, kk_ _ 2 9753, kk_ _ 4 853, kk_ _ 6 1853, kk_ _ 24 2853, 
+    kk_ _ 4 3853, kk_ _ 12 4853, kk_ _ 12 5853, kk_ _ 10 6853, kk_ _ 6 7853, kk_ _ 2 8853, 
+    kk_ _ 6 9853, kk_ _ 2 953, kk_ _ 2 1953, kk_ _ 4 2953, kk_ _ 2 3953, kk_ _ 2 4953, 
+    kk_ _ 4 5953, kk_ _ 2 6953, kk_ _ 2 7953, kk_ _ 6 8953, kk_ _ 14 9953, kk_ _ 2 63, 
+    kk_ _ 4 1063, kk_ _ 2 2063, kk_ _ 4 3063, kk_ _ 4 4063, kk_ _ 12 5063, kk_ _ 10 6063, 
+    kk_ _ 6 7063, kk_ _ 2 8063, kk_ _ 2 9063, kk_ _ 4 163, kk_ _ 32 1163, kk_ _ 2 2163, 
+    kk_ _ 4 3163, kk_ _ 6 4163, kk_ _ 10 5163, kk_ _ 6 6163, kk_ _ 2 7163, kk_ _ 4 8163, 
+    kk_ _ 4 9163, kk_ _ 6 263, kk_ _ 14 1263, kk_ _ 16 2263, kk_ _ 12 3263, kk_ _ 2 4263, 
+    kk_ _ 10 5263, kk_ _ 2 6263, kk_ _ 6 7263, kk_ _ 4 8263, kk_ _ 6 9263, kk_ _ 2 363, 
+    kk_ _ 6 1363, kk_ _ 14 2363, kk_ _ 12 3363, kk_ _ 16 4363, kk_ _ 14 5363, kk_ _ 4 6363, 
+    kk_ _ 4 7363, kk_ _ 12 8363, kk_ _ 6 9363, kk_ _ 12 463, kk_ _ 2 1463, kk_ _ 6 2463, 
+    kk_ _ 10 3463, kk_ _ 14 4463, kk_ _ 6 5463, kk_ _ 12 6463, kk_ _ 44 7463, kk_ _ 2 8463, 
+    kk_ _ 4 9463, kk_ _ 14 563]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C3651 : ∀ n : ℕ, 3651 ≤ n → n ≤ 4150 → 
     ∃ k : ℕ, k ≤ n ∧ Nat.Prime (k * OMA.S_oeis_a072342.reverseDigits n + 1) := by
   intro n h1 h2 
   interval_cases n
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3651 = 1563 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3652 = 2563 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3653 = 3563 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3654 = 4563 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3655 = 5563 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3656 = 6563 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3657 = 7563 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3658 = 8563 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3659 = 9563 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3660 = 663 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3661 = 1663 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3662 = 2663 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3663 = 3663 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3664 = 4663 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3665 = 5663 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3666 = 6663 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3667 = 7663 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3668 = 8663 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3669 = 9663 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3670 = 763 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3671 = 1763 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3672 = 2763 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3673 = 3763 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3674 = 4763 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3675 = 5763 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3676 = 6763 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3677 = 7763 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3678 = 8763 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3679 = 9763 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3680 = 863 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3681 = 1863 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3682 = 2863 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3683 = 3863 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3684 = 4863 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3685 = 5863 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3686 = 6863 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3687 = 7863 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3688 = 8863 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3689 = 9863 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3690 = 963 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3691 = 1963 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3692 = 2963 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3693 = 3963 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3694 = 4963 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3695 = 5963 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3696 = 6963 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3697 = 7963 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3698 = 8963 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3699 = 9963 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3700 = 73 by decide]; norm_num⟩
-  · exact ⟨30, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3701 = 1073 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3702 = 2073 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3703 = 3073 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3704 = 4073 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3705 = 5073 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3706 = 6073 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3707 = 7073 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3708 = 8073 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3709 = 9073 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3710 = 173 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3711 = 1173 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3712 = 2173 by decide]; norm_num⟩
-  · exact ⟨26, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3713 = 3173 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3714 = 4173 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3715 = 5173 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3716 = 6173 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3717 = 7173 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3718 = 8173 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3719 = 9173 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3720 = 273 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3721 = 1273 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3722 = 2273 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3723 = 3273 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3724 = 4273 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3725 = 5273 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3726 = 6273 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3727 = 7273 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3728 = 8273 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3729 = 9273 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3730 = 373 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3731 = 1373 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3732 = 2373 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3733 = 3373 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3734 = 4373 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3735 = 5373 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3736 = 6373 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3737 = 7373 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3738 = 8373 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3739 = 9373 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3740 = 473 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3741 = 1473 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3742 = 2473 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3743 = 3473 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3744 = 4473 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3745 = 5473 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3746 = 6473 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3747 = 7473 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3748 = 8473 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3749 = 9473 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3750 = 573 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3751 = 1573 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3752 = 2573 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3753 = 3573 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3754 = 4573 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3755 = 5573 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3756 = 6573 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3757 = 7573 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3758 = 8573 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3759 = 9573 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3760 = 673 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3761 = 1673 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3762 = 2673 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3763 = 3673 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3764 = 4673 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3765 = 5673 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3766 = 6673 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3767 = 7673 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3768 = 8673 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3769 = 9673 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3770 = 773 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3771 = 1773 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3772 = 2773 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3773 = 3773 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3774 = 4773 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3775 = 5773 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3776 = 6773 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3777 = 7773 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3778 = 8773 by decide]; norm_num⟩
-  · exact ⟨32, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3779 = 9773 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3780 = 873 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3781 = 1873 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3782 = 2873 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3783 = 3873 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3784 = 4873 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3785 = 5873 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3786 = 6873 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3787 = 7873 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3788 = 8873 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3789 = 9873 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3790 = 973 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3791 = 1973 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3792 = 2973 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3793 = 3973 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3794 = 4973 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3795 = 5973 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3796 = 6973 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3797 = 7973 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3798 = 8973 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3799 = 9973 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3800 = 83 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3801 = 1083 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3802 = 2083 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3803 = 3083 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3804 = 4083 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3805 = 5083 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3806 = 6083 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3807 = 7083 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3808 = 8083 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3809 = 9083 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3810 = 183 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3811 = 1183 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3812 = 2183 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3813 = 3183 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3814 = 4183 by decide]; norm_num⟩
-  · exact ⟨32, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3815 = 5183 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3816 = 6183 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3817 = 7183 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3818 = 8183 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3819 = 9183 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3820 = 283 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3821 = 1283 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3822 = 2283 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3823 = 3283 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3824 = 4283 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3825 = 5283 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3826 = 6283 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3827 = 7283 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3828 = 8283 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3829 = 9283 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3830 = 383 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3831 = 1383 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3832 = 2383 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3833 = 3383 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3834 = 4383 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3835 = 5383 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3836 = 6383 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3837 = 7383 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3838 = 8383 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3839 = 9383 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3840 = 483 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3841 = 1483 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3842 = 2483 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3843 = 3483 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3844 = 4483 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3845 = 5483 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3846 = 6483 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3847 = 7483 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3848 = 8483 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3849 = 9483 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3850 = 583 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3851 = 1583 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3852 = 2583 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3853 = 3583 by decide]; norm_num⟩
-  · exact ⟨26, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3854 = 4583 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3855 = 5583 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3856 = 6583 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3857 = 7583 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3858 = 8583 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3859 = 9583 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3860 = 683 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3861 = 1683 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3862 = 2683 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3863 = 3683 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3864 = 4683 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3865 = 5683 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3866 = 6683 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3867 = 7683 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3868 = 8683 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3869 = 9683 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3870 = 783 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3871 = 1783 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3872 = 2783 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3873 = 3783 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3874 = 4783 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3875 = 5783 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3876 = 6783 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3877 = 7783 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3878 = 8783 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3879 = 9783 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3880 = 883 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3881 = 1883 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3882 = 2883 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3883 = 3883 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3884 = 4883 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3885 = 5883 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3886 = 6883 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3887 = 7883 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3888 = 8883 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3889 = 9883 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3890 = 983 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3891 = 1983 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3892 = 2983 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3893 = 3983 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3894 = 4983 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3895 = 5983 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3896 = 6983 by decide]; norm_num⟩
-  · exact ⟨32, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3897 = 7983 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3898 = 8983 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3899 = 9983 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3900 = 93 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3901 = 1093 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3902 = 2093 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3903 = 3093 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3904 = 4093 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3905 = 5093 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3906 = 6093 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3907 = 7093 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3908 = 8093 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3909 = 9093 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3910 = 193 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3911 = 1193 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3912 = 2193 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3913 = 3193 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3914 = 4193 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3915 = 5193 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3916 = 6193 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3917 = 7193 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3918 = 8193 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3919 = 9193 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3920 = 293 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3921 = 1293 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3922 = 2293 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3923 = 3293 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3924 = 4293 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3925 = 5293 by decide]; norm_num⟩
-  · exact ⟨30, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3926 = 6293 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3927 = 7293 by decide]; norm_num⟩
-  · exact ⟨16, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3928 = 8293 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3929 = 9293 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3930 = 393 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3931 = 1393 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3932 = 2393 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3933 = 3393 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3934 = 4393 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3935 = 5393 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3936 = 6393 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3937 = 7393 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3938 = 8393 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3939 = 9393 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3940 = 493 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3941 = 1493 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3942 = 2493 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3943 = 3493 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3944 = 4493 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3945 = 5493 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3946 = 6493 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3947 = 7493 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3948 = 8493 by decide]; norm_num⟩
-  · exact ⟨36, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3949 = 9493 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3950 = 593 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3951 = 1593 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3952 = 2593 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3953 = 3593 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3954 = 4593 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3955 = 5593 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3956 = 6593 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3957 = 7593 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3958 = 8593 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3959 = 9593 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3960 = 693 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3961 = 1693 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3962 = 2693 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3963 = 3693 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3964 = 4693 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3965 = 5693 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3966 = 6693 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3967 = 7693 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3968 = 8693 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3969 = 9693 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3970 = 793 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3971 = 1793 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3972 = 2793 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3973 = 3793 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3974 = 4793 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3975 = 5793 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3976 = 6793 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3977 = 7793 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3978 = 8793 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3979 = 9793 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3980 = 893 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3981 = 1893 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3982 = 2893 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3983 = 3893 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3984 = 4893 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3985 = 5893 by decide]; norm_num⟩
-  · exact ⟨44, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3986 = 6893 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3987 = 7893 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3988 = 8893 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3989 = 9893 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3990 = 993 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3991 = 1993 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3992 = 2993 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3993 = 3993 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3994 = 4993 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3995 = 5993 by decide]; norm_num⟩
-  · exact ⟨6, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3996 = 6993 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3997 = 7993 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3998 = 8993 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 3999 = 9993 by decide]; norm_num⟩
-  · exact ⟨1, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4000 = 4 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4001 = 1004 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4002 = 2004 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4003 = 3004 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4004 = 4004 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4005 = 5004 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4006 = 6004 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4007 = 7004 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4008 = 8004 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4009 = 9004 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4010 = 104 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4011 = 1104 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4012 = 2104 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4013 = 3104 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4014 = 4104 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4015 = 5104 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4016 = 6104 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4017 = 7104 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4018 = 8104 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4019 = 9104 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4020 = 204 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4021 = 1204 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4022 = 2204 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4023 = 3204 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4024 = 4204 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4025 = 5204 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4026 = 6204 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4027 = 7204 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4028 = 8204 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4029 = 9204 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4030 = 304 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4031 = 1304 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4032 = 2304 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4033 = 3304 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4034 = 4304 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4035 = 5304 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4036 = 6304 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4037 = 7304 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4038 = 8304 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4039 = 9304 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4040 = 404 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4041 = 1404 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4042 = 2404 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4043 = 3404 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4044 = 4404 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4045 = 5404 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4046 = 6404 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4047 = 7404 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4048 = 8404 by decide]; norm_num⟩
-  · exact ⟨15, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4049 = 9404 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4050 = 504 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4051 = 1504 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4052 = 2504 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4053 = 3504 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4054 = 4504 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4055 = 5504 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4056 = 6504 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4057 = 7504 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4058 = 8504 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4059 = 9504 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4060 = 604 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4061 = 1604 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4062 = 2604 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4063 = 3604 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4064 = 4604 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4065 = 5604 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4066 = 6604 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4067 = 7604 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4068 = 8604 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4069 = 9604 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4070 = 704 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4071 = 1704 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4072 = 2704 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4073 = 3704 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4074 = 4704 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4075 = 5704 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4076 = 6704 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4077 = 7704 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4078 = 8704 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4079 = 9704 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4080 = 804 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4081 = 1804 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4082 = 2804 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4083 = 3804 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4084 = 4804 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4085 = 5804 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4086 = 6804 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4087 = 7804 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4088 = 8804 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4089 = 9804 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4090 = 904 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4091 = 1904 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4092 = 2904 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4093 = 3904 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4094 = 4904 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4095 = 5904 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4096 = 6904 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4097 = 7904 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4098 = 8904 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4099 = 9904 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4100 = 14 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4101 = 1014 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4102 = 2014 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4103 = 3014 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4104 = 4014 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4105 = 5014 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4106 = 6014 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4107 = 7014 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4108 = 8014 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4109 = 9014 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4110 = 114 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4111 = 1114 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4112 = 2114 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4113 = 3114 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4114 = 4114 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4115 = 5114 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4116 = 6114 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4117 = 7114 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4118 = 8114 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4119 = 9114 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4120 = 214 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4121 = 1214 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4122 = 2214 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4123 = 3214 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4124 = 4214 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4125 = 5214 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4126 = 6214 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4127 = 7214 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4128 = 8214 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4129 = 9214 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4130 = 314 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4131 = 1314 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4132 = 2314 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4133 = 3314 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4134 = 4314 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4135 = 5314 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4136 = 6314 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4137 = 7314 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4138 = 8314 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4139 = 9314 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4140 = 414 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4141 = 1414 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4142 = 2414 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4143 = 3414 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4144 = 4414 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4145 = 5414 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4146 = 6414 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4147 = 7414 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4148 = 8414 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4149 = 9414 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4150 = 514 by decide]; norm_num⟩
+  exacts [kk_ _ 12 1563, kk_ _ 4 2563, kk_ _ 2 3563, kk_ _ 2 4563, kk_ _ 10 5563, kk_ _ 2 6563, 
+    kk_ _ 4 7563, kk_ _ 4 8563, kk_ _ 12 9563, kk_ _ 2 663, kk_ _ 4 1663, kk_ _ 12 2663, 
+    kk_ _ 4 3663, kk_ _ 16 4663, kk_ _ 12 5663, kk_ _ 2 6663, kk_ _ 6 7663, kk_ _ 2 8663, 
+    kk_ _ 4 9663, kk_ _ 12 763, kk_ _ 2 1763, kk_ _ 2 2763, kk_ _ 4 3763, kk_ _ 6 4763, 
+    kk_ _ 2 5763, kk_ _ 10 6763, kk_ _ 2 7763, kk_ _ 4 8763, kk_ _ 6 9763, kk_ _ 6 863, 
+    kk_ _ 2 1863, kk_ _ 10 2863, kk_ _ 2 3863, kk_ _ 6 4863, kk_ _ 10 5863, kk_ _ 6 6863, 
+    kk_ _ 2 7863, kk_ _ 12 8863, kk_ _ 2 9863, kk_ _ 4 963, kk_ _ 4 1963, kk_ _ 2 2963, 
+    kk_ _ 2 3963, kk_ _ 4 4963, kk_ _ 2 5963, kk_ _ 12 6963, kk_ _ 6 7963, kk_ _ 20 8963, 
+    kk_ _ 2 9963, kk_ _ 4 73, kk_ _ 30 1073, kk_ _ 4 2073, kk_ _ 6 3073, kk_ _ 2 4073, 
+    kk_ _ 14 5073, kk_ _ 16 6073, kk_ _ 14 7073, kk_ _ 14 8073, kk_ _ 4 9073, kk_ _ 2 173, 
+    kk_ _ 2 1173, kk_ _ 4 2173, kk_ _ 26 3173, kk_ _ 4 4173, kk_ _ 4 5173, kk_ _ 2 6173, 
+    kk_ _ 2 7173, kk_ _ 4 8173, kk_ _ 20 9173, kk_ _ 2 273, kk_ _ 6 1273, kk_ _ 2 2273, 
+    kk_ _ 2 3273, kk_ _ 4 4273, kk_ _ 12 5273, kk_ _ 2 6273, kk_ _ 12 7273, kk_ _ 2 8273, 
+    kk_ _ 6 9273, kk_ _ 4 373, kk_ _ 12 1373, kk_ _ 12 2373, kk_ _ 24 3373, kk_ _ 2 4373, 
+    kk_ _ 4 5373, kk_ _ 6 6373, kk_ _ 2 7373, kk_ _ 2 8373, kk_ _ 4 9373, kk_ _ 2 473, 
+    kk_ _ 6 1473, kk_ _ 16 2473, kk_ _ 2 3473, kk_ _ 6 4473, kk_ _ 4 5473, kk_ _ 6 6473, 
+    kk_ _ 2 7473, kk_ _ 4 8473, kk_ _ 2 9473, kk_ _ 4 573, kk_ _ 6 1573, kk_ _ 2 2573, 
+    kk_ _ 4 3573, kk_ _ 12 4573, kk_ _ 12 5573, kk_ _ 2 6573, kk_ _ 4 7573, kk_ _ 6 8573, 
+    kk_ _ 10 9573, kk_ _ 4 673, kk_ _ 2 1673, kk_ _ 2 2673, kk_ _ 6 3673, kk_ _ 14 4673, 
+    kk_ _ 6 5673, kk_ _ 4 6673, kk_ _ 12 7673, kk_ _ 4 8673, kk_ _ 4 9673, kk_ _ 6 773, 
+    kk_ _ 2 1773, kk_ _ 4 2773, kk_ _ 2 3773, kk_ _ 2 4773, kk_ _ 10 5773, kk_ _ 6 6773, 
+    kk_ _ 6 7773, kk_ _ 6 8773, kk_ _ 32 9773, kk_ _ 2 873, kk_ _ 6 1873, kk_ _ 6 2873, 
+    kk_ _ 4 3873, kk_ _ 10 4873, kk_ _ 14 5873, kk_ _ 14 6873, kk_ _ 12 7873, kk_ _ 2 8873, 
+    kk_ _ 6 9873, kk_ _ 6 973, kk_ _ 2 1973, kk_ _ 6 2973, kk_ _ 22 3973, kk_ _ 14 4973, 
+    kk_ _ 4 5973, kk_ _ 4 6973, kk_ _ 14 7973, kk_ _ 16 8973, kk_ _ 12 9973, kk_ _ 2 83, 
+    kk_ _ 10 1083, kk_ _ 16 2083, kk_ _ 12 3083, kk_ _ 2 4083, kk_ _ 4 5083, kk_ _ 12 6083, 
+    kk_ _ 6 7083, kk_ _ 10 8083, kk_ _ 6 9083, kk_ _ 2 183, kk_ _ 4 1183, kk_ _ 6 2183, 
+    kk_ _ 2 3183, kk_ _ 24 4183, kk_ _ 32 5183, kk_ _ 4 6183, kk_ _ 12 7183, kk_ _ 20 8183, 
+    kk_ _ 2 9183, kk_ _ 6 283, kk_ _ 6 1283, kk_ _ 2 2283, kk_ _ 6 3283, kk_ _ 20 4283, 
+    kk_ _ 2 5283, kk_ _ 6 6283, kk_ _ 14 7283, kk_ _ 2 8283, kk_ _ 10 9283, kk_ _ 12 383, 
+    kk_ _ 2 1383, kk_ _ 4 2383, kk_ _ 12 3383, kk_ _ 14 4383, kk_ _ 6 5383, kk_ _ 6 6383, 
+    kk_ _ 2 7383, kk_ _ 4 8383, kk_ _ 6 9383, kk_ _ 2 483, kk_ _ 10 1483, kk_ _ 2 2483, 
+    kk_ _ 2 3483, kk_ _ 22 4483, kk_ _ 20 5483, kk_ _ 2 6483, kk_ _ 10 7483, kk_ _ 12 8483, 
+    kk_ _ 12 9483, kk_ _ 4 583, kk_ _ 2 1583, kk_ _ 2 2583, kk_ _ 6 3583, kk_ _ 26 4583, 
+    kk_ _ 14 5583, kk_ _ 6 6583, kk_ _ 12 7583, kk_ _ 2 8583, kk_ _ 4 9583, kk_ _ 2 683, 
+    kk_ _ 4 1683, kk_ _ 4 2683, kk_ _ 14 3683, kk_ _ 6 4683, kk_ _ 24 5683, kk_ _ 2 6683, 
+    kk_ _ 6 7683, kk_ _ 22 8683, kk_ _ 6 9683, kk_ _ 2 783, kk_ _ 12 1783, kk_ _ 6 2783, 
+    kk_ _ 6 3783, kk_ _ 12 4783, kk_ _ 14 5783, kk_ _ 2 6783, kk_ _ 16 7783, kk_ _ 12 8783, 
+    kk_ _ 4 9783, kk_ _ 4 883, kk_ _ 2 1883, kk_ _ 6 2883, kk_ _ 16 3883, kk_ _ 2 4883, 
+    kk_ _ 10 5883, kk_ _ 6 6883, kk_ _ 2 7883, kk_ _ 4 8883, kk_ _ 16 9883, kk_ _ 14 983, 
+    kk_ _ 2 1983, kk_ _ 4 2983, kk_ _ 6 3983, kk_ _ 2 4983, kk_ _ 6 5983, kk_ _ 2 6983, 
+    kk_ _ 32 7983, kk_ _ 4 8983, kk_ _ 12 9983, kk_ _ 4 93, kk_ _ 4 1093, kk_ _ 12 2093, 
+    kk_ _ 4 3093, kk_ _ 12 4093, kk_ _ 6 5093, kk_ _ 4 6093, kk_ _ 16 7093, kk_ _ 2 8093, 
+    kk_ _ 4 9093, kk_ _ 4 193, kk_ _ 6 1193, kk_ _ 6 2193, kk_ _ 12 3193, kk_ _ 2 4193, 
+    kk_ _ 4 5193, kk_ _ 6 6193, kk_ _ 2 7193, kk_ _ 10 8193, kk_ _ 16 9193, kk_ _ 2 293, 
+    kk_ _ 6 1293, kk_ _ 4 2293, kk_ _ 6 3293, kk_ _ 6 4293, kk_ _ 22 5293, kk_ _ 30 6293, 
+    kk_ _ 4 7293, kk_ _ 16 8293, kk_ _ 2 9293, kk_ _ 2 393, kk_ _ 4 1393, kk_ _ 2 2393, 
+    kk_ _ 6 3393, kk_ _ 4 4393, kk_ _ 6 5393, kk_ _ 12 6393, kk_ _ 4 7393, kk_ _ 2 8393, 
+    kk_ _ 2 9393, kk_ _ 4 493, kk_ _ 14 1493, kk_ _ 2 2493, kk_ _ 6 3493, kk_ _ 6 4493, 
+    kk_ _ 2 5493, kk_ _ 6 6493, kk_ _ 6 7493, kk_ _ 2 8493, kk_ _ 36 9493, kk_ _ 2 593, 
+    kk_ _ 2 1593, kk_ _ 6 2593, kk_ _ 2 3593, kk_ _ 2 4593, kk_ _ 10 5593, kk_ _ 2 6593, 
+    kk_ _ 2 7593, kk_ _ 10 8593, kk_ _ 6 9593, kk_ _ 6 693, kk_ _ 6 1693, kk_ _ 2 2693, 
+    kk_ _ 6 3693, kk_ _ 4 4693, kk_ _ 6 5693, kk_ _ 10 6693, kk_ _ 4 7693, kk_ _ 2 8693, 
+    kk_ _ 2 9693, kk_ _ 6 793, kk_ _ 12 1793, kk_ _ 4 2793, kk_ _ 4 3793, kk_ _ 2 4793, 
+    kk_ _ 2 5793, kk_ _ 6 6793, kk_ _ 14 7793, kk_ _ 10 8793, kk_ _ 10 9793, kk_ _ 2 893, 
+    kk_ _ 4 1893, kk_ _ 6 2893, kk_ _ 14 3893, kk_ _ 2 4893, kk_ _ 12 5893, kk_ _ 44 6893, 
+    kk_ _ 2 7893, kk_ _ 4 8893, kk_ _ 6 9893, kk_ _ 2 993, kk_ _ 6 1993, kk_ _ 2 2993, 
+    kk_ _ 4 3993, kk_ _ 4 4993, kk_ _ 2 5993, kk_ _ 6 6993, kk_ _ 4 7993, kk_ _ 2 8993, 
+    kk_ _ 22 9993, kk_ _ 1 4, kk_ _ 5 1004, kk_ _ 4 2004, kk_ _ 3 3004, kk_ _ 2 4004, 
+    kk_ _ 2 5004, kk_ _ 3 6004, kk_ _ 2 7004, kk_ _ 8 8004, kk_ _ 4 9004, kk_ _ 3 104, 
+    kk_ _ 3 1104, kk_ _ 24 2104, kk_ _ 14 3104, kk_ _ 2 4104, kk_ _ 3 5104, kk_ _ 3 6104, 
+    kk_ _ 3 7104, kk_ _ 9 8104, kk_ _ 9 9104, kk_ _ 2 204, kk_ _ 3 1204, kk_ _ 2 2204, 
+    kk_ _ 3 3204, kk_ _ 3 4204, kk_ _ 5 5204, kk_ _ 2 6204, kk_ _ 3 7204, kk_ _ 8 8204, 
+    kk_ _ 5 9204, kk_ _ 4 304, kk_ _ 2 1304, kk_ _ 8 2304, kk_ _ 4 3304, kk_ _ 2 4304, 
+    kk_ _ 3 5304, kk_ _ 3 6304, kk_ _ 12 7304, kk_ _ 5 8304, kk_ _ 4 9304, kk_ _ 2 404, 
+    kk_ _ 7 1404, kk_ _ 3 2404, kk_ _ 5 3404, kk_ _ 7 4404, kk_ _ 4 5404, kk_ _ 2 6404, 
+    kk_ _ 5 7404, kk_ _ 4 8404, kk_ _ 15 9404, kk_ _ 2 504, kk_ _ 3 1504, kk_ _ 2 2504, 
+    kk_ _ 3 3504, kk_ _ 3 4504, kk_ _ 9 5504, kk_ _ 2 6504, kk_ _ 7 7504, kk_ _ 9 8504, 
+    kk_ _ 2 9504, kk_ _ 4 604, kk_ _ 2 1604, kk_ _ 2 2604, kk_ _ 7 3604, kk_ _ 2 4604, 
+    kk_ _ 7 5604, kk_ _ 3 6604, kk_ _ 9 7604, kk_ _ 2 8604, kk_ _ 3 9604, kk_ _ 2 704, 
+    kk_ _ 3 1704, kk_ _ 9 2704, kk_ _ 3 3704, kk_ _ 8 4704, kk_ _ 4 5704, kk_ _ 3 6704, 
+    kk_ _ 4 7704, kk_ _ 3 8704, kk_ _ 9 9704, kk_ _ 2 804, kk_ _ 3 1804, kk_ _ 8 2804, 
+    kk_ _ 4 3804, kk_ _ 7 4804, kk_ _ 5 5804, kk_ _ 7 6804, kk_ _ 7 7804, kk_ _ 2 8804, 
+    kk_ _ 2 9804, kk_ _ 3 904, kk_ _ 5 1904, kk_ _ 3 2904, kk_ _ 7 3904, kk_ _ 3 4904, 
+    kk_ _ 3 5904, kk_ _ 4 6904, kk_ _ 2 7904, kk_ _ 3 8904, kk_ _ 9 9904, kk_ _ 2 14, 
+    kk_ _ 2 1014, kk_ _ 3 2014, kk_ _ 2 3014, kk_ _ 3 4014, kk_ _ 7 5014, kk_ _ 3 6014, 
+    kk_ _ 2 7014, kk_ _ 3 8014, kk_ _ 3 9014, kk_ _ 2 114, kk_ _ 3 1114, kk_ _ 2 2114, 
+    kk_ _ 2 3114, kk_ _ 3 4114, kk_ _ 9 5114, kk_ _ 10 6114, kk_ _ 12 7114, kk_ _ 2 8114, 
+    kk_ _ 2 9114, kk_ _ 3 214, kk_ _ 3 1214, kk_ _ 5 2214, kk_ _ 3 3214, kk_ _ 2 4214, 
+    kk_ _ 2 5214, kk_ _ 7 6214, kk_ _ 8 7214, kk_ _ 8 8214, kk_ _ 4 9214, kk_ _ 5 314, 
+    kk_ _ 3 1314, kk_ _ 4 2314, kk_ _ 8 3314, kk_ _ 2 4314, kk_ _ 7 5314, kk_ _ 8 6314, 
+    kk_ _ 2 7314, kk_ _ 3 8314, kk_ _ 3 9314, kk_ _ 2 414, kk_ _ 3 1414, kk_ _ 3 2414, 
+    kk_ _ 2 3414, kk_ _ 4 4414, kk_ _ 8 5414, kk_ _ 2 6414, kk_ _ 7 7414, kk_ _ 2 8414, 
+    kk_ _ 4 9414, kk_ _ 3 514]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C4151 : ∀ n : ℕ, 4151 ≤ n → n ≤ 4650 → 
     ∃ k : ℕ, k ≤ n ∧ Nat.Prime (k * OMA.S_oeis_a072342.reverseDigits n + 1) := by
   intro n h1 h2 
   interval_cases n
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4151 = 1514 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4152 = 2514 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4153 = 3514 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4154 = 4514 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4155 = 5514 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4156 = 6514 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4157 = 7514 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4158 = 8514 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4159 = 9514 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4160 = 614 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4161 = 1614 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4162 = 2614 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4163 = 3614 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4164 = 4614 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4165 = 5614 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4166 = 6614 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4167 = 7614 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4168 = 8614 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4169 = 9614 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4170 = 714 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4171 = 1714 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4172 = 2714 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4173 = 3714 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4174 = 4714 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4175 = 5714 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4176 = 6714 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4177 = 7714 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4178 = 8714 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4179 = 9714 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4180 = 814 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4181 = 1814 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4182 = 2814 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4183 = 3814 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4184 = 4814 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4185 = 5814 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4186 = 6814 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4187 = 7814 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4188 = 8814 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4189 = 9814 by decide]; norm_num⟩
-  · exact ⟨15, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4190 = 914 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4191 = 1914 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4192 = 2914 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4193 = 3914 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4194 = 4914 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4195 = 5914 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4196 = 6914 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4197 = 7914 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4198 = 8914 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4199 = 9914 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4200 = 24 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4201 = 1024 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4202 = 2024 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4203 = 3024 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4204 = 4024 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4205 = 5024 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4206 = 6024 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4207 = 7024 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4208 = 8024 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4209 = 9024 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4210 = 124 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4211 = 1124 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4212 = 2124 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4213 = 3124 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4214 = 4124 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4215 = 5124 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4216 = 6124 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4217 = 7124 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4218 = 8124 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4219 = 9124 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4220 = 224 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4221 = 1224 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4222 = 2224 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4223 = 3224 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4224 = 4224 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4225 = 5224 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4226 = 6224 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4227 = 7224 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4228 = 8224 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4229 = 9224 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4230 = 324 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4231 = 1324 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4232 = 2324 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4233 = 3324 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4234 = 4324 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4235 = 5324 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4236 = 6324 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4237 = 7324 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4238 = 8324 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4239 = 9324 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4240 = 424 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4241 = 1424 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4242 = 2424 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4243 = 3424 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4244 = 4424 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4245 = 5424 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4246 = 6424 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4247 = 7424 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4248 = 8424 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4249 = 9424 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4250 = 524 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4251 = 1524 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4252 = 2524 by decide]; norm_num⟩
-  · exact ⟨15, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4253 = 3524 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4254 = 4524 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4255 = 5524 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4256 = 6524 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4257 = 7524 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4258 = 8524 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4259 = 9524 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4260 = 624 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4261 = 1624 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4262 = 2624 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4263 = 3624 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4264 = 4624 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4265 = 5624 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4266 = 6624 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4267 = 7624 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4268 = 8624 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4269 = 9624 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4270 = 724 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4271 = 1724 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4272 = 2724 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4273 = 3724 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4274 = 4724 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4275 = 5724 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4276 = 6724 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4277 = 7724 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4278 = 8724 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4279 = 9724 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4280 = 824 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4281 = 1824 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4282 = 2824 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4283 = 3824 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4284 = 4824 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4285 = 5824 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4286 = 6824 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4287 = 7824 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4288 = 8824 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4289 = 9824 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4290 = 924 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4291 = 1924 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4292 = 2924 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4293 = 3924 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4294 = 4924 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4295 = 5924 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4296 = 6924 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4297 = 7924 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4298 = 8924 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4299 = 9924 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4300 = 34 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4301 = 1034 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4302 = 2034 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4303 = 3034 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4304 = 4034 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4305 = 5034 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4306 = 6034 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4307 = 7034 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4308 = 8034 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4309 = 9034 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4310 = 134 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4311 = 1134 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4312 = 2134 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4313 = 3134 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4314 = 4134 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4315 = 5134 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4316 = 6134 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4317 = 7134 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4318 = 8134 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4319 = 9134 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4320 = 234 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4321 = 1234 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4322 = 2234 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4323 = 3234 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4324 = 4234 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4325 = 5234 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4326 = 6234 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4327 = 7234 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4328 = 8234 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4329 = 9234 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4330 = 334 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4331 = 1334 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4332 = 2334 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4333 = 3334 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4334 = 4334 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4335 = 5334 by decide]; norm_num⟩
-  · exact ⟨18, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4336 = 6334 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4337 = 7334 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4338 = 8334 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4339 = 9334 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4340 = 434 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4341 = 1434 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4342 = 2434 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4343 = 3434 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4344 = 4434 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4345 = 5434 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4346 = 6434 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4347 = 7434 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4348 = 8434 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4349 = 9434 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4350 = 534 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4351 = 1534 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4352 = 2534 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4353 = 3534 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4354 = 4534 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4355 = 5534 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4356 = 6534 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4357 = 7534 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4358 = 8534 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4359 = 9534 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4360 = 634 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4361 = 1634 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4362 = 2634 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4363 = 3634 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4364 = 4634 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4365 = 5634 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4366 = 6634 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4367 = 7634 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4368 = 8634 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4369 = 9634 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4370 = 734 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4371 = 1734 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4372 = 2734 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4373 = 3734 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4374 = 4734 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4375 = 5734 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4376 = 6734 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4377 = 7734 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4378 = 8734 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4379 = 9734 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4380 = 834 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4381 = 1834 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4382 = 2834 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4383 = 3834 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4384 = 4834 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4385 = 5834 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4386 = 6834 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4387 = 7834 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4388 = 8834 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4389 = 9834 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4390 = 934 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4391 = 1934 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4392 = 2934 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4393 = 3934 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4394 = 4934 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4395 = 5934 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4396 = 6934 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4397 = 7934 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4398 = 8934 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4399 = 9934 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4400 = 44 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4401 = 1044 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4402 = 2044 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4403 = 3044 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4404 = 4044 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4405 = 5044 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4406 = 6044 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4407 = 7044 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4408 = 8044 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4409 = 9044 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4410 = 144 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4411 = 1144 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4412 = 2144 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4413 = 3144 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4414 = 4144 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4415 = 5144 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4416 = 6144 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4417 = 7144 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4418 = 8144 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4419 = 9144 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4420 = 244 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4421 = 1244 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4422 = 2244 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4423 = 3244 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4424 = 4244 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4425 = 5244 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4426 = 6244 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4427 = 7244 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4428 = 8244 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4429 = 9244 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4430 = 344 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4431 = 1344 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4432 = 2344 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4433 = 3344 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4434 = 4344 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4435 = 5344 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4436 = 6344 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4437 = 7344 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4438 = 8344 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4439 = 9344 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4440 = 444 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4441 = 1444 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4442 = 2444 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4443 = 3444 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4444 = 4444 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4445 = 5444 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4446 = 6444 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4447 = 7444 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4448 = 8444 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4449 = 9444 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4450 = 544 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4451 = 1544 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4452 = 2544 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4453 = 3544 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4454 = 4544 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4455 = 5544 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4456 = 6544 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4457 = 7544 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4458 = 8544 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4459 = 9544 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4460 = 644 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4461 = 1644 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4462 = 2644 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4463 = 3644 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4464 = 4644 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4465 = 5644 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4466 = 6644 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4467 = 7644 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4468 = 8644 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4469 = 9644 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4470 = 744 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4471 = 1744 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4472 = 2744 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4473 = 3744 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4474 = 4744 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4475 = 5744 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4476 = 6744 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4477 = 7744 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4478 = 8744 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4479 = 9744 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4480 = 844 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4481 = 1844 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4482 = 2844 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4483 = 3844 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4484 = 4844 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4485 = 5844 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4486 = 6844 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4487 = 7844 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4488 = 8844 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4489 = 9844 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4490 = 944 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4491 = 1944 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4492 = 2944 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4493 = 3944 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4494 = 4944 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4495 = 5944 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4496 = 6944 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4497 = 7944 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4498 = 8944 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4499 = 9944 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4500 = 54 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4501 = 1054 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4502 = 2054 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4503 = 3054 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4504 = 4054 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4505 = 5054 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4506 = 6054 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4507 = 7054 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4508 = 8054 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4509 = 9054 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4510 = 154 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4511 = 1154 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4512 = 2154 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4513 = 3154 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4514 = 4154 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4515 = 5154 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4516 = 6154 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4517 = 7154 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4518 = 8154 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4519 = 9154 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4520 = 254 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4521 = 1254 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4522 = 2254 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4523 = 3254 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4524 = 4254 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4525 = 5254 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4526 = 6254 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4527 = 7254 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4528 = 8254 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4529 = 9254 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4530 = 354 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4531 = 1354 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4532 = 2354 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4533 = 3354 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4534 = 4354 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4535 = 5354 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4536 = 6354 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4537 = 7354 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4538 = 8354 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4539 = 9354 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4540 = 454 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4541 = 1454 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4542 = 2454 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4543 = 3454 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4544 = 4454 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4545 = 5454 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4546 = 6454 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4547 = 7454 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4548 = 8454 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4549 = 9454 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4550 = 554 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4551 = 1554 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4552 = 2554 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4553 = 3554 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4554 = 4554 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4555 = 5554 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4556 = 6554 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4557 = 7554 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4558 = 8554 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4559 = 9554 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4560 = 654 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4561 = 1654 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4562 = 2654 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4563 = 3654 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4564 = 4654 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4565 = 5654 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4566 = 6654 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4567 = 7654 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4568 = 8654 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4569 = 9654 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4570 = 754 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4571 = 1754 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4572 = 2754 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4573 = 3754 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4574 = 4754 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4575 = 5754 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4576 = 6754 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4577 = 7754 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4578 = 8754 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4579 = 9754 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4580 = 854 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4581 = 1854 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4582 = 2854 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4583 = 3854 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4584 = 4854 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4585 = 5854 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4586 = 6854 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4587 = 7854 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4588 = 8854 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4589 = 9854 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4590 = 954 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4591 = 1954 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4592 = 2954 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4593 = 3954 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4594 = 4954 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4595 = 5954 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4596 = 6954 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4597 = 7954 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4598 = 8954 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4599 = 9954 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4600 = 64 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4601 = 1064 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4602 = 2064 by decide]; norm_num⟩
-  · exact ⟨19, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4603 = 3064 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4604 = 4064 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4605 = 5064 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4606 = 6064 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4607 = 7064 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4608 = 8064 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4609 = 9064 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4610 = 164 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4611 = 1164 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4612 = 2164 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4613 = 3164 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4614 = 4164 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4615 = 5164 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4616 = 6164 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4617 = 7164 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4618 = 8164 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4619 = 9164 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4620 = 264 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4621 = 1264 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4622 = 2264 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4623 = 3264 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4624 = 4264 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4625 = 5264 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4626 = 6264 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4627 = 7264 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4628 = 8264 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4629 = 9264 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4630 = 364 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4631 = 1364 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4632 = 2364 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4633 = 3364 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4634 = 4364 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4635 = 5364 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4636 = 6364 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4637 = 7364 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4638 = 8364 by decide]; norm_num⟩
-  · exact ⟨19, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4639 = 9364 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4640 = 464 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4641 = 1464 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4642 = 2464 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4643 = 3464 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4644 = 4464 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4645 = 5464 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4646 = 6464 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4647 = 7464 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4648 = 8464 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4649 = 9464 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4650 = 564 by decide]; norm_num⟩
+  exacts [kk_ _ 8 1514, kk_ _ 7 2514, kk_ _ 4 3514, kk_ _ 2 4514, kk_ _ 9 5514, kk_ _ 3 6514, 
+    kk_ _ 3 7514, kk_ _ 2 8514, kk_ _ 9 9514, kk_ _ 2 614, kk_ _ 2 1614, kk_ _ 4 2614, 
+    kk_ _ 2 3614, kk_ _ 4 4614, kk_ _ 3 5614, kk_ _ 2 6614, kk_ _ 7 7614, kk_ _ 4 8614, 
+    kk_ _ 3 9614, kk_ _ 2 714, kk_ _ 4 1714, kk_ _ 8 2714, kk_ _ 7 3714, kk_ _ 3 4714, 
+    kk_ _ 5 5714, kk_ _ 3 6714, kk_ _ 3 7714, kk_ _ 9 8714, kk_ _ 2 9714, kk_ _ 4 814, 
+    kk_ _ 3 1814, kk_ _ 3 2814, kk_ _ 3 3814, kk_ _ 2 4814, kk_ _ 3 5814, kk_ _ 3 6814, 
+    kk_ _ 2 7814, kk_ _ 4 8814, kk_ _ 3 9814, kk_ _ 15 914, kk_ _ 3 1914, kk_ _ 4 2914, 
+    kk_ _ 2 3914, kk_ _ 2 4914, kk_ _ 7 5914, kk_ _ 2 6914, kk_ _ 3 7914, kk_ _ 13 8914, 
+    kk_ _ 9 9914, kk_ _ 3 24, kk_ _ 12 1024, kk_ _ 2 2024, kk_ _ 4 3024, kk_ _ 3 4024, 
+    kk_ _ 3 5024, kk_ _ 2 6024, kk_ _ 4 7024, kk_ _ 12 8024, kk_ _ 2 9024, kk_ _ 3 124, 
+    kk_ _ 3 1124, kk_ _ 3 2124, kk_ _ 4 3124, kk_ _ 3 4124, kk_ _ 3 5124, kk_ _ 9 6124, 
+    kk_ _ 2 7124, kk_ _ 2 8124, kk_ _ 4 9124, kk_ _ 2 224, kk_ _ 3 1224, kk_ _ 3 2224, 
+    kk_ _ 2 3224, kk_ _ 5 4224, kk_ _ 4 5224, kk_ _ 5 6224, kk_ _ 2 7224, kk_ _ 9 8224, 
+    kk_ _ 3 9224, kk_ _ 4 324, kk_ _ 4 1324, kk_ _ 2 2324, kk_ _ 3 3324, kk_ _ 3 4324, 
+    kk_ _ 3 5324, kk_ _ 3 6324, kk_ _ 4 7324, kk_ _ 2 8324, kk_ _ 7 9324, kk_ _ 4 424, 
+    kk_ _ 3 1424, kk_ _ 4 2424, kk_ _ 3 3424, kk_ _ 2 4424, kk_ _ 3 5424, kk_ _ 3 6424, 
+    kk_ _ 3 7424, kk_ _ 12 8424, kk_ _ 12 9424, kk_ _ 2 524, kk_ _ 2 1524, kk_ _ 3 2524, 
+    kk_ _ 15 3524, kk_ _ 2 4524, kk_ _ 3 5524, kk_ _ 2 6524, kk_ _ 3 7524, kk_ _ 7 8524, 
+    kk_ _ 3 9524, kk_ _ 2 624, kk_ _ 7 1624, kk_ _ 3 2624, kk_ _ 5 3624, kk_ _ 3 4624, 
+    kk_ _ 12 5624, kk_ _ 2 6624, kk_ _ 4 7624, kk_ _ 3 8624, kk_ _ 2 9624, kk_ _ 4 724, 
+    kk_ _ 2 1724, kk_ _ 2 2724, kk_ _ 3 3724, kk_ _ 3 4724, kk_ _ 5 5724, kk_ _ 3 6724, 
+    kk_ _ 3 7724, kk_ _ 2 8724, kk_ _ 3 9724, kk_ _ 3 824, kk_ _ 4 1824, kk_ _ 12 2824, 
+    kk_ _ 2 3824, kk_ _ 2 4824, kk_ _ 4 5824, kk_ _ 2 6824, kk_ _ 2 7824, kk_ _ 10 8824, 
+    kk_ _ 3 9824, kk_ _ 4 924, kk_ _ 7 1924, kk_ _ 2 2924, kk_ _ 8 3924, kk_ _ 4 4924, 
+    kk_ _ 12 5924, kk_ _ 3 6924, kk_ _ 3 7924, kk_ _ 5 8924, kk_ _ 8 9924, kk_ _ 3 34, 
+    kk_ _ 2 1034, kk_ _ 8 2034, kk_ _ 3 3034, kk_ _ 2 4034, kk_ _ 2 5034, kk_ _ 4 6034, 
+    kk_ _ 5 7034, kk_ _ 2 8034, kk_ _ 3 9034, kk_ _ 2 134, kk_ _ 2 1134, kk_ _ 4 2134, 
+    kk_ _ 2 3134, kk_ _ 2 4134, kk_ _ 10 5134, kk_ _ 2 6134, kk_ _ 4 7134, kk_ _ 4 8134, 
+    kk_ _ 2 9134, kk_ _ 4 234, kk_ _ 4 1234, kk_ _ 3 2234, kk_ _ 2 3234, kk_ _ 3 4234, 
+    kk_ _ 5 5234, kk_ _ 13 6234, kk_ _ 10 7234, kk_ _ 12 8234, kk_ _ 5 9234, kk_ _ 7 334, 
+    kk_ _ 3 1334, kk_ _ 4 2334, kk_ _ 4 3334, kk_ _ 2 4334, kk_ _ 7 5334, kk_ _ 18 6334, 
+    kk_ _ 2 7334, kk_ _ 10 8334, kk_ _ 4 9334, kk_ _ 3 434, kk_ _ 4 1434, kk_ _ 12 2434, 
+    kk_ _ 2 3434, kk_ _ 4 4434, kk_ _ 4 5434, kk_ _ 8 6434, kk_ _ 2 7434, kk_ _ 3 8434, 
+    kk_ _ 2 9434, kk_ _ 2 534, kk_ _ 3 1534, kk_ _ 3 2534, kk_ _ 2 3534, kk_ _ 10 4534, 
+    kk_ _ 2 5534, kk_ _ 3 6534, kk_ _ 4 7534, kk_ _ 3 8534, kk_ _ 2 9534, kk_ _ 13 634, 
+    kk_ _ 3 1634, kk_ _ 5 2634, kk_ _ 3 3634, kk_ _ 3 4634, kk_ _ 3 5634, kk_ _ 7 6634, 
+    kk_ _ 2 7634, kk_ _ 3 8634, kk_ _ 13 9634, kk_ _ 3 734, kk_ _ 2 1734, kk_ _ 4 2734, 
+    kk_ _ 5 3734, kk_ _ 5 4734, kk_ _ 3 5734, kk_ _ 2 6734, kk_ _ 3 7734, kk_ _ 3 8734, 
+    kk_ _ 2 9734, kk_ _ 2 834, kk_ _ 3 1834, kk_ _ 2 2834, kk_ _ 2 3834, kk_ _ 3 4834, 
+    kk_ _ 12 5834, kk_ _ 2 6834, kk_ _ 4 7834, kk_ _ 2 8834, kk_ _ 5 9834, kk_ _ 3 934, 
+    kk_ _ 8 1934, kk_ _ 2 2934, kk_ _ 4 3934, kk_ _ 5 4934, kk_ _ 5 5934, kk_ _ 4 6934, 
+    kk_ _ 5 7934, kk_ _ 7 8934, kk_ _ 3 9934, kk_ _ 2 44, kk_ _ 2 1044, kk_ _ 3 2044, 
+    kk_ _ 2 3044, kk_ _ 2 4044, kk_ _ 4 5044, kk_ _ 3 6044, kk_ _ 5 7044, kk_ _ 3 8044, 
+    kk_ _ 2 9044, kk_ _ 3 144, kk_ _ 3 1144, kk_ _ 2 2144, kk_ _ 3 3144, kk_ _ 3 4144, 
+    kk_ _ 2 5144, kk_ _ 2 6144, kk_ _ 3 7144, kk_ _ 12 8144, kk_ _ 2 9144, kk_ _ 3 244, 
+    kk_ _ 3 1244, kk_ _ 3 2244, kk_ _ 3 3244, kk_ _ 5 4244, kk_ _ 3 5244, kk_ _ 4 6244, 
+    kk_ _ 2 7244, kk_ _ 3 8244, kk_ _ 3 9244, kk_ _ 3 344, kk_ _ 2 1344, kk_ _ 4 2344, 
+    kk_ _ 2 3344, kk_ _ 2 4344, kk_ _ 3 5344, kk_ _ 2 6344, kk_ _ 5 7344, kk_ _ 3 8344, 
+    kk_ _ 12 9344, kk_ _ 4 444, kk_ _ 13 1444, kk_ _ 2 2444, kk_ _ 3 3444, kk_ _ 13 4444, 
+    kk_ _ 2 5444, kk_ _ 2 6444, kk_ _ 10 7444, kk_ _ 2 8444, kk_ _ 5 9444, kk_ _ 10 544, 
+    kk_ _ 2 1544, kk_ _ 4 2544, kk_ _ 4 3544, kk_ _ 3 4544, kk_ _ 3 5544, kk_ _ 4 6544, 
+    kk_ _ 8 7544, kk_ _ 3 8544, kk_ _ 4 9544, kk_ _ 2 644, kk_ _ 3 1644, kk_ _ 3 2644, 
+    kk_ _ 8 3644, kk_ _ 3 4644, kk_ _ 7 5644, kk_ _ 9 6644, kk_ _ 2 7644, kk_ _ 3 8644, 
+    kk_ _ 2 9644, kk_ _ 2 744, kk_ _ 3 1744, kk_ _ 3 2744, kk_ _ 2 3744, kk_ _ 9 4744, 
+    kk_ _ 2 5744, kk_ _ 3 6744, kk_ _ 4 7744, kk_ _ 2 8744, kk_ _ 2 9744, kk_ _ 13 844, 
+    kk_ _ 5 1844, kk_ _ 2 2844, kk_ _ 4 3844, kk_ _ 2 4844, kk_ _ 2 5844, kk_ _ 3 6844, 
+    kk_ _ 8 7844, kk_ _ 5 8844, kk_ _ 7 9844, kk_ _ 2 944, kk_ _ 2 1944, kk_ _ 4 2944, 
+    kk_ _ 3 3944, kk_ _ 4 4944, kk_ _ 7 5944, kk_ _ 5 6944, kk_ _ 2 7944, kk_ _ 3 8944, 
+    kk_ _ 2 9944, kk_ _ 2 54, kk_ _ 3 1054, kk_ _ 3 2054, kk_ _ 5 3054, kk_ _ 3 4054, 
+    kk_ _ 8 5054, kk_ _ 2 6054, kk_ _ 3 7054, kk_ _ 8 8054, kk_ _ 4 9054, kk_ _ 3 154, 
+    kk_ _ 2 1154, kk_ _ 5 2154, kk_ _ 3 3154, kk_ _ 5 4154, kk_ _ 5 5154, kk_ _ 12 6154, 
+    kk_ _ 5 7154, kk_ _ 5 8154, kk_ _ 9 9154, kk_ _ 2 254, kk_ _ 5 1254, kk_ _ 3 2254, 
+    kk_ _ 9 3254, kk_ _ 3 4254, kk_ _ 4 5254, kk_ _ 5 6254, kk_ _ 4 7254, kk_ _ 3 8254, 
+    kk_ _ 3 9254, kk_ _ 2 354, kk_ _ 4 1354, kk_ _ 9 2354, kk_ _ 2 3354, kk_ _ 3 4354, 
+    kk_ _ 2 5354, kk_ _ 5 6354, kk_ _ 3 7354, kk_ _ 5 8354, kk_ _ 5 9354, kk_ _ 12 454, 
+    kk_ _ 2 1454, kk_ _ 2 2454, kk_ _ 7 3454, kk_ _ 5 4454, kk_ _ 2 5454, kk_ _ 7 6454, 
+    kk_ _ 12 7454, kk_ _ 12 8454, kk_ _ 7 9454, kk_ _ 2 554, kk_ _ 2 1554, kk_ _ 10 2554, 
+    kk_ _ 2 3554, kk_ _ 2 4554, kk_ _ 10 5554, kk_ _ 2 6554, kk_ _ 7 7554, kk_ _ 4 8554, 
+    kk_ _ 3 9554, kk_ _ 4 654, kk_ _ 7 1654, kk_ _ 2 2654, kk_ _ 2 3654, kk_ _ 3 4654, 
+    kk_ _ 3 5654, kk_ _ 2 6654, kk_ _ 3 7654, kk_ _ 5 8654, kk_ _ 2 9654, kk_ _ 7 754, 
+    kk_ _ 8 1754, kk_ _ 3 2754, kk_ _ 4 3754, kk_ _ 9 4754, kk_ _ 4 5754, kk_ _ 4 6754, 
+    kk_ _ 14 7754, kk_ _ 2 8754, kk_ _ 7 9754, kk_ _ 2 854, kk_ _ 2 1854, kk_ _ 3 2854, 
+    kk_ _ 9 3854, kk_ _ 3 4854, kk_ _ 4 5854, kk_ _ 2 6854, kk_ _ 3 7854, kk_ _ 7 8854, 
+    kk_ _ 2 9854, kk_ _ 7 954, kk_ _ 4 1954, kk_ _ 3 2954, kk_ _ 3 3954, kk_ _ 7 4954, 
+    kk_ _ 2 5954, kk_ _ 4 6954, kk_ _ 4 7954, kk_ _ 2 8954, kk_ _ 3 9954, kk_ _ 3 64, 
+    kk_ _ 2 1064, kk_ _ 2 2064, kk_ _ 19 3064, kk_ _ 14 4064, kk_ _ 3 5064, kk_ _ 9 6064, 
+    kk_ _ 3 7064, kk_ _ 4 8064, kk_ _ 10 9064, kk_ _ 5 164, kk_ _ 4 1164, kk_ _ 7 2164, 
+    kk_ _ 2 3164, kk_ _ 2 4164, kk_ _ 3 5164, kk_ _ 2 6164, kk_ _ 3 7164, kk_ _ 7 8164, 
+    kk_ _ 2 9164, kk_ _ 5 264, kk_ _ 3 1264, kk_ _ 3 2264, kk_ _ 2 3264, kk_ _ 9 4264, 
+    kk_ _ 2 5264, kk_ _ 3 6264, kk_ _ 7 7264, kk_ _ 2 8264, kk_ _ 3 9264, kk_ _ 3 364, 
+    kk_ _ 2 1364, kk_ _ 2 2364, kk_ _ 3 3364, kk_ _ 3 4364, kk_ _ 2 5364, kk_ _ 4 6364, 
+    kk_ _ 3 7364, kk_ _ 2 8364, kk_ _ 19 9364, kk_ _ 2 464, kk_ _ 4 1464, kk_ _ 3 2464, 
+    kk_ _ 5 3464, kk_ _ 2 4464, kk_ _ 9 5464, kk_ _ 5 6464, kk_ _ 2 7464, kk_ _ 4 8464, 
+    kk_ _ 3 9464, kk_ _ 2 564]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C4651 : ∀ n : ℕ, 4651 ≤ n → n ≤ 5000 → 
     ∃ k : ℕ, k ≤ n ∧ Nat.Prime (k * OMA.S_oeis_a072342.reverseDigits n + 1) := by
   intro n h1 h2 
   interval_cases n
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4651 = 1564 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4652 = 2564 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4653 = 3564 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4654 = 4564 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4655 = 5564 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4656 = 6564 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4657 = 7564 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4658 = 8564 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4659 = 9564 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4660 = 664 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4661 = 1664 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4662 = 2664 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4663 = 3664 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4664 = 4664 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4665 = 5664 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4666 = 6664 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4667 = 7664 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4668 = 8664 by decide]; norm_num⟩
-  · exact ⟨15, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4669 = 9664 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4670 = 764 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4671 = 1764 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4672 = 2764 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4673 = 3764 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4674 = 4764 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4675 = 5764 by decide]; norm_num⟩
-  · exact ⟨20, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4676 = 6764 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4677 = 7764 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4678 = 8764 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4679 = 9764 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4680 = 864 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4681 = 1864 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4682 = 2864 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4683 = 3864 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4684 = 4864 by decide]; norm_num⟩
-  · exact ⟨15, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4685 = 5864 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4686 = 6864 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4687 = 7864 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4688 = 8864 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4689 = 9864 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4690 = 964 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4691 = 1964 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4692 = 2964 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4693 = 3964 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4694 = 4964 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4695 = 5964 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4696 = 6964 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4697 = 7964 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4698 = 8964 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4699 = 9964 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4700 = 74 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4701 = 1074 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4702 = 2074 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4703 = 3074 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4704 = 4074 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4705 = 5074 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4706 = 6074 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4707 = 7074 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4708 = 8074 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4709 = 9074 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4710 = 174 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4711 = 1174 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4712 = 2174 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4713 = 3174 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4714 = 4174 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4715 = 5174 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4716 = 6174 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4717 = 7174 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4718 = 8174 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4719 = 9174 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4720 = 274 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4721 = 1274 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4722 = 2274 by decide]; norm_num⟩
-  · exact ⟨19, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4723 = 3274 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4724 = 4274 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4725 = 5274 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4726 = 6274 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4727 = 7274 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4728 = 8274 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4729 = 9274 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4730 = 374 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4731 = 1374 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4732 = 2374 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4733 = 3374 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4734 = 4374 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4735 = 5374 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4736 = 6374 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4737 = 7374 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4738 = 8374 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4739 = 9374 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4740 = 474 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4741 = 1474 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4742 = 2474 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4743 = 3474 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4744 = 4474 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4745 = 5474 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4746 = 6474 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4747 = 7474 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4748 = 8474 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4749 = 9474 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4750 = 574 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4751 = 1574 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4752 = 2574 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4753 = 3574 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4754 = 4574 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4755 = 5574 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4756 = 6574 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4757 = 7574 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4758 = 8574 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4759 = 9574 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4760 = 674 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4761 = 1674 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4762 = 2674 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4763 = 3674 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4764 = 4674 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4765 = 5674 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4766 = 6674 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4767 = 7674 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4768 = 8674 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4769 = 9674 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4770 = 774 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4771 = 1774 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4772 = 2774 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4773 = 3774 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4774 = 4774 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4775 = 5774 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4776 = 6774 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4777 = 7774 by decide]; norm_num⟩
-  · exact ⟨15, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4778 = 8774 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4779 = 9774 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4780 = 874 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4781 = 1874 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4782 = 2874 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4783 = 3874 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4784 = 4874 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4785 = 5874 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4786 = 6874 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4787 = 7874 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4788 = 8874 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4789 = 9874 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4790 = 974 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4791 = 1974 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4792 = 2974 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4793 = 3974 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4794 = 4974 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4795 = 5974 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4796 = 6974 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4797 = 7974 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4798 = 8974 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4799 = 9974 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4800 = 84 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4801 = 1084 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4802 = 2084 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4803 = 3084 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4804 = 4084 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4805 = 5084 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4806 = 6084 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4807 = 7084 by decide]; norm_num⟩
-  · exact ⟨14, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4808 = 8084 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4809 = 9084 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4810 = 184 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4811 = 1184 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4812 = 2184 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4813 = 3184 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4814 = 4184 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4815 = 5184 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4816 = 6184 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4817 = 7184 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4818 = 8184 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4819 = 9184 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4820 = 284 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4821 = 1284 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4822 = 2284 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4823 = 3284 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4824 = 4284 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4825 = 5284 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4826 = 6284 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4827 = 7284 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4828 = 8284 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4829 = 9284 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4830 = 384 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4831 = 1384 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4832 = 2384 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4833 = 3384 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4834 = 4384 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4835 = 5384 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4836 = 6384 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4837 = 7384 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4838 = 8384 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4839 = 9384 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4840 = 484 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4841 = 1484 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4842 = 2484 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4843 = 3484 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4844 = 4484 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4845 = 5484 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4846 = 6484 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4847 = 7484 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4848 = 8484 by decide]; norm_num⟩
-  · exact ⟨10, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4849 = 9484 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4850 = 584 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4851 = 1584 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4852 = 2584 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4853 = 3584 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4854 = 4584 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4855 = 5584 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4856 = 6584 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4857 = 7584 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4858 = 8584 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4859 = 9584 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4860 = 684 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4861 = 1684 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4862 = 2684 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4863 = 3684 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4864 = 4684 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4865 = 5684 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4866 = 6684 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4867 = 7684 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4868 = 8684 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4869 = 9684 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4870 = 784 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4871 = 1784 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4872 = 2784 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4873 = 3784 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4874 = 4784 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4875 = 5784 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4876 = 6784 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4877 = 7784 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4878 = 8784 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4879 = 9784 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4880 = 884 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4881 = 1884 by decide]; norm_num⟩
-  · exact ⟨13, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4882 = 2884 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4883 = 3884 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4884 = 4884 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4885 = 5884 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4886 = 6884 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4887 = 7884 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4888 = 8884 by decide]; norm_num⟩
-  · exact ⟨17, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4889 = 9884 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4890 = 984 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4891 = 1984 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4892 = 2984 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4893 = 3984 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4894 = 4984 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4895 = 5984 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4896 = 6984 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4897 = 7984 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4898 = 8984 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4899 = 9984 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4900 = 94 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4901 = 1094 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4902 = 2094 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4903 = 3094 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4904 = 4094 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4905 = 5094 by decide]; norm_num⟩
-  · exact ⟨15, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4906 = 6094 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4907 = 7094 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4908 = 8094 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4909 = 9094 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4910 = 194 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4911 = 1194 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4912 = 2194 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4913 = 3194 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4914 = 4194 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4915 = 5194 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4916 = 6194 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4917 = 7194 by decide]; norm_num⟩
-  · exact ⟨24, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4918 = 8194 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4919 = 9194 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4920 = 294 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4921 = 1294 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4922 = 2294 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4923 = 3294 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4924 = 4294 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4925 = 5294 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4926 = 6294 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4927 = 7294 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4928 = 8294 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4929 = 9294 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4930 = 394 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4931 = 1394 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4932 = 2394 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4933 = 3394 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4934 = 4394 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4935 = 5394 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4936 = 6394 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4937 = 7394 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4938 = 8394 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4939 = 9394 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4940 = 494 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4941 = 1494 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4942 = 2494 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4943 = 3494 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4944 = 4494 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4945 = 5494 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4946 = 6494 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4947 = 7494 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4948 = 8494 by decide]; norm_num⟩
-  · exact ⟨9, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4949 = 9494 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4950 = 594 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4951 = 1594 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4952 = 2594 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4953 = 3594 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4954 = 4594 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4955 = 5594 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4956 = 6594 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4957 = 7594 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4958 = 8594 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4959 = 9594 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4960 = 694 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4961 = 1694 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4962 = 2694 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4963 = 3694 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4964 = 4694 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4965 = 5694 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4966 = 6694 by decide]; norm_num⟩
-  · exact ⟨8, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4967 = 7694 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4968 = 8694 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4969 = 9694 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4970 = 794 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4971 = 1794 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4972 = 2794 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4973 = 3794 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4974 = 4794 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4975 = 5794 by decide]; norm_num⟩
-  · exact ⟨17, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4976 = 6794 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4977 = 7794 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4978 = 8794 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4979 = 9794 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4980 = 894 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4981 = 1894 by decide]; norm_num⟩
-  · exact ⟨12, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4982 = 2894 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4983 = 3894 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4984 = 4894 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4985 = 5894 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4986 = 6894 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4987 = 7894 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4988 = 8894 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4989 = 9894 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4990 = 994 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4991 = 1994 by decide]; norm_num⟩
-  · exact ⟨7, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4992 = 2994 by decide]; norm_num⟩
-  · exact ⟨22, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4993 = 3994 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4994 = 4994 by decide]; norm_num⟩
-  · exact ⟨4, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4995 = 5994 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4996 = 6994 by decide]; norm_num⟩
-  · exact ⟨5, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4997 = 7994 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4998 = 8994 by decide]; norm_num⟩
-  · exact ⟨3, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 4999 = 9994 by decide]; norm_num⟩
-  · exact ⟨2, by norm_num, by rw [show OMA.S_oeis_a072342.reverseDigits 5000 = 5 by decide]; norm_num⟩
+  exacts [kk_ _ 4 1564, kk_ _ 5 2564, kk_ _ 2 3564, kk_ _ 3 4564, kk_ _ 3 5564, kk_ _ 7 6564, 
+    kk_ _ 10 7564, kk_ _ 3 8564, kk_ _ 7 9564, kk_ _ 3 664, kk_ _ 2 1664, kk_ _ 3 2664, 
+    kk_ _ 3 3664, kk_ _ 5 4664, kk_ _ 2 5664, kk_ _ 3 6664, kk_ _ 2 7664, kk_ _ 5 8664, 
+    kk_ _ 15 9664, kk_ _ 3 764, kk_ _ 2 1764, kk_ _ 3 2764, kk_ _ 2 3764, kk_ _ 3 4764, 
+    kk_ _ 3 5764, kk_ _ 20 6764, kk_ _ 3 7764, kk_ _ 3 8764, kk_ _ 5 9764, kk_ _ 3 864, 
+    kk_ _ 4 1864, kk_ _ 5 2864, kk_ _ 3 3864, kk_ _ 3 4864, kk_ _ 15 5864, kk_ _ 2 6864, 
+    kk_ _ 3 7864, kk_ _ 2 8864, kk_ _ 10 9864, kk_ _ 9 964, kk_ _ 2 1964, kk_ _ 3 2964, 
+    kk_ _ 7 3964, kk_ _ 2 4964, kk_ _ 4 5964, kk_ _ 13 6964, kk_ _ 3 7964, kk_ _ 2 8964, 
+    kk_ _ 4 9964, kk_ _ 2 74, kk_ _ 4 1074, kk_ _ 4 2074, kk_ _ 8 3074, kk_ _ 12 4074, 
+    kk_ _ 4 5074, kk_ _ 2 6074, kk_ _ 2 7074, kk_ _ 3 8074, kk_ _ 2 9074, kk_ _ 2 174, 
+    kk_ _ 7 1174, kk_ _ 2 2174, kk_ _ 4 3174, kk_ _ 9 4174, kk_ _ 9 5174, kk_ _ 3 6174, 
+    kk_ _ 3 7174, kk_ _ 2 8174, kk_ _ 4 9174, kk_ _ 3 274, kk_ _ 2 1274, kk_ _ 2 2274, 
+    kk_ _ 19 3274, kk_ _ 3 4274, kk_ _ 3 5274, kk_ _ 4 6274, kk_ _ 2 7274, kk_ _ 12 8274, 
+    kk_ _ 3 9274, kk_ _ 3 374, kk_ _ 2 1374, kk_ _ 4 2374, kk_ _ 5 3374, kk_ _ 4 4374, 
+    kk_ _ 7 5374, kk_ _ 8 6374, kk_ _ 3 7374, kk_ _ 9 8374, kk_ _ 2 9374, kk_ _ 3 474, 
+    kk_ _ 3 1474, kk_ _ 8 2474, kk_ _ 2 3474, kk_ _ 7 4474, kk_ _ 2 5474, kk_ _ 3 6474, 
+    kk_ _ 12 7474, kk_ _ 3 8474, kk_ _ 4 9474, kk_ _ 3 574, kk_ _ 3 1574, kk_ _ 3 2574, 
+    kk_ _ 3 3574, kk_ _ 3 4574, kk_ _ 2 5574, kk_ _ 4 6574, kk_ _ 2 7574, kk_ _ 4 8574, 
+    kk_ _ 3 9574, kk_ _ 5 674, kk_ _ 3 1674, kk_ _ 7 2674, kk_ _ 2 3674, kk_ _ 2 4674, 
+    kk_ _ 4 5674, kk_ _ 3 6674, kk_ _ 2 7674, kk_ _ 7 8674, kk_ _ 3 9674, kk_ _ 2 774, 
+    kk_ _ 3 1774, kk_ _ 8 2774, kk_ _ 2 3774, kk_ _ 3 4774, kk_ _ 2 5774, kk_ _ 3 6774, 
+    kk_ _ 7 7774, kk_ _ 15 8774, kk_ _ 4 9774, kk_ _ 9 874, kk_ _ 3 1874, kk_ _ 2 2874, 
+    kk_ _ 4 3874, kk_ _ 2 4874, kk_ _ 3 5874, kk_ _ 7 6874, kk_ _ 2 7874, kk_ _ 2 8874, 
+    kk_ _ 7 9874, kk_ _ 2 974, kk_ _ 3 1974, kk_ _ 3 2974, kk_ _ 2 3974, kk_ _ 2 4974, 
+    kk_ _ 3 5974, kk_ _ 5 6974, kk_ _ 7 7974, kk_ _ 4 8974, kk_ _ 2 9974, kk_ _ 4 84, 
+    kk_ _ 3 1084, kk_ _ 8 2084, kk_ _ 7 3084, kk_ _ 3 4084, kk_ _ 2 5084, kk_ _ 3 6084, 
+    kk_ _ 10 7084, kk_ _ 14 8084, kk_ _ 2 9084, kk_ _ 7 184, kk_ _ 8 1184, kk_ _ 3 2184, 
+    kk_ _ 9 3184, kk_ _ 2 4184, kk_ _ 2 5184, kk_ _ 3 6184, kk_ _ 2 7184, kk_ _ 2 8184, 
+    kk_ _ 9 9184, kk_ _ 2 284, kk_ _ 3 1284, kk_ _ 4 2284, kk_ _ 2 3284, kk_ _ 3 4284, 
+    kk_ _ 12 5284, kk_ _ 2 6284, kk_ _ 4 7284, kk_ _ 12 8284, kk_ _ 9 9284, kk_ _ 2 384, 
+    kk_ _ 3 1384, kk_ _ 8 2384, kk_ _ 4 3384, kk_ _ 7 4384, kk_ _ 5 5384, kk_ _ 4 6384, 
+    kk_ _ 3 7384, kk_ _ 3 8384, kk_ _ 4 9384, kk_ _ 3 484, kk_ _ 2 1484, kk_ _ 2 2484, 
+    kk_ _ 3 3484, kk_ _ 2 4484, kk_ _ 3 5484, kk_ _ 7 6484, kk_ _ 2 7484, kk_ _ 3 8484, 
+    kk_ _ 10 9484, kk_ _ 3 584, kk_ _ 2 1584, kk_ _ 3 2584, kk_ _ 3 3584, kk_ _ 5 4584, 
+    kk_ _ 7 5584, kk_ _ 3 6584, kk_ _ 7 7584, kk_ _ 4 8584, kk_ _ 3 9584, kk_ _ 3 684, 
+    kk_ _ 4 1684, kk_ _ 3 2684, kk_ _ 2 3684, kk_ _ 7 4684, kk_ _ 2 5684, kk_ _ 4 6684, 
+    kk_ _ 3 7684, kk_ _ 3 8684, kk_ _ 4 9684, kk_ _ 4 784, kk_ _ 9 1784, kk_ _ 2 2784, 
+    kk_ _ 3 3784, kk_ _ 8 4784, kk_ _ 5 5784, kk_ _ 3 6784, kk_ _ 2 7784, kk_ _ 2 8784, 
+    kk_ _ 7 9784, kk_ _ 5 884, kk_ _ 2 1884, kk_ _ 13 2884, kk_ _ 5 3884, kk_ _ 2 4884, 
+    kk_ _ 4 5884, kk_ _ 5 6884, kk_ _ 8 7884, kk_ _ 4 8884, kk_ _ 17 9884, kk_ _ 3 984, 
+    kk_ _ 3 1984, kk_ _ 8 2984, kk_ _ 3 3984, kk_ _ 4 4984, kk_ _ 2 5984, kk_ _ 7 6984, 
+    kk_ _ 7 7984, kk_ _ 3 8984, kk_ _ 4 9984, kk_ _ 3 94, kk_ _ 5 1094, kk_ _ 4 2094, 
+    kk_ _ 3 3094, kk_ _ 9 4094, kk_ _ 5 5094, kk_ _ 15 6094, kk_ _ 3 7094, kk_ _ 2 8094, 
+    kk_ _ 3 9094, kk_ _ 2 194, kk_ _ 2 1194, kk_ _ 7 2194, kk_ _ 2 3194, kk_ _ 2 4194, 
+    kk_ _ 3 5194, kk_ _ 3 6194, kk_ _ 2 7194, kk_ _ 24 8194, kk_ _ 3 9194, kk_ _ 3 294, 
+    kk_ _ 7 1294, kk_ _ 3 2294, kk_ _ 3 3294, kk_ _ 7 4294, kk_ _ 2 5294, kk_ _ 2 6294, 
+    kk_ _ 7 7294, kk_ _ 12 8294, kk_ _ 3 9294, kk_ _ 9 394, kk_ _ 2 1394, kk_ _ 2 2394, 
+    kk_ _ 4 3394, kk_ _ 3 4394, kk_ _ 2 5394, kk_ _ 3 6394, kk_ _ 12 7394, kk_ _ 3 8394, 
+    kk_ _ 3 9394, kk_ _ 3 494, kk_ _ 3 1494, kk_ _ 9 2494, kk_ _ 5 3494, kk_ _ 4 4494, 
+    kk_ _ 4 5494, kk_ _ 3 6494, kk_ _ 3 7494, kk_ _ 12 8494, kk_ _ 9 9494, kk_ _ 3 594, 
+    kk_ _ 3 1594, kk_ _ 2 2594, kk_ _ 5 3594, kk_ _ 7 4594, kk_ _ 8 5594, kk_ _ 5 6594, 
+    kk_ _ 3 7594, kk_ _ 2 8594, kk_ _ 4 9594, kk_ _ 3 694, kk_ _ 2 1694, kk_ _ 7 2694, 
+    kk_ _ 3 3694, kk_ _ 3 4694, kk_ _ 4 5694, kk_ _ 4 6694, kk_ _ 8 7694, kk_ _ 2 8694, 
+    kk_ _ 12 9694, kk_ _ 3 794, kk_ _ 4 1794, kk_ _ 4 2794, kk_ _ 2 3794, kk_ _ 5 4794, 
+    kk_ _ 3 5794, kk_ _ 17 6794, kk_ _ 4 7794, kk_ _ 7 8794, kk_ _ 3 9794, kk_ _ 2 894, 
+    kk_ _ 3 1894, kk_ _ 12 2894, kk_ _ 2 3894, kk_ _ 3 4894, kk_ _ 2 5894, kk_ _ 2 6894, 
+    kk_ _ 7 7894, kk_ _ 2 8894, kk_ _ 3 9894, kk_ _ 7 994, kk_ _ 2 1994, kk_ _ 7 2994, 
+    kk_ _ 22 3994, kk_ _ 3 4994, kk_ _ 4 5994, kk_ _ 3 6994, kk_ _ 5 7994, kk_ _ 2 8994, 
+    kk_ _ 3 9994, kk_ _ 2 5]
 
 end OMA.Sol_oeis_a072342_R1_H2_R1_H2_R1_H1
 

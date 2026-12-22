@@ -1,6 +1,11 @@
 import OMAReductions.R_oeis_a259788_R1_H2_R1_H2_R1
 import Mathlib
 
+theorem kk_ (n p : ℕ) (h : n < p ∧ p < 2 * n ∧ Nat.Prime (p / 2) ∧ p = 2 * (p / 2) + 1 ∧ Nat.Prime p := by
+    refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩) :
+    ∃ p : ℕ, n < p ∧ p < 2 * n ∧ OMA.S_oeis_a259788.IsSafePrime p := ⟨p, h.1, h.2.1, p / 2, h.2.2⟩
+
+
 namespace OMA.Sol_oeis_a259788_R1_H2_R1_H2_R1_H3
 
 set_option maxRecDepth 100000 in
@@ -9,2024 +14,312 @@ theorem C4501 : ∀ n : ℕ, 4501 ≤ n → n ≤ 5000 → 24 ≤ n →
     ∃ p : ℕ, n < p ∧ p < 2 * n ∧ OMA.S_oeis_a259788.IsSafePrime p := by
   intro n h1 h2 x0
   interval_cases n
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4547, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2273, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4679, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2339, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4703, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2351, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4787, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2393, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4799, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2399, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨4919, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2459, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
+  exacts [kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, 
+    kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, 
+    kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, 
+    kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, 
+    kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, 
+    kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, 
+    kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4547, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, 
+    kk_ _ 4679, kk_ _ 4679, kk_ _ 4679, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, 
+    kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, 
+    kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, 
+    kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4703, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, 
+    kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4787, kk_ _ 4799, 
+    kk_ _ 4799, kk_ _ 4799, kk_ _ 4799, kk_ _ 4799, kk_ _ 4799, kk_ _ 4799, kk_ _ 4799, 
+    kk_ _ 4799, kk_ _ 4799, kk_ _ 4799, kk_ _ 4799, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, 
+    kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 4919, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C5001 : ∀ n : ℕ, 5001 ≤ n → n ≤ 5500 → 24 ≤ n → 
     ∃ p : ℕ, n < p ∧ p < 2 * n ∧ OMA.S_oeis_a259788.IsSafePrime p := by
   intro n h1 h2 x0
   interval_cases n
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5087, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2543, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5099, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2549, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5387, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2693, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5399, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2699, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5483, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2741, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
+  exacts [kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, kk_ _ 5087, 
+    kk_ _ 5087, kk_ _ 5087, kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, 
+    kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, kk_ _ 5099, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, kk_ _ 5387, 
+    kk_ _ 5387, kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, 
+    kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, kk_ _ 5399, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, 
+    kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5483, kk_ _ 5507, 
+    kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, 
+    kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, 
+    kk_ _ 5507, kk_ _ 5507, kk_ _ 5507]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C5501 : ∀ n : ℕ, 5501 ≤ n → n ≤ 6000 → 24 ≤ n → 
     ∃ p : ℕ, n < p ∧ p < 2 * n ∧ OMA.S_oeis_a259788.IsSafePrime p := by
   intro n h1 h2 x0
   interval_cases n
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5507, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2753, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5639, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2819, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5807, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2903, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5879, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2939, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5927, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2963, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨5939, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨2969, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
+  exacts [kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5507, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, 
+    kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5639, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, 
+    kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5807, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, kk_ _ 5879, 
+    kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, 
+    kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, 
+    kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, 
+    kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, 
+    kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, 
+    kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, 
+    kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5927, kk_ _ 5939, 
+    kk_ _ 5939, kk_ _ 5939, kk_ _ 5939, kk_ _ 5939, kk_ _ 5939, kk_ _ 5939, kk_ _ 5939, 
+    kk_ _ 5939, kk_ _ 5939, kk_ _ 5939, kk_ _ 5939, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047]
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem C6001 : ∀ n : ℕ, 6001 ≤ n → n ≤ 6500 → 24 ≤ n → 
     ∃ p : ℕ, n < p ∧ p < 2 * n ∧ OMA.S_oeis_a259788.IsSafePrime p := by
   intro n h1 h2 x0
   interval_cases n
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6047, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3023, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
-  · exact ⟨6599, by norm_num, by norm_num, by unfold OMA.S_oeis_a259788.IsSafePrime; exact ⟨3299, by norm_num, by norm_num, by norm_num⟩⟩
+  exacts [kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, 
+    kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6047, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, kk_ _ 6599, 
+    kk_ _ 6599, kk_ _ 6599, kk_ _ 6599]
 
 end OMA.Sol_oeis_a259788_R1_H2_R1_H2_R1_H3
 
