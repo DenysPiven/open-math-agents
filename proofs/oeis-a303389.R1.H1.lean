@@ -1,5 +1,10 @@
 import OMAReductions.R_oeis_a303389_R1
 
+open OMA.S_oeis_a303389 OMA.R_oeis_a303389_R1 in
+theorem OMA.k (n a b c d : ℕ) (h : a * (a + 1) / 2 + b * (b + 1) / 2 + 5 ^ c + 5 ^ d = n := by decide +kernel) :
+    ∃ a b c d : ℕ, a * (a + 1) / 2 + b * (b + 1) / 2 + 5 ^ c + 5 ^ d = n := ⟨a, b, c, d, h⟩
+
+
 namespace OMA.A303389Certificate
 
 private def Claim (n : ℕ) : Prop :=
@@ -7,241 +12,92 @@ private def Claim (n : ℕ) : Prop :=
 
 private theorem block2 (n : ℕ) (hl : 2 ≤ n) (hu : n ≤ 17) : Claim n := by
   interval_cases n
-  · exact ⟨0, 0, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 1, 0, 0, by decide +kernel⟩
-  · exact ⟨1, 1, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 2, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 0, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 1, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 3, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 2, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 0, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 1, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 3, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 2, 1, 1, by decide +kernel⟩
-  · exact ⟨1, 2, 1, 1, by decide +kernel⟩
-  · exact ⟨2, 3, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 3, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 5, 0, 0, by decide +kernel⟩
+  exacts [OMA.k _ 0 0 0 0, OMA.k _ 0 1 0 0, OMA.k _ 1 1 0 0, OMA.k _ 0 2 0 0, OMA.k _ 0 0 0 1,
+    OMA.k _ 0 1 0 1, OMA.k _ 0 3 0 0, OMA.k _ 0 2 0 1, OMA.k _ 0 0 1 1, OMA.k _ 0 1 1 1,
+    OMA.k _ 0 3 0 1, OMA.k _ 0 2 1 1, OMA.k _ 1 2 1 1, OMA.k _ 2 3 0 1, OMA.k _ 0 3 1 1,
+    OMA.k _ 0 5 0 0]
 
 private theorem block18 (n : ℕ) (hl : 18 ≤ n) (hu : n ≤ 33) : Claim n := by
   interval_cases n
-  · exact ⟨1, 5, 0, 0, by decide +kernel⟩
-  · exact ⟨2, 3, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 4, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 5, 0, 1, by decide +kernel⟩
-  · exact ⟨1, 5, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 6, 0, 0, by decide +kernel⟩
-  · exact ⟨1, 6, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 5, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 0, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 1, 0, 2, by decide +kernel⟩
-  · exact ⟨1, 1, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 2, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 0, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 1, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 3, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 2, 1, 2, by decide +kernel⟩
+  exacts [OMA.k _ 1 5 0 0, OMA.k _ 2 3 1 1, OMA.k _ 0 4 1 1, OMA.k _ 0 5 0 1, OMA.k _ 1 5 0 1,
+    OMA.k _ 0 6 0 0, OMA.k _ 1 6 0 0, OMA.k _ 0 5 1 1, OMA.k _ 0 0 0 2, OMA.k _ 0 1 0 2,
+    OMA.k _ 1 1 0 2, OMA.k _ 0 2 0 2, OMA.k _ 0 0 1 2, OMA.k _ 0 1 1 2, OMA.k _ 0 3 0 2,
+    OMA.k _ 0 2 1 2]
 
 private theorem block34 (n : ℕ) (hl : 34 ≤ n) (hu : n ≤ 49) : Claim n := by
   interval_cases n
-  · exact ⟨0, 7, 0, 1, by decide +kernel⟩
-  · exact ⟨1, 7, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 3, 1, 2, by decide +kernel⟩
-  · exact ⟨1, 3, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 7, 1, 1, by decide +kernel⟩
-  · exact ⟨1, 7, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 4, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 5, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 8, 0, 1, by decide +kernel⟩
-  · exact ⟨1, 8, 0, 1, by decide +kernel⟩
-  · exact ⟨2, 5, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 5, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 8, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 6, 0, 2, by decide +kernel⟩
-  · exact ⟨1, 6, 0, 2, by decide +kernel⟩
-  · exact ⟨2, 8, 1, 1, by decide +kernel⟩
+  exacts [OMA.k _ 0 7 0 1, OMA.k _ 1 7 0 1, OMA.k _ 0 3 1 2, OMA.k _ 1 3 1 2, OMA.k _ 0 7 1 1,
+    OMA.k _ 1 7 1 1, OMA.k _ 0 4 1 2, OMA.k _ 0 5 0 2, OMA.k _ 0 8 0 1, OMA.k _ 1 8 0 1,
+    OMA.k _ 2 5 0 2, OMA.k _ 0 5 1 2, OMA.k _ 0 8 1 1, OMA.k _ 0 6 0 2, OMA.k _ 1 6 0 2,
+    OMA.k _ 2 8 1 1]
 
 private theorem block50 (n : ℕ) (hl : 50 ≤ n) (hu : n ≤ 65) : Claim n := by
   interval_cases n
-  · exact ⟨0, 0, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 1, 2, 2, by decide +kernel⟩
-  · exact ⟨1, 1, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 2, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 7, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 9, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 3, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 10, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 7, 1, 2, by decide +kernel⟩
-  · exact ⟨1, 7, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 4, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 10, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 8, 0, 2, by decide +kernel⟩
-  · exact ⟨1, 8, 0, 2, by decide +kernel⟩
-  · exact ⟨2, 10, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 5, 2, 2, by decide +kernel⟩
+  exacts [OMA.k _ 0 0 2 2, OMA.k _ 0 1 2 2, OMA.k _ 1 1 2 2, OMA.k _ 0 2 2 2, OMA.k _ 0 7 0 2,
+    OMA.k _ 0 9 1 1, OMA.k _ 0 3 2 2, OMA.k _ 0 10 0 0, OMA.k _ 0 7 1 2, OMA.k _ 1 7 1 2,
+    OMA.k _ 0 4 2 2, OMA.k _ 0 10 0 1, OMA.k _ 0 8 0 2, OMA.k _ 1 8 0 2, OMA.k _ 2 10 0 1,
+    OMA.k _ 0 5 2 2]
 
 private theorem block66 (n : ℕ) (hl : 66 ≤ n) (hu : n ≤ 81) : Claim n := by
   interval_cases n
-  · exact ⟨0, 8, 1, 2, by decide +kernel⟩
-  · exact ⟨1, 8, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 11, 0, 0, by decide +kernel⟩
-  · exact ⟨1, 11, 0, 0, by decide +kernel⟩
-  · exact ⟨4, 4, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 6, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 11, 0, 1, by decide +kernel⟩
-  · exact ⟨1, 11, 0, 1, by decide +kernel⟩
-  · exact ⟨2, 6, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 9, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 11, 1, 1, by decide +kernel⟩
-  · exact ⟨1, 11, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 7, 2, 2, by decide +kernel⟩
-  · exact ⟨1, 7, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 12, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 10, 0, 2, by decide +kernel⟩
+  exacts [OMA.k _ 0 8 1 2, OMA.k _ 1 8 1 2, OMA.k _ 0 11 0 0, OMA.k _ 1 11 0 0, OMA.k _ 4 4 2 2,
+    OMA.k _ 0 6 2 2, OMA.k _ 0 11 0 1, OMA.k _ 1 11 0 1, OMA.k _ 2 6 2 2, OMA.k _ 0 9 1 2,
+    OMA.k _ 0 11 1 1, OMA.k _ 1 11 1 1, OMA.k _ 0 7 2 2, OMA.k _ 1 7 2 2, OMA.k _ 0 12 0 0,
+    OMA.k _ 0 10 0 2]
 
 private theorem block82 (n : ℕ) (hl : 82 ≤ n) (hu : n ≤ 97) : Claim n := by
   interval_cases n
-  · exact ⟨1, 10, 0, 2, by decide +kernel⟩
-  · exact ⟨2, 12, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 12, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 10, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 8, 2, 2, by decide +kernel⟩
-  · exact ⟨1, 8, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 12, 1, 1, by decide +kernel⟩
-  · exact ⟨1, 12, 1, 1, by decide +kernel⟩
-  · exact ⟨3, 12, 0, 1, by decide +kernel⟩
-  · exact ⟨2, 12, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 11, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 13, 0, 0, by decide +kernel⟩
-  · exact ⟨1, 13, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 9, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 11, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 13, 0, 1, by decide +kernel⟩
+  exacts [OMA.k _ 1 10 0 2, OMA.k _ 2 12 0 0, OMA.k _ 0 12 0 1, OMA.k _ 0 10 1 2, OMA.k _ 0 8 2 2,
+    OMA.k _ 1 8 2 2, OMA.k _ 0 12 1 1, OMA.k _ 1 12 1 1, OMA.k _ 3 12 0 1, OMA.k _ 2 12 1 1,
+    OMA.k _ 0 11 0 2, OMA.k _ 0 13 0 0, OMA.k _ 1 13 0 0, OMA.k _ 0 9 2 2, OMA.k _ 0 11 1 2,
+    OMA.k _ 0 13 0 1]
 
 private theorem block98 (n : ℕ) (hl : 98 ≤ n) (hu : n ≤ 113) : Claim n := by
   interval_cases n
-  · exact ⟨1, 13, 0, 1, by decide +kernel⟩
-  · exact ⟨2, 11, 1, 2, by decide +kernel⟩
-  · exact ⟨2, 13, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 13, 1, 1, by decide +kernel⟩
-  · exact ⟨1, 13, 1, 1, by decide +kernel⟩
-  · exact ⟨3, 13, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 12, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 10, 2, 2, by decide +kernel⟩
-  · exact ⟨1, 10, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 14, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 12, 1, 2, by decide +kernel⟩
-  · exact ⟨1, 12, 1, 2, by decide +kernel⟩
-  · exact ⟨2, 14, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 14, 0, 1, by decide +kernel⟩
-  · exact ⟨1, 14, 0, 1, by decide +kernel⟩
-  · exact ⟨3, 14, 0, 0, by decide +kernel⟩
+  exacts [OMA.k _ 1 13 0 1, OMA.k _ 2 11 1 2, OMA.k _ 2 13 0 1, OMA.k _ 0 13 1 1, OMA.k _ 1 13 1 1,
+    OMA.k _ 3 13 0 1, OMA.k _ 0 12 0 2, OMA.k _ 0 10 2 2, OMA.k _ 1 10 2 2, OMA.k _ 0 14 0 0,
+    OMA.k _ 0 12 1 2, OMA.k _ 1 12 1 2, OMA.k _ 2 14 0 0, OMA.k _ 0 14 0 1, OMA.k _ 1 14 0 1,
+    OMA.k _ 3 14 0 0]
 
 private theorem block114 (n : ℕ) (hl : 114 ≤ n) (hu : n ≤ 129) : Claim n := by
   interval_cases n
-  · exact ⟨2, 14, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 14, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 11, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 13, 0, 2, by decide +kernel⟩
-  · exact ⟨1, 13, 0, 2, by decide +kernel⟩
-  · exact ⟨2, 11, 2, 2, by decide +kernel⟩
-  · exact ⟨2, 13, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 13, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 15, 0, 0, by decide +kernel⟩
-  · exact ⟨1, 15, 0, 0, by decide +kernel⟩
-  · exact ⟨2, 13, 1, 2, by decide +kernel⟩
-  · exact ⟨2, 15, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 0, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 1, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 12, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 2, 0, 3, by decide +kernel⟩
+  exacts [OMA.k _ 2 14 0 1, OMA.k _ 0 14 1 1, OMA.k _ 0 11 2 2, OMA.k _ 0 13 0 2, OMA.k _ 1 13 0 2,
+    OMA.k _ 2 11 2 2, OMA.k _ 2 13 0 2, OMA.k _ 0 13 1 2, OMA.k _ 0 15 0 0, OMA.k _ 1 15 0 0,
+    OMA.k _ 2 13 1 2, OMA.k _ 2 15 0 0, OMA.k _ 0 0 0 3, OMA.k _ 0 1 0 3, OMA.k _ 0 12 2 2,
+    OMA.k _ 0 2 0 3]
 
 private theorem block130 (n : ℕ) (hl : 130 ≤ n) (hu : n ≤ 145) : Claim n := by
   interval_cases n
-  · exact ⟨0, 0, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 1, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 3, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 2, 1, 3, by decide +kernel⟩
-  · exact ⟨1, 2, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 14, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 3, 1, 3, by decide +kernel⟩
-  · exact ⟨1, 3, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 16, 0, 0, by decide +kernel⟩
-  · exact ⟨1, 16, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 4, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 5, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 16, 0, 1, by decide +kernel⟩
-  · exact ⟨1, 16, 0, 1, by decide +kernel⟩
-  · exact ⟨2, 5, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 5, 1, 3, by decide +kernel⟩
+  exacts [OMA.k _ 0 0 1 3, OMA.k _ 0 1 1 3, OMA.k _ 0 3 0 3, OMA.k _ 0 2 1 3, OMA.k _ 1 2 1 3,
+    OMA.k _ 0 14 1 2, OMA.k _ 0 3 1 3, OMA.k _ 1 3 1 3, OMA.k _ 0 16 0 0, OMA.k _ 1 16 0 0,
+    OMA.k _ 0 4 1 3, OMA.k _ 0 5 0 3, OMA.k _ 0 16 0 1, OMA.k _ 1 16 0 1, OMA.k _ 2 5 0 3,
+    OMA.k _ 0 5 1 3]
 
 private theorem block146 (n : ℕ) (hl : 146 ≤ n) (hu : n ≤ 161) : Claim n := by
   interval_cases n
-  · exact ⟨0, 15, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 6, 0, 3, by decide +kernel⟩
-  · exact ⟨1, 6, 0, 3, by decide +kernel⟩
-  · exact ⟨2, 15, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 0, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 1, 2, 3, by decide +kernel⟩
-  · exact ⟨1, 1, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 2, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 7, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 14, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 3, 2, 3, by decide +kernel⟩
-  · exact ⟨1, 3, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 7, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 17, 0, 1, by decide +kernel⟩
-  · exact ⟨0, 4, 2, 3, by decide +kernel⟩
-  · exact ⟨1, 4, 2, 3, by decide +kernel⟩
+  exacts [OMA.k _ 0 15 0 2, OMA.k _ 0 6 0 3, OMA.k _ 1 6 0 3, OMA.k _ 2 15 0 2, OMA.k _ 0 0 2 3,
+    OMA.k _ 0 1 2 3, OMA.k _ 1 1 2 3, OMA.k _ 0 2 2 3, OMA.k _ 0 7 0 3, OMA.k _ 0 14 2 2,
+    OMA.k _ 0 3 2 3, OMA.k _ 1 3 2 3, OMA.k _ 0 7 1 3, OMA.k _ 0 17 0 1, OMA.k _ 0 4 2 3,
+    OMA.k _ 1 4 2 3]
 
 private theorem block162 (n : ℕ) (hl : 162 ≤ n) (hu : n ≤ 177) : Claim n := by
   interval_cases n
-  · exact ⟨0, 8, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 17, 1, 1, by decide +kernel⟩
-  · exact ⟨1, 17, 1, 1, by decide +kernel⟩
-  · exact ⟨0, 5, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 8, 1, 3, by decide +kernel⟩
-  · exact ⟨1, 8, 1, 3, by decide +kernel⟩
-  · exact ⟨2, 5, 2, 3, by decide +kernel⟩
-  · exact ⟨2, 8, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 15, 2, 2, by decide +kernel⟩
-  · exact ⟨0, 6, 2, 3, by decide +kernel⟩
-  · exact ⟨1, 6, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 18, 0, 0, by decide +kernel⟩
-  · exact ⟨1, 18, 0, 0, by decide +kernel⟩
-  · exact ⟨0, 9, 1, 3, by decide +kernel⟩
-  · exact ⟨1, 9, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 18, 0, 1, by decide +kernel⟩
+  exacts [OMA.k _ 0 8 0 3, OMA.k _ 0 17 1 1, OMA.k _ 1 17 1 1, OMA.k _ 0 5 2 3, OMA.k _ 0 8 1 3,
+    OMA.k _ 1 8 1 3, OMA.k _ 2 5 2 3, OMA.k _ 2 8 1 3, OMA.k _ 0 15 2 2, OMA.k _ 0 6 2 3,
+    OMA.k _ 1 6 2 3, OMA.k _ 0 18 0 0, OMA.k _ 1 18 0 0, OMA.k _ 0 9 1 3, OMA.k _ 1 9 1 3,
+    OMA.k _ 0 18 0 1]
 
 private theorem block178 (n : ℕ) (hl : 178 ≤ n) (hu : n ≤ 193) : Claim n := by
   interval_cases n
-  · exact ⟨0, 7, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 17, 0, 2, by decide +kernel⟩
-  · exact ⟨1, 17, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 10, 0, 3, by decide +kernel⟩
-  · exact ⟨1, 10, 0, 3, by decide +kernel⟩
-  · exact ⟨0, 17, 1, 2, by decide +kernel⟩
-  · exact ⟨1, 17, 1, 2, by decide +kernel⟩
-  · exact ⟨0, 10, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 8, 2, 3, by decide +kernel⟩
-  · exact ⟨1, 8, 2, 3, by decide +kernel⟩
-  · exact ⟨2, 10, 1, 3, by decide +kernel⟩
-  · exact ⟨2, 8, 2, 3, by decide +kernel⟩
-  · exact ⟨5, 9, 1, 3, by decide +kernel⟩
-  · exact ⟨3, 10, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 11, 0, 3, by decide +kernel⟩
-  · exact ⟨1, 11, 0, 3, by decide +kernel⟩
+  exacts [OMA.k _ 0 7 2 3, OMA.k _ 0 17 0 2, OMA.k _ 1 17 0 2, OMA.k _ 0 10 0 3, OMA.k _ 1 10 0 3,
+    OMA.k _ 0 17 1 2, OMA.k _ 1 17 1 2, OMA.k _ 0 10 1 3, OMA.k _ 0 8 2 3, OMA.k _ 1 8 2 3,
+    OMA.k _ 2 10 1 3, OMA.k _ 2 8 2 3, OMA.k _ 5 9 1 3, OMA.k _ 3 10 1 3, OMA.k _ 0 11 0 3,
+    OMA.k _ 1 11 0 3]
 
 private theorem block194 (n : ℕ) (hl : 194 ≤ n) (hu : n ≤ 200) : Claim n := by
   interval_cases n
-  · exact ⟨5, 17, 0, 2, by decide +kernel⟩
-  · exact ⟨0, 9, 2, 3, by decide +kernel⟩
-  · exact ⟨0, 11, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 18, 0, 2, by decide +kernel⟩
-  · exact ⟨1, 18, 0, 2, by decide +kernel⟩
-  · exact ⟨2, 11, 1, 3, by decide +kernel⟩
-  · exact ⟨0, 19, 1, 1, by decide +kernel⟩
+  exacts [OMA.k _ 5 17 0 2, OMA.k _ 0 9 2 3, OMA.k _ 0 11 1 3, OMA.k _ 0 18 0 2, OMA.k _ 1 18 0 2,
+    OMA.k _ 2 11 1 3, OMA.k _ 0 19 1 1]
 
 theorem bounded : OMA.R_oeis_a303389_R1.H1 := by
   intro n hi lo
