@@ -1,285 +1,58 @@
 import OMAReductions.R_oeis_a091592_R1
 
+open  OMA.R_oeis_a091592_R1 in
+theorem OMA.k (n P : ℕ) (h : n ^ 2 < P ∧ P + 2 < n ^ 2 + 2 * n ∧ P.Prime ∧ (P + 2).Prime := by refine ⟨?_, ?_, ?_, ?_⟩ <;> norm_num) :
+    ∃ P : ℕ, n ^ 2 < P ∧ P + 2 < n ^ 2 + 2 * n ∧ P.Prime ∧ (P + 2).Prime := ⟨P, h⟩
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 8000000 in
 theorem OMA.solution : OMA.R_oeis_a091592_R1.H1 := by
   intro n h1 h2
   interval_cases n
-  · refine ⟨15137, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15581, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15641, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨15887, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16139, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16451, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16649, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨16901, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17189, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17489, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17747, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨17957, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18251, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18521, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨18911, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19079, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19379, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19697, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨19889, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20231, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20477, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨20747, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21059, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21317, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨21611, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22037, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22271, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22541, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨22859, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23201, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23537, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨23741, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24107, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24371, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24917, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨24977, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25301, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25601, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨25931, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26249, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26681, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨26951, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27239, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27581, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨27917, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28277, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨28571, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29021, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29387, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨29669, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30011, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30389, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨30839, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31079, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31391, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨31721, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32057, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32411, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨32801, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33149, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨33587, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34031, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34259, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨34649, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35051, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35447, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨35729, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36107, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36527, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨36899, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37307, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨37691, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38237, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38447, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨38921, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39227, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨39827, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40037, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40427, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨40847, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨41231, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨41759, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42071, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42461, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨42899, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43319, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨43781, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44129, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨44531, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45119, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45587, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨45821, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46271, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨46679, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨47147, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨47657, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48119, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48407, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨48857, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨49331, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨49739, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50261, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨50891, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51131, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨51719, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨52067, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨52541, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨52901, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨53549, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨53897, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54401, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨54917, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55331, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨55817, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨56207, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨56711, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57191, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨57791, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58109, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨58601, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59051, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨59627, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60089, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨60647, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨61151, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨61559, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨62129, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨62927, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63029, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨63587, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨64151, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨64577, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨65027, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨65537, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66107, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨66569, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨67139, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨67757, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨68207, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨68711, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69191, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨69737, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨70379, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨70841, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨71327, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨71879, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨72467, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨73037, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨73607, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨74099, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨74609, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75167, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨75707, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨76259, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨76829, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨77417, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78137, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78437, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨78977, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨79559, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨80147, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨80669, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81281, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨81899, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨82469, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨83219, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨83561, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84179, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨84809, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨85331, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨85931, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨86531, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87119, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨87629, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨88259, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨88811, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨89519, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90017, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨90617, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨91367, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨91811, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨92459, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93131, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨93701, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨94307, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨94949, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨95789, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96179, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨96737, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨97367, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨98009, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨98639, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99257, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨99989, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨100517, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨101159, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨101837, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨102407, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨103067, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨103811, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨104381, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105227, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨105767, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨106277, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨106961, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨107717, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108287, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨108947, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨109619, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨110321, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨110921, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨111731, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨112247, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨112919, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨113621, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨114599, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨115019, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨115601, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨116531, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨117041, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨117671, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨118409, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨119087, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨119771, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨120689, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨121169, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨121949, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨122501, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨123377, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨124121, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨124769, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨125507, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨126227, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨126857, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨127607, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨128201, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨128939, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨129629, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨130367, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨131111, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨131777, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨132527, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨133277, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨133979, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨134837, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨135431, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨136397, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨136949, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨137867, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨138401, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨139199, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨139967, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨140627, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨141497, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨142157, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨142979, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨143651, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨144407, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨145511, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨145931, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨146891, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨147671, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨148301, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨149057, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨149837, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨150587, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨151337, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨152417, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨152897, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨153887, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨154571, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨155381, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨156059, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨156899, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨157637, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨158747, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨159347, ?_, ?_, ?_, ?_⟩ <;> norm_num
-  · refine ⟨160031, ?_, ?_, ?_, ?_⟩ <;> norm_num
+  exacts [OMA.k _ 15137, OMA.k _ 15581, OMA.k _ 15641, OMA.k _ 15887, OMA.k _ 16139, OMA.k _ 16451,
+    OMA.k _ 16649, OMA.k _ 16901, OMA.k _ 17189, OMA.k _ 17489, OMA.k _ 17747, OMA.k _ 17957,
+    OMA.k _ 18251, OMA.k _ 18521, OMA.k _ 18911, OMA.k _ 19079, OMA.k _ 19379, OMA.k _ 19697,
+    OMA.k _ 19889, OMA.k _ 20231, OMA.k _ 20477, OMA.k _ 20747, OMA.k _ 21059, OMA.k _ 21317,
+    OMA.k _ 21611, OMA.k _ 22037, OMA.k _ 22271, OMA.k _ 22541, OMA.k _ 22859, OMA.k _ 23201,
+    OMA.k _ 23537, OMA.k _ 23741, OMA.k _ 24107, OMA.k _ 24371, OMA.k _ 24917, OMA.k _ 24977,
+    OMA.k _ 25301, OMA.k _ 25601, OMA.k _ 25931, OMA.k _ 26249, OMA.k _ 26681, OMA.k _ 26951,
+    OMA.k _ 27239, OMA.k _ 27581, OMA.k _ 27917, OMA.k _ 28277, OMA.k _ 28571, OMA.k _ 29021,
+    OMA.k _ 29387, OMA.k _ 29669, OMA.k _ 30011, OMA.k _ 30389, OMA.k _ 30839, OMA.k _ 31079,
+    OMA.k _ 31391, OMA.k _ 31721, OMA.k _ 32057, OMA.k _ 32411, OMA.k _ 32801, OMA.k _ 33149,
+    OMA.k _ 33587, OMA.k _ 34031, OMA.k _ 34259, OMA.k _ 34649, OMA.k _ 35051, OMA.k _ 35447,
+    OMA.k _ 35729, OMA.k _ 36107, OMA.k _ 36527, OMA.k _ 36899, OMA.k _ 37307, OMA.k _ 37691,
+    OMA.k _ 38237, OMA.k _ 38447, OMA.k _ 38921, OMA.k _ 39227, OMA.k _ 39827, OMA.k _ 40037,
+    OMA.k _ 40427, OMA.k _ 40847, OMA.k _ 41231, OMA.k _ 41759, OMA.k _ 42071, OMA.k _ 42461,
+    OMA.k _ 42899, OMA.k _ 43319, OMA.k _ 43781, OMA.k _ 44129, OMA.k _ 44531, OMA.k _ 45119,
+    OMA.k _ 45587, OMA.k _ 45821, OMA.k _ 46271, OMA.k _ 46679, OMA.k _ 47147, OMA.k _ 47657,
+    OMA.k _ 48119, OMA.k _ 48407, OMA.k _ 48857, OMA.k _ 49331, OMA.k _ 49739, OMA.k _ 50261,
+    OMA.k _ 50891, OMA.k _ 51131, OMA.k _ 51719, OMA.k _ 52067, OMA.k _ 52541, OMA.k _ 52901,
+    OMA.k _ 53549, OMA.k _ 53897, OMA.k _ 54401, OMA.k _ 54917, OMA.k _ 55331, OMA.k _ 55817,
+    OMA.k _ 56207, OMA.k _ 56711, OMA.k _ 57191, OMA.k _ 57791, OMA.k _ 58109, OMA.k _ 58601,
+    OMA.k _ 59051, OMA.k _ 59627, OMA.k _ 60089, OMA.k _ 60647, OMA.k _ 61151, OMA.k _ 61559,
+    OMA.k _ 62129, OMA.k _ 62927, OMA.k _ 63029, OMA.k _ 63587, OMA.k _ 64151, OMA.k _ 64577,
+    OMA.k _ 65027, OMA.k _ 65537, OMA.k _ 66107, OMA.k _ 66569, OMA.k _ 67139, OMA.k _ 67757,
+    OMA.k _ 68207, OMA.k _ 68711, OMA.k _ 69191, OMA.k _ 69737, OMA.k _ 70379, OMA.k _ 70841,
+    OMA.k _ 71327, OMA.k _ 71879, OMA.k _ 72467, OMA.k _ 73037, OMA.k _ 73607, OMA.k _ 74099,
+    OMA.k _ 74609, OMA.k _ 75167, OMA.k _ 75707, OMA.k _ 76259, OMA.k _ 76829, OMA.k _ 77417,
+    OMA.k _ 78137, OMA.k _ 78437, OMA.k _ 78977, OMA.k _ 79559, OMA.k _ 80147, OMA.k _ 80669,
+    OMA.k _ 81281, OMA.k _ 81899, OMA.k _ 82469, OMA.k _ 83219, OMA.k _ 83561, OMA.k _ 84179,
+    OMA.k _ 84809, OMA.k _ 85331, OMA.k _ 85931, OMA.k _ 86531, OMA.k _ 87119, OMA.k _ 87629,
+    OMA.k _ 88259, OMA.k _ 88811, OMA.k _ 89519, OMA.k _ 90017, OMA.k _ 90617, OMA.k _ 91367,
+    OMA.k _ 91811, OMA.k _ 92459, OMA.k _ 93131, OMA.k _ 93701, OMA.k _ 94307, OMA.k _ 94949,
+    OMA.k _ 95789, OMA.k _ 96179, OMA.k _ 96737, OMA.k _ 97367, OMA.k _ 98009, OMA.k _ 98639,
+    OMA.k _ 99257, OMA.k _ 99989, OMA.k _ 100517, OMA.k _ 101159, OMA.k _ 101837, OMA.k _ 102407,
+    OMA.k _ 103067, OMA.k _ 103811, OMA.k _ 104381, OMA.k _ 105227, OMA.k _ 105767, OMA.k _ 106277,
+    OMA.k _ 106961, OMA.k _ 107717, OMA.k _ 108287, OMA.k _ 108947, OMA.k _ 109619, OMA.k _ 110321,
+    OMA.k _ 110921, OMA.k _ 111731, OMA.k _ 112247, OMA.k _ 112919, OMA.k _ 113621, OMA.k _ 114599,
+    OMA.k _ 115019, OMA.k _ 115601, OMA.k _ 116531, OMA.k _ 117041, OMA.k _ 117671, OMA.k _ 118409,
+    OMA.k _ 119087, OMA.k _ 119771, OMA.k _ 120689, OMA.k _ 121169, OMA.k _ 121949, OMA.k _ 122501,
+    OMA.k _ 123377, OMA.k _ 124121, OMA.k _ 124769, OMA.k _ 125507, OMA.k _ 126227, OMA.k _ 126857,
+    OMA.k _ 127607, OMA.k _ 128201, OMA.k _ 128939, OMA.k _ 129629, OMA.k _ 130367, OMA.k _ 131111,
+    OMA.k _ 131777, OMA.k _ 132527, OMA.k _ 133277, OMA.k _ 133979, OMA.k _ 134837, OMA.k _ 135431,
+    OMA.k _ 136397, OMA.k _ 136949, OMA.k _ 137867, OMA.k _ 138401, OMA.k _ 139199, OMA.k _ 139967,
+    OMA.k _ 140627, OMA.k _ 141497, OMA.k _ 142157, OMA.k _ 142979, OMA.k _ 143651, OMA.k _ 144407,
+    OMA.k _ 145511, OMA.k _ 145931, OMA.k _ 146891, OMA.k _ 147671, OMA.k _ 148301, OMA.k _ 149057,
+    OMA.k _ 149837, OMA.k _ 150587, OMA.k _ 151337, OMA.k _ 152417, OMA.k _ 152897, OMA.k _ 153887,
+    OMA.k _ 154571, OMA.k _ 155381, OMA.k _ 156059, OMA.k _ 156899, OMA.k _ 157637, OMA.k _ 158747,
+    OMA.k _ 159347, OMA.k _ 160031]
