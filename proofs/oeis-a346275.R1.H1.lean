@@ -7,1005 +7,112 @@ theorem wit (x p : ℕ) (hp : 2 ≤ p) (h : x % p = 0) (hlt : p < x) : ¬ x.Prim
 
 end OMA.Sol_oeis_a346275_R1_H1
 
+theorem kk_ {n : ℕ} (i p : ℕ) (h : i < n ∧ 2 ≤ p ∧ ((10 ^ n - 1) / 9 + 2 * 10 ^ i) % p = 0 ∧
+    p < (10 ^ n - 1) / 9 + 2 * 10 ^ i := by refine ⟨by norm_num, by norm_num, by decide, by decide⟩) :
+    ∃ i : ℕ, i < n ∧ ¬ ((10 ^ n - 1) / 9 + 2 * 10 ^ i).Prime :=
+  ⟨i, h.1, OMA.Sol_oeis_a346275_R1_H1.wit _ p h.2.1 h.2.2.1 h.2.2.2⟩
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 4000000 in
 theorem OMA.solution : OMA.R_oeis_a346275_R1.H1 := by
   intro n h4 h1000
   interval_cases n
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨21, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 23 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 23 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 23 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨2, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 23 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 23 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 23 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨8, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 19 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨6, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨7, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨11, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨10, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨1, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨3, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 17 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨5, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨4, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 7 (by norm_num) (by decide) (by decide)⟩
-  · exact ⟨0, by norm_num, OMA.Sol_oeis_a346275_R1_H1.wit _ 3 (by norm_num) (by decide) (by decide)⟩
+  exacts [kk_ 0 3, kk_ 3 7, kk_ 1 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 4 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 21 23, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 4 19, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 19, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 23, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 4 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 1 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 23, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 4 19, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 2 23, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 4 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 19, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 5 23, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 4 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 19, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 0 23, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 4 19, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 7 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 8 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 19, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 6 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 7 17, 
+    kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 11 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, 
+    kk_ 3 7, kk_ 10 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 1 17, kk_ 0 3, kk_ 5 7, 
+    kk_ 4 7, kk_ 0 3, kk_ 3 7, kk_ 3 17, kk_ 0 3, kk_ 5 7, kk_ 4 7, kk_ 0 3]
