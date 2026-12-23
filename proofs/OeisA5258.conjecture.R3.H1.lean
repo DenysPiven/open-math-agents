@@ -276,29 +276,14 @@ lemma primeOfTheta {a b : ℕ} (h : θ a < θ b) :
 
 end
 end IntervalPrime
+open Polynomial Polynomial Polynomial Polynomial OeisA5258 Polynomial OeisA5258 AperyFactorDegrees in
+theorem kk_ (b p : ℕ) (h : p.Prime ∧ 2 ^ b * 3 < p ∧ p ≤ 2 ^ b * 4 := by refine ⟨by norm_num, by decide, by decide⟩) :
+    ∃ p : ℕ, p.Prime ∧ 2 ^ b * 3 < p ∧ p ≤ 2 ^ b * 4 := ⟨p, h⟩
 theorem OMA.solution : OMA.R_OeisA5258_conjecture_R3.H1 := by
   intro b hb
   by_cases h : 22 ≤ b
   · exact IntervalPrime.primeOfTheta (IntervalPrime.positiveGap b h)
   interval_cases b
-  · exact ⟨7,by norm_num,by decide,by decide⟩
-  · exact ⟨13,by norm_num,by decide,by decide⟩
-  · exact ⟨29,by norm_num,by decide,by decide⟩
-  · exact ⟨53,by norm_num,by decide,by decide⟩
-  · exact ⟨97,by norm_num,by decide,by decide⟩
-  · exact ⟨193,by norm_num,by decide,by decide⟩
-  · exact ⟨389,by norm_num,by decide,by decide⟩
-  · exact ⟨769,by norm_num,by decide,by decide⟩
-  · exact ⟨1543,by norm_num,by decide,by decide⟩
-  · exact ⟨3079,by norm_num,by decide,by decide⟩
-  · exact ⟨6151,by norm_num,by decide,by decide⟩
-  · exact ⟨12289,by norm_num,by decide,by decide⟩
-  · exact ⟨24593,by norm_num,by decide,by decide⟩
-  · exact ⟨49157,by norm_num,by decide,by decide⟩
-  · exact ⟨98317,by norm_num,by decide,by decide⟩
-  · exact ⟨196613,by norm_num,by decide,by decide⟩
-  · exact ⟨393241,by norm_num,by decide,by decide⟩
-  · exact ⟨786433,by norm_num,by decide,by decide⟩
-  · exact ⟨1572869,by norm_num,by decide,by decide⟩
-  · exact ⟨3145739,by norm_num,by decide,by decide⟩
-  · exact ⟨6291469,by norm_num,by decide,by decide⟩
+  exacts [kk_ _ 7, kk_ _ 13, kk_ _ 29, kk_ _ 53, kk_ _ 97, kk_ _ 193, kk_ _ 389, kk_ _ 769,
+    kk_ _ 1543, kk_ _ 3079, kk_ _ 6151, kk_ _ 12289, kk_ _ 24593, kk_ _ 49157, kk_ _ 98317,
+    kk_ _ 196613, kk_ _ 393241, kk_ _ 786433, kk_ _ 1572869, kk_ _ 3145739, kk_ _ 6291469]
