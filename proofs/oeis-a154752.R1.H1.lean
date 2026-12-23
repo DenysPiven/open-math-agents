@@ -6,311 +6,49 @@ Model: gpt-6.2-astra
 
 namespace OMA.R_oeis_a154752_R1
 
+theorem kl_ {n : ℕ} (t : ℕ) (h : n = t * (t + 1) / 2 := by decide) :
+    (∃ t : ℕ, n = t * (t + 1) / 2) ∨ ∃ p t : ℕ, p.Prime ∧ n = p + t * (t + 1) / 2 := Or.inl ⟨t, h⟩
+theorem kr_ {n : ℕ} (p t : ℕ) (h : p.Prime ∧ n = p + t * (t + 1) / 2 := by decide) :
+    (∃ t : ℕ, n = t * (t + 1) / 2) ∨ ∃ p t : ℕ, p.Prime ∧ n = p + t * (t + 1) / 2 := Or.inr ⟨p, t, h⟩
+
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 4000000 in
 theorem finite_case : H1 := by
   intro n hn hn0 hne
   interval_cases n
-  · exact Or.inl ⟨1, by decide⟩
-  · exact Or.inr ⟨2, 0, by decide, by decide⟩
-  · exact Or.inl ⟨2, by decide⟩
-  · exact Or.inr ⟨3, 1, by decide, by decide⟩
-  · exact Or.inr ⟨5, 0, by decide, by decide⟩
-  · exact Or.inl ⟨3, by decide⟩
-  · exact Or.inr ⟨7, 0, by decide, by decide⟩
-  · exact Or.inr ⟨7, 1, by decide, by decide⟩
-  · exact Or.inr ⟨3, 3, by decide, by decide⟩
-  · exact Or.inl ⟨4, by decide⟩
-  · exact Or.inr ⟨11, 0, by decide, by decide⟩
-  · exact Or.inr ⟨11, 1, by decide, by decide⟩
-  · exact Or.inr ⟨13, 0, by decide, by decide⟩
-  · exact Or.inr ⟨13, 1, by decide, by decide⟩
-  · exact Or.inl ⟨5, by decide⟩
-  · exact Or.inr ⟨13, 2, by decide, by decide⟩
-  · exact Or.inr ⟨17, 0, by decide, by decide⟩
-  · exact Or.inr ⟨17, 1, by decide, by decide⟩
-  · exact Or.inr ⟨19, 0, by decide, by decide⟩
-  · exact Or.inr ⟨19, 1, by decide, by decide⟩
-  · exact Or.inl ⟨6, by decide⟩
-  · exact Or.inr ⟨19, 2, by decide, by decide⟩
-  · exact Or.inr ⟨23, 0, by decide, by decide⟩
-  · exact Or.inr ⟨23, 1, by decide, by decide⟩
-  · exact Or.inr ⟨19, 3, by decide, by decide⟩
-  · exact Or.inr ⟨23, 2, by decide, by decide⟩
-  · exact Or.inr ⟨17, 4, by decide, by decide⟩
-  · exact Or.inl ⟨7, by decide⟩
-  · exact Or.inr ⟨29, 0, by decide, by decide⟩
-  · exact Or.inr ⟨29, 1, by decide, by decide⟩
-  · exact Or.inr ⟨31, 0, by decide, by decide⟩
-  · exact Or.inr ⟨31, 1, by decide, by decide⟩
-  · exact Or.inr ⟨23, 4, by decide, by decide⟩
-  · exact Or.inr ⟨31, 2, by decide, by decide⟩
-  · exact Or.inr ⟨29, 3, by decide, by decide⟩
-  · exact Or.inl ⟨8, by decide⟩
-  · exact Or.inr ⟨37, 0, by decide, by decide⟩
-  · exact Or.inr ⟨37, 1, by decide, by decide⟩
-  · exact Or.inr ⟨29, 4, by decide, by decide⟩
-  · exact Or.inr ⟨37, 2, by decide, by decide⟩
-  · exact Or.inr ⟨41, 0, by decide, by decide⟩
-  · exact Or.inr ⟨41, 1, by decide, by decide⟩
-  · exact Or.inr ⟨43, 0, by decide, by decide⟩
-  · exact Or.inr ⟨43, 1, by decide, by decide⟩
-  · exact Or.inl ⟨9, by decide⟩
-  · exact Or.inr ⟨43, 2, by decide, by decide⟩
-  · exact Or.inr ⟨47, 0, by decide, by decide⟩
-  · exact Or.inr ⟨47, 1, by decide, by decide⟩
-  · exact Or.inr ⟨43, 3, by decide, by decide⟩
-  · exact Or.inr ⟨47, 2, by decide, by decide⟩
-  · exact Or.inr ⟨41, 4, by decide, by decide⟩
-  · exact Or.inr ⟨37, 5, by decide, by decide⟩
-  · exact Or.inr ⟨53, 0, by decide, by decide⟩
-  · exact Or.inr ⟨53, 1, by decide, by decide⟩
-  · exact Or.inl ⟨10, by decide⟩
-  · exact Or.inr ⟨53, 2, by decide, by decide⟩
-  · exact Or.inr ⟨47, 4, by decide, by decide⟩
-  · exact Or.inr ⟨43, 5, by decide, by decide⟩
-  · exact Or.inr ⟨59, 0, by decide, by decide⟩
-  · exact Or.inr ⟨59, 1, by decide, by decide⟩
-  · exact Or.inr ⟨61, 0, by decide, by decide⟩
-  · exact Or.inr ⟨61, 1, by decide, by decide⟩
-  · exact Or.inr ⟨53, 4, by decide, by decide⟩
-  · exact Or.inr ⟨61, 2, by decide, by decide⟩
-  · exact Or.inr ⟨59, 3, by decide, by decide⟩
-  · exact Or.inl ⟨11, by decide⟩
-  · exact Or.inr ⟨67, 0, by decide, by decide⟩
-  · exact Or.inr ⟨67, 1, by decide, by decide⟩
-  · exact Or.inr ⟨59, 4, by decide, by decide⟩
-  · exact Or.inr ⟨67, 2, by decide, by decide⟩
-  · exact Or.inr ⟨71, 0, by decide, by decide⟩
-  · exact Or.inr ⟨71, 1, by decide, by decide⟩
-  · exact Or.inr ⟨73, 0, by decide, by decide⟩
-  · exact Or.inr ⟨73, 1, by decide, by decide⟩
-  · exact Or.inr ⟨47, 7, by decide, by decide⟩
-  · exact Or.inr ⟨73, 2, by decide, by decide⟩
-  · exact Or.inr ⟨71, 3, by decide, by decide⟩
-  · exact Or.inl ⟨12, by decide⟩
-  · exact Or.inr ⟨79, 0, by decide, by decide⟩
-  · exact Or.inr ⟨79, 1, by decide, by decide⟩
-  · exact Or.inr ⟨71, 4, by decide, by decide⟩
-  · exact Or.inr ⟨79, 2, by decide, by decide⟩
-  · exact Or.inr ⟨83, 0, by decide, by decide⟩
-  · exact Or.inr ⟨83, 1, by decide, by decide⟩
-  · exact Or.inr ⟨79, 3, by decide, by decide⟩
-  · exact Or.inr ⟨83, 2, by decide, by decide⟩
-  · exact Or.inr ⟨59, 7, by decide, by decide⟩
-  · exact Or.inr ⟨73, 5, by decide, by decide⟩
-  · exact Or.inr ⟨89, 0, by decide, by decide⟩
-  · exact Or.inr ⟨89, 1, by decide, by decide⟩
-  · exact Or.inl ⟨13, by decide⟩
-  · exact Or.inr ⟨89, 2, by decide, by decide⟩
-  · exact Or.inr ⟨83, 4, by decide, by decide⟩
-  · exact Or.inr ⟨79, 5, by decide, by decide⟩
-  · exact Or.inr ⟨89, 3, by decide, by decide⟩
-  · exact Or.inr ⟨41, 10, by decide, by decide⟩
-  · exact Or.inr ⟨97, 0, by decide, by decide⟩
-  · exact Or.inr ⟨97, 1, by decide, by decide⟩
-  · exact Or.inr ⟨89, 4, by decide, by decide⟩
-  · exact Or.inr ⟨97, 2, by decide, by decide⟩
-  · exact Or.inr ⟨101, 0, by decide, by decide⟩
-  · exact Or.inr ⟨101, 1, by decide, by decide⟩
-  · exact Or.inr ⟨103, 0, by decide, by decide⟩
-  · exact Or.inr ⟨103, 1, by decide, by decide⟩
-  · exact Or.inl ⟨14, by decide⟩
-  · exact Or.inr ⟨103, 2, by decide, by decide⟩
-  · exact Or.inr ⟨107, 0, by decide, by decide⟩
-  · exact Or.inr ⟨107, 1, by decide, by decide⟩
-  · exact Or.inr ⟨109, 0, by decide, by decide⟩
-  · exact Or.inr ⟨109, 1, by decide, by decide⟩
-  · exact Or.inr ⟨101, 4, by decide, by decide⟩
-  · exact Or.inr ⟨109, 2, by decide, by decide⟩
-  · exact Or.inr ⟨113, 0, by decide, by decide⟩
-  · exact Or.inr ⟨113, 1, by decide, by decide⟩
-  · exact Or.inr ⟨109, 3, by decide, by decide⟩
-  · exact Or.inr ⟨113, 2, by decide, by decide⟩
-  · exact Or.inr ⟨107, 4, by decide, by decide⟩
-  · exact Or.inr ⟨103, 5, by decide, by decide⟩
-  · exact Or.inr ⟨113, 3, by decide, by decide⟩
-  · exact Or.inl ⟨15, by decide⟩
-  · exact Or.inr ⟨43, 12, by decide, by decide⟩
-  · exact Or.inr ⟨107, 5, by decide, by decide⟩
-  · exact Or.inr ⟨113, 4, by decide, by decide⟩
-  · exact Or.inr ⟨109, 5, by decide, by decide⟩
-  · exact Or.inr ⟨97, 7, by decide, by decide⟩
-  · exact Or.inr ⟨71, 10, by decide, by decide⟩
-  · exact Or.inr ⟨127, 0, by decide, by decide⟩
-  · exact Or.inr ⟨127, 1, by decide, by decide⟩
-  · exact Or.inr ⟨101, 7, by decide, by decide⟩
-  · exact Or.inr ⟨127, 2, by decide, by decide⟩
-  · exact Or.inr ⟨131, 0, by decide, by decide⟩
-  · exact Or.inr ⟨131, 1, by decide, by decide⟩
-  · exact Or.inr ⟨127, 3, by decide, by decide⟩
-  · exact Or.inr ⟨131, 2, by decide, by decide⟩
-  · exact Or.inr ⟨107, 7, by decide, by decide⟩
-  · exact Or.inl ⟨16, by decide⟩
-  · exact Or.inr ⟨137, 0, by decide, by decide⟩
-  · exact Or.inr ⟨137, 1, by decide, by decide⟩
-  · exact Or.inr ⟨139, 0, by decide, by decide⟩
-  · exact Or.inr ⟨139, 1, by decide, by decide⟩
-  · exact Or.inr ⟨131, 4, by decide, by decide⟩
-  · exact Or.inr ⟨139, 2, by decide, by decide⟩
-  · exact Or.inr ⟨137, 3, by decide, by decide⟩
-  · exact Or.inr ⟨89, 10, by decide, by decide⟩
-  · exact Or.inr ⟨139, 3, by decide, by decide⟩
-  · exact Or.inr ⟨131, 5, by decide, by decide⟩
-  · exact Or.inr ⟨137, 4, by decide, by decide⟩
-  · exact Or.inr ⟨127, 6, by decide, by decide⟩
-  · exact Or.inr ⟨149, 0, by decide, by decide⟩
-  · exact Or.inr ⟨149, 1, by decide, by decide⟩
-  · exact Or.inr ⟨151, 0, by decide, by decide⟩
-  · exact Or.inr ⟨151, 1, by decide, by decide⟩
-  · exact Or.inl ⟨17, by decide⟩
-  · exact Or.inr ⟨151, 2, by decide, by decide⟩
-  · exact Or.inr ⟨149, 3, by decide, by decide⟩
-  · exact Or.inr ⟨101, 10, by decide, by decide⟩
-  · exact Or.inr ⟨157, 0, by decide, by decide⟩
-  · exact Or.inr ⟨157, 1, by decide, by decide⟩
-  · exact Or.inr ⟨149, 4, by decide, by decide⟩
-  · exact Or.inr ⟨157, 2, by decide, by decide⟩
-  · exact Or.inr ⟨151, 4, by decide, by decide⟩
-  · exact Or.inr ⟨107, 10, by decide, by decide⟩
-  · exact Or.inr ⟨163, 0, by decide, by decide⟩
-  · exact Or.inr ⟨163, 1, by decide, by decide⟩
-  · exact Or.inr ⟨137, 7, by decide, by decide⟩
-  · exact Or.inr ⟨163, 2, by decide, by decide⟩
-  · exact Or.inr ⟨167, 0, by decide, by decide⟩
-  · exact Or.inr ⟨167, 1, by decide, by decide⟩
-  · exact Or.inr ⟨163, 3, by decide, by decide⟩
-  · exact Or.inr ⟨167, 2, by decide, by decide⟩
-  · exact Or.inl ⟨18, by decide⟩
-  · exact Or.inr ⟨157, 5, by decide, by decide⟩
-  · exact Or.inr ⟨173, 0, by decide, by decide⟩
-  · exact Or.inr ⟨173, 1, by decide, by decide⟩
-  · exact Or.inr ⟨139, 8, by decide, by decide⟩
-  · exact Or.inr ⟨173, 2, by decide, by decide⟩
-  · exact Or.inr ⟨167, 4, by decide, by decide⟩
-  · exact Or.inr ⟨163, 5, by decide, by decide⟩
-  · exact Or.inr ⟨179, 0, by decide, by decide⟩
-  · exact Or.inr ⟨179, 1, by decide, by decide⟩
-  · exact Or.inr ⟨181, 0, by decide, by decide⟩
-  · exact Or.inr ⟨181, 1, by decide, by decide⟩
-  · exact Or.inr ⟨173, 4, by decide, by decide⟩
-  · exact Or.inr ⟨181, 2, by decide, by decide⟩
-  · exact Or.inr ⟨179, 3, by decide, by decide⟩
-  · exact Or.inr ⟨131, 10, by decide, by decide⟩
-  · exact Or.inr ⟨181, 3, by decide, by decide⟩
-  · exact Or.inr ⟨173, 5, by decide, by decide⟩
-  · exact Or.inr ⟨179, 4, by decide, by decide⟩
-  · exact Or.inl ⟨19, by decide⟩
-  · exact Or.inr ⟨191, 0, by decide, by decide⟩
-  · exact Or.inr ⟨191, 1, by decide, by decide⟩
-  · exact Or.inr ⟨193, 0, by decide, by decide⟩
-  · exact Or.inr ⟨193, 1, by decide, by decide⟩
-  · exact Or.inr ⟨167, 7, by decide, by decide⟩
-  · exact Or.inr ⟨193, 2, by decide, by decide⟩
-  · exact Or.inr ⟨197, 0, by decide, by decide⟩
-  · exact Or.inr ⟨197, 1, by decide, by decide⟩
-  · exact Or.inr ⟨199, 0, by decide, by decide⟩
-  · exact Or.inr ⟨199, 1, by decide, by decide⟩
-  · exact Or.inr ⟨191, 4, by decide, by decide⟩
-  · exact Or.inr ⟨199, 2, by decide, by decide⟩
-  · exact Or.inr ⟨197, 3, by decide, by decide⟩
-  · exact Or.inr ⟨149, 10, by decide, by decide⟩
-  · exact Or.inr ⟨199, 3, by decide, by decide⟩
-  · exact Or.inr ⟨191, 5, by decide, by decide⟩
-  · exact Or.inr ⟨197, 4, by decide, by decide⟩
-  · exact Or.inr ⟨193, 5, by decide, by decide⟩
-  · exact Or.inr ⟨199, 4, by decide, by decide⟩
-  · exact Or.inl ⟨20, by decide⟩
-  · exact Or.inr ⟨211, 0, by decide, by decide⟩
-  · exact Or.inr ⟨211, 1, by decide, by decide⟩
-  · exact Or.inr ⟨23, 19, by decide, by decide⟩
-  · exact Or.inr ⟨211, 2, by decide, by decide⟩
-  · exact Or.inr ⟨179, 8, by decide, by decide⟩
-  · exact (hne rfl).elim
-  · exact Or.inr ⟨211, 3, by decide, by decide⟩
-  · exact Or.inr ⟨197, 6, by decide, by decide⟩
-  · exact Or.inr ⟨191, 7, by decide, by decide⟩
-  · exact Or.inr ⟨199, 6, by decide, by decide⟩
-  · exact Or.inr ⟨211, 4, by decide, by decide⟩
-  · exact Or.inr ⟨167, 10, by decide, by decide⟩
-  · exact Or.inr ⟨223, 0, by decide, by decide⟩
-  · exact Or.inr ⟨223, 1, by decide, by decide⟩
-  · exact Or.inr ⟨197, 7, by decide, by decide⟩
-  · exact Or.inr ⟨223, 2, by decide, by decide⟩
-  · exact Or.inr ⟨227, 0, by decide, by decide⟩
-  · exact Or.inr ⟨227, 1, by decide, by decide⟩
-  · exact Or.inr ⟨229, 0, by decide, by decide⟩
-  · exact Or.inr ⟨229, 1, by decide, by decide⟩
-  · exact Or.inl ⟨21, by decide⟩
-  · exact Or.inr ⟨229, 2, by decide, by decide⟩
-  · exact Or.inr ⟨233, 0, by decide, by decide⟩
-  · exact Or.inr ⟨233, 1, by decide, by decide⟩
-  · exact Or.inr ⟨229, 3, by decide, by decide⟩
-  · exact Or.inr ⟨233, 2, by decide, by decide⟩
-  · exact Or.inr ⟨227, 4, by decide, by decide⟩
-  · exact Or.inr ⟨223, 5, by decide, by decide⟩
-  · exact Or.inr ⟨239, 0, by decide, by decide⟩
-  · exact Or.inr ⟨239, 1, by decide, by decide⟩
-  · exact Or.inr ⟨241, 0, by decide, by decide⟩
-  · exact Or.inr ⟨241, 1, by decide, by decide⟩
-  · exact Or.inr ⟨233, 4, by decide, by decide⟩
-  · exact Or.inr ⟨241, 2, by decide, by decide⟩
-  · exact Or.inr ⟨239, 3, by decide, by decide⟩
-  · exact Or.inr ⟨191, 10, by decide, by decide⟩
-  · exact Or.inr ⟨241, 3, by decide, by decide⟩
-  · exact Or.inr ⟨233, 5, by decide, by decide⟩
-  · exact Or.inr ⟨239, 4, by decide, by decide⟩
-  · exact Or.inr ⟨229, 6, by decide, by decide⟩
-  · exact Or.inr ⟨251, 0, by decide, by decide⟩
-  · exact Or.inr ⟨251, 1, by decide, by decide⟩
-  · exact Or.inl ⟨22, by decide⟩
-  · exact Or.inr ⟨251, 2, by decide, by decide⟩
-  · exact Or.inr ⟨227, 7, by decide, by decide⟩
-  · exact Or.inr ⟨241, 5, by decide, by decide⟩
-  · exact Or.inr ⟨257, 0, by decide, by decide⟩
-  · exact Or.inr ⟨257, 1, by decide, by decide⟩
-  · exact Or.inr ⟨223, 8, by decide, by decide⟩
-  · exact Or.inr ⟨257, 2, by decide, by decide⟩
-  · exact Or.inr ⟨251, 4, by decide, by decide⟩
-  · exact Or.inr ⟨241, 6, by decide, by decide⟩
-  · exact Or.inr ⟨263, 0, by decide, by decide⟩
-  · exact Or.inr ⟨263, 1, by decide, by decide⟩
-  · exact Or.inr ⟨229, 8, by decide, by decide⟩
-  · exact Or.inr ⟨263, 2, by decide, by decide⟩
-  · exact Or.inr ⟨257, 4, by decide, by decide⟩
-  · exact Or.inr ⟨223, 9, by decide, by decide⟩
-  · exact Or.inr ⟨269, 0, by decide, by decide⟩
-  · exact Or.inr ⟨269, 1, by decide, by decide⟩
-  · exact Or.inr ⟨271, 0, by decide, by decide⟩
-  · exact Or.inr ⟨271, 1, by decide, by decide⟩
-  · exact Or.inr ⟨263, 4, by decide, by decide⟩
-  · exact Or.inr ⟨271, 2, by decide, by decide⟩
-  · exact Or.inr ⟨269, 3, by decide, by decide⟩
-  · exact Or.inl ⟨23, by decide⟩
-  · exact Or.inr ⟨277, 0, by decide, by decide⟩
-  · exact Or.inr ⟨277, 1, by decide, by decide⟩
-  · exact Or.inr ⟨269, 4, by decide, by decide⟩
-  · exact Or.inr ⟨277, 2, by decide, by decide⟩
-  · exact Or.inr ⟨281, 0, by decide, by decide⟩
-  · exact Or.inr ⟨281, 1, by decide, by decide⟩
-  · exact Or.inr ⟨283, 0, by decide, by decide⟩
-  · exact Or.inr ⟨283, 1, by decide, by decide⟩
-  · exact Or.inr ⟨257, 7, by decide, by decide⟩
-  · exact Or.inr ⟨283, 2, by decide, by decide⟩
-  · exact Or.inr ⟨281, 3, by decide, by decide⟩
-  · exact Or.inr ⟨233, 10, by decide, by decide⟩
-  · exact Or.inr ⟨283, 3, by decide, by decide⟩
-  · exact Or.inr ⟨269, 6, by decide, by decide⟩
-  · exact Or.inr ⟨281, 4, by decide, by decide⟩
-  · exact Or.inr ⟨277, 5, by decide, by decide⟩
-  · exact Or.inr ⟨293, 0, by decide, by decide⟩
-  · exact Or.inr ⟨293, 1, by decide, by decide⟩
-  · exact Or.inr ⟨229, 11, by decide, by decide⟩
-  · exact Or.inr ⟨293, 2, by decide, by decide⟩
-  · exact Or.inr ⟨269, 7, by decide, by decide⟩
-  · exact Or.inr ⟨283, 5, by decide, by decide⟩
-  · exact Or.inr ⟨293, 3, by decide, by decide⟩
-  · exact Or.inl ⟨24, by decide⟩
+  exacts [kl_ 1,kr_ 2 0,kl_ 2,kr_ 3 1,kr_ 5 0,kl_ 3,kr_ 7 0,kr_ 7 1,kr_ 3 3,kl_ 4,kr_ 11 0,
+    kr_ 11 1,kr_ 13 0,kr_ 13 1,kl_ 5,kr_ 13 2,kr_ 17 0,kr_ 17 1,kr_ 19 0,kr_ 19 1,kl_ 6,kr_ 19 2,
+    kr_ 23 0,kr_ 23 1,kr_ 19 3,kr_ 23 2,kr_ 17 4,kl_ 7,kr_ 29 0,kr_ 29 1,kr_ 31 0,kr_ 31 1,
+    kr_ 23 4,kr_ 31 2,kr_ 29 3,kl_ 8,kr_ 37 0,kr_ 37 1,kr_ 29 4,kr_ 37 2,kr_ 41 0,kr_ 41 1,
+    kr_ 43 0,kr_ 43 1,kl_ 9,kr_ 43 2,kr_ 47 0,kr_ 47 1,kr_ 43 3,kr_ 47 2,kr_ 41 4,kr_ 37 5,
+    kr_ 53 0,kr_ 53 1,kl_ 10,kr_ 53 2,kr_ 47 4,kr_ 43 5,kr_ 59 0,kr_ 59 1,kr_ 61 0,kr_ 61 1,
+    kr_ 53 4,kr_ 61 2,kr_ 59 3,kl_ 11,kr_ 67 0,kr_ 67 1,kr_ 59 4,kr_ 67 2,kr_ 71 0,kr_ 71 1,
+    kr_ 73 0,kr_ 73 1,kr_ 47 7,kr_ 73 2,kr_ 71 3,kl_ 12,kr_ 79 0,kr_ 79 1,kr_ 71 4,kr_ 79 2,
+    kr_ 83 0,kr_ 83 1,kr_ 79 3,kr_ 83 2,kr_ 59 7,kr_ 73 5,kr_ 89 0,kr_ 89 1,kl_ 13,kr_ 89 2,
+    kr_ 83 4,kr_ 79 5,kr_ 89 3,kr_ 41 10,kr_ 97 0,kr_ 97 1,kr_ 89 4,kr_ 97 2,kr_ 101 0,kr_ 101 1,
+    kr_ 103 0,kr_ 103 1,kl_ 14,kr_ 103 2,kr_ 107 0,kr_ 107 1,kr_ 109 0,kr_ 109 1,kr_ 101 4,
+    kr_ 109 2,kr_ 113 0,kr_ 113 1,kr_ 109 3,kr_ 113 2,kr_ 107 4,kr_ 103 5,kr_ 113 3,kl_ 15,
+    kr_ 43 12,kr_ 107 5,kr_ 113 4,kr_ 109 5,kr_ 97 7,kr_ 71 10,kr_ 127 0,kr_ 127 1,kr_ 101 7,
+    kr_ 127 2,kr_ 131 0,kr_ 131 1,kr_ 127 3,kr_ 131 2,kr_ 107 7,kl_ 16,kr_ 137 0,kr_ 137 1,
+    kr_ 139 0,kr_ 139 1,kr_ 131 4,kr_ 139 2,kr_ 137 3,kr_ 89 10,kr_ 139 3,kr_ 131 5,kr_ 137 4,
+    kr_ 127 6,kr_ 149 0,kr_ 149 1,kr_ 151 0,kr_ 151 1,kl_ 17,kr_ 151 2,kr_ 149 3,kr_ 101 10,
+    kr_ 157 0,kr_ 157 1,kr_ 149 4,kr_ 157 2,kr_ 151 4,kr_ 107 10,kr_ 163 0,kr_ 163 1,kr_ 137 7,
+    kr_ 163 2,kr_ 167 0,kr_ 167 1,kr_ 163 3,kr_ 167 2,kl_ 18,kr_ 157 5,kr_ 173 0,kr_ 173 1,
+    kr_ 139 8,kr_ 173 2,kr_ 167 4,kr_ 163 5,kr_ 179 0,kr_ 179 1,kr_ 181 0,kr_ 181 1,kr_ 173 4,
+    kr_ 181 2,kr_ 179 3,kr_ 131 10,kr_ 181 3,kr_ 173 5,kr_ 179 4,kl_ 19,kr_ 191 0,kr_ 191 1,
+    kr_ 193 0,kr_ 193 1,kr_ 167 7,kr_ 193 2,kr_ 197 0,kr_ 197 1,kr_ 199 0,kr_ 199 1,kr_ 191 4,
+    kr_ 199 2,kr_ 197 3,kr_ 149 10,kr_ 199 3,kr_ 191 5,kr_ 197 4,kr_ 193 5,kr_ 199 4,kl_ 20,
+    kr_ 211 0,kr_ 211 1,kr_ 23 19,kr_ 211 2,kr_ 179 8,(hne rfl).elim,kr_ 211 3,kr_ 197 6,
+    kr_ 191 7,kr_ 199 6,kr_ 211 4,kr_ 167 10,kr_ 223 0,kr_ 223 1,kr_ 197 7,kr_ 223 2,kr_ 227 0,
+    kr_ 227 1,kr_ 229 0,kr_ 229 1,kl_ 21,kr_ 229 2,kr_ 233 0,kr_ 233 1,kr_ 229 3,kr_ 233 2,
+    kr_ 227 4,kr_ 223 5,kr_ 239 0,kr_ 239 1,kr_ 241 0,kr_ 241 1,kr_ 233 4,kr_ 241 2,kr_ 239 3,
+    kr_ 191 10,kr_ 241 3,kr_ 233 5,kr_ 239 4,kr_ 229 6,kr_ 251 0,kr_ 251 1,kl_ 22,kr_ 251 2,
+    kr_ 227 7,kr_ 241 5,kr_ 257 0,kr_ 257 1,kr_ 223 8,kr_ 257 2,kr_ 251 4,kr_ 241 6,kr_ 263 0,
+    kr_ 263 1,kr_ 229 8,kr_ 263 2,kr_ 257 4,kr_ 223 9,kr_ 269 0,kr_ 269 1,kr_ 271 0,kr_ 271 1,
+    kr_ 263 4,kr_ 271 2,kr_ 269 3,kl_ 23,kr_ 277 0,kr_ 277 1,kr_ 269 4,kr_ 277 2,kr_ 281 0,
+    kr_ 281 1,kr_ 283 0,kr_ 283 1,kr_ 257 7,kr_ 283 2,kr_ 281 3,kr_ 233 10,kr_ 283 3,kr_ 269 6,
+    kr_ 281 4,kr_ 277 5,kr_ 293 0,kr_ 293 1,kr_ 229 11,kr_ 293 2,kr_ 269 7,kr_ 283 5,kr_ 293 3,
+    kl_ 24]
 
 end OMA.R_oeis_a154752_R1
 
