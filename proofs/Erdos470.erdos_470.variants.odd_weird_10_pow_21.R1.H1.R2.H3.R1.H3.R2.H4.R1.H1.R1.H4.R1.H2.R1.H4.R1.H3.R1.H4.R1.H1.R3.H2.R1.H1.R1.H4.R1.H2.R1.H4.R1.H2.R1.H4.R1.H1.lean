@@ -10,6 +10,8 @@ fails a modular test or has an inadmissibly small divisor.
 open Finset
 private def wt (s : Finset ℕ) := ∑ x ∈ s, x
 private def hits (s : Finset ℕ) (i : ℕ) := ∃ t ⊆ s, wt t = i
+private lemma kk_ {s : Finset ℕ} {i : ℕ} (t : Finset ℕ) (a : t ⊆ s := by decide)
+    (b : wt t = i := by decide) : hits s i := ⟨t,a,b⟩
 private def band (s : Finset ℕ) (a : ℕ) :=
   ∀ i, a ≤ i → i + a ≤ wt s → hits s i
 
@@ -226,63 +228,16 @@ private lemma initial : band start 23 := by
   change i+23 ≤ 102 at hi
   have u : i ≤ 79 := by omega
   interval_cases i
-  · exact ⟨{3,5,15},by decide,by decide⟩
-  · exact ⟨{9,15},by decide,by decide⟩
-  · exact ⟨{25},by decide,by decide⟩
-  · exact ⟨{1,25},by decide,by decide⟩
-  · exact ⟨{1,11,15},by decide,by decide⟩
-  · exact ⟨{3,25},by decide,by decide⟩
-  · exact ⟨{1,3,25},by decide,by decide⟩
-  · exact ⟨{5,25},by decide,by decide⟩
-  · exact ⟨{1,5,25},by decide,by decide⟩
-  · exact ⟨{1,5,11,15},by decide,by decide⟩
-  · exact ⟨{33},by decide,by decide⟩
-  · exact ⟨{1,33},by decide,by decide⟩
-  · exact ⟨{1,9,25},by decide,by decide⟩
-  · exact ⟨{3,33},by decide,by decide⟩
-  · exact ⟨{1,3,33},by decide,by decide⟩
-  · exact ⟨{5,33},by decide,by decide⟩
-  · exact ⟨{1,5,33},by decide,by decide⟩
-  · exact ⟨{15,25},by decide,by decide⟩
-  · exact ⟨{1,15,25},by decide,by decide⟩
-  · exact ⟨{9,33},by decide,by decide⟩
-  · exact ⟨{1,9,33},by decide,by decide⟩
-  · exact ⟨{11,33},by decide,by decide⟩
-  · exact ⟨{1,11,33},by decide,by decide⟩
-  · exact ⟨{1,3,9,33},by decide,by decide⟩
-  · exact ⟨{3,11,33},by decide,by decide⟩
-  · exact ⟨{15,33},by decide,by decide⟩
-  · exact ⟨{1,15,33},by decide,by decide⟩
-  · exact ⟨{1,5,11,33},by decide,by decide⟩
-  · exact ⟨{3,15,33},by decide,by decide⟩
-  · exact ⟨{1,3,15,33},by decide,by decide⟩
-  · exact ⟨{5,15,33},by decide,by decide⟩
-  · exact ⟨{1,5,15,33},by decide,by decide⟩
-  · exact ⟨{1,3,11,15,25},by decide,by decide⟩
-  · exact ⟨{3,5,15,33},by decide,by decide⟩
-  · exact ⟨{9,15,33},by decide,by decide⟩
-  · exact ⟨{25,33},by decide,by decide⟩
-  · exact ⟨{1,25,33},by decide,by decide⟩
-  · exact ⟨{1,11,15,33},by decide,by decide⟩
-  · exact ⟨{3,25,33},by decide,by decide⟩
-  · exact ⟨{1,3,25,33},by decide,by decide⟩
-  · exact ⟨{5,25,33},by decide,by decide⟩
-  · exact ⟨{1,5,25,33},by decide,by decide⟩
-  · exact ⟨{1,5,11,15,33},by decide,by decide⟩
-  · exact ⟨{3,5,25,33},by decide,by decide⟩
-  · exact ⟨{9,25,33},by decide,by decide⟩
-  · exact ⟨{1,9,25,33},by decide,by decide⟩
-  · exact ⟨{11,25,33},by decide,by decide⟩
-  · exact ⟨{1,11,25,33},by decide,by decide⟩
-  · exact ⟨{1,3,9,25,33},by decide,by decide⟩
-  · exact ⟨{3,11,25,33},by decide,by decide⟩
-  · exact ⟨{15,25,33},by decide,by decide⟩
-  · exact ⟨{1,15,25,33},by decide,by decide⟩
-  · exact ⟨{1,5,11,25,33},by decide,by decide⟩
-  · exact ⟨{3,15,25,33},by decide,by decide⟩
-  · exact ⟨{1,3,15,25,33},by decide,by decide⟩
-  · exact ⟨{5,15,25,33},by decide,by decide⟩
-  · exact ⟨{1,5,15,25,33},by decide,by decide⟩
+  exacts [kk_ {3,5,15},kk_ {9,15},kk_ {25},kk_ {1,25},kk_ {1,11,15},kk_ {3,25},kk_ {1,3,25},
+    kk_ {5,25},kk_ {1,5,25},kk_ {1,5,11,15},kk_ {33},kk_ {1,33},kk_ {1,9,25},kk_ {3,33},
+    kk_ {1,3,33},kk_ {5,33},kk_ {1,5,33},kk_ {15,25},kk_ {1,15,25},kk_ {9,33},kk_ {1,9,33},
+    kk_ {11,33},kk_ {1,11,33},kk_ {1,3,9,33},kk_ {3,11,33},kk_ {15,33},kk_ {1,15,33},
+    kk_ {1,5,11,33},kk_ {3,15,33},kk_ {1,3,15,33},kk_ {5,15,33},kk_ {1,5,15,33},
+    kk_ {1,3,11,15,25},kk_ {3,5,15,33},kk_ {9,15,33},kk_ {25,33},kk_ {1,25,33},kk_ {1,11,15,33},
+    kk_ {3,25,33},kk_ {1,3,25,33},kk_ {5,25,33},kk_ {1,5,25,33},kk_ {1,5,11,15,33},
+    kk_ {3,5,25,33},kk_ {9,25,33},kk_ {1,9,25,33},kk_ {11,25,33},kk_ {1,11,25,33},
+    kk_ {1,3,9,25,33},kk_ {3,11,25,33},kk_ {15,25,33},kk_ {1,15,25,33},kk_ {1,5,11,25,33},
+    kk_ {3,15,25,33},kk_ {1,3,15,25,33},kk_ {5,15,25,33},kk_ {1,5,15,25,33}]
 
 
 private def suitable (m v : ℕ) : Prop :=
@@ -384,10 +339,10 @@ private lemma closeD {t N D A S : ℕ} (T : t.Prime) (tl : 2053 ≤ t)
   have d : 4 ∣ D*v := dvd_mul_of_dvd_left d4 _
   rcases show E=2 ∨ E=6 ∨ E=10 ∨ E=14 ∨ E=18 ∨ E=22 by clear * - pos lo h d hw; omega with rfl|rfl|rfl|rfl|rfl|rfl
   · exact False.elim (no2 m v top su h.symm)
-  · exact ⟨{1,5},by decide,by decide⟩
-  · exact ⟨{1,9},by decide,by decide⟩
-  · exact ⟨{3,11},by decide,by decide⟩
-  · exact ⟨{3,15},by decide,by decide⟩
+  · exact kk_ {1,5}
+  · exact kk_ {1,9}
+  · exact kk_ {3,11}
+  · exact kk_ {3,15}
   · exact False.elim (rem22 d3 b3 su h.symm)
 
 private lemma rangeBound {N M v z m : ℕ} (tiny : 0 < v) (rel : m+v = M*z)
