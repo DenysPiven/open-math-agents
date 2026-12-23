@@ -13,6 +13,8 @@ All sieve computations are reduced in the kernel.
 open Finset
 private def wt (s : Finset ℕ) := ∑ x ∈ s, x
 private def hits (s : Finset ℕ) (i : ℕ) := ∃ t ⊆ s, wt t = i
+private lemma kk_ {s : Finset ℕ} {i : ℕ} (t : Finset ℕ) (a : t ⊆ s := by decide)
+    (b : wt t = i := by decide) : hits s i := ⟨t,a,b⟩
 private def band (s : Finset ℕ) (a : ℕ) :=
   ∀ i, a ≤ i → i + a ≤ wt s → hits s i
 
@@ -427,100 +429,24 @@ private lemma initial : band start 31 := by
   change i+31 ≤ 155 at hi
   have top : i ≤ 124 := by omega
   interval_cases i
-  · exact ⟨{31},by decide,by decide⟩
-  · exact ⟨{15,17},by decide,by decide⟩
-  · exact ⟨{1,15,17},by decide,by decide⟩
-  · exact ⟨{15,19},by decide,by decide⟩
-  · exact ⟨{3,15,17},by decide,by decide⟩
-  · exact ⟨{17,19},by decide,by decide⟩
-  · exact ⟨{5,15,17},by decide,by decide⟩
-  · exact ⟨{15,23},by decide,by decide⟩
-  · exact ⟨{5,15,19},by decide,by decide⟩
-  · exact ⟨{17,23},by decide,by decide⟩
-  · exact ⟨{41},by decide,by decide⟩
-  · exact ⟨{19,23},by decide,by decide⟩
-  · exact ⟨{5,15,23},by decide,by decide⟩
-  · exact ⟨{3,41},by decide,by decide⟩
-  · exact ⟨{5,17,23},by decide,by decide⟩
-  · exact ⟨{15,31},by decide,by decide⟩
-  · exact ⟨{5,19,23},by decide,by decide⟩
-  · exact ⟨{17,31},by decide,by decide⟩
-  · exact ⟨{3,15,31},by decide,by decide⟩
-  · exact ⟨{19,31},by decide,by decide⟩
-  · exact ⟨{15,17,19},by decide,by decide⟩
-  · exact ⟨{1,15,17,19},by decide,by decide⟩
-  · exact ⟨{5,17,31},by decide,by decide⟩
-  · exact ⟨{23,31},by decide,by decide⟩
-  · exact ⟨{15,17,23},by decide,by decide⟩
-  · exact ⟨{15,41},by decide,by decide⟩
-  · exact ⟨{15,19,23},by decide,by decide⟩
-  · exact ⟨{17,41},by decide,by decide⟩
-  · exact ⟨{17,19,23},by decide,by decide⟩
-  · exact ⟨{19,41},by decide,by decide⟩
-  · exact ⟨{5,15,41},by decide,by decide⟩
-  · exact ⟨{5,15,19,23},by decide,by decide⟩
-  · exact ⟨{15,17,31},by decide,by decide⟩
-  · exact ⟨{23,41},by decide,by decide⟩
-  · exact ⟨{15,19,31},by decide,by decide⟩
-  · exact ⟨{3,15,17,31},by decide,by decide⟩
-  · exact ⟨{17,19,31},by decide,by decide⟩
-  · exact ⟨{5,15,17,31},by decide,by decide⟩
-  · exact ⟨{15,23,31},by decide,by decide⟩
-  · exact ⟨{5,15,19,31},by decide,by decide⟩
-  · exact ⟨{17,23,31},by decide,by decide⟩
-  · exact ⟨{31,41},by decide,by decide⟩
-  · exact ⟨{19,23,31},by decide,by decide⟩
-  · exact ⟨{15,17,19,23},by decide,by decide⟩
-  · exact ⟨{15,19,41},by decide,by decide⟩
-  · exact ⟨{5,17,23,31},by decide,by decide⟩
-  · exact ⟨{17,19,41},by decide,by decide⟩
-  · exact ⟨{5,19,23,31},by decide,by decide⟩
-  · exact ⟨{15,23,41},by decide,by decide⟩
-  · exact ⟨{5,15,19,41},by decide,by decide⟩
-  · exact ⟨{17,23,41},by decide,by decide⟩
-  · exact ⟨{15,17,19,31},by decide,by decide⟩
-  · exact ⟨{19,23,41},by decide,by decide⟩
-  · exact ⟨{5,15,23,41},by decide,by decide⟩
-  · exact ⟨{3,15,17,19,31},by decide,by decide⟩
-  · exact ⟨{15,17,23,31},by decide,by decide⟩
-  · exact ⟨{15,31,41},by decide,by decide⟩
-  · exact ⟨{15,19,23,31},by decide,by decide⟩
-  · exact ⟨{17,31,41},by decide,by decide⟩
-  · exact ⟨{17,19,23,31},by decide,by decide⟩
-  · exact ⟨{19,31,41},by decide,by decide⟩
-  · exact ⟨{15,17,19,41},by decide,by decide⟩
-  · exact ⟨{5,15,19,23,31},by decide,by decide⟩
-  · exact ⟨{5,17,31,41},by decide,by decide⟩
-  · exact ⟨{23,31,41},by decide,by decide⟩
-  · exact ⟨{15,17,23,41},by decide,by decide⟩
-  · exact ⟨{5,15,17,19,41},by decide,by decide⟩
-  · exact ⟨{15,19,23,41},by decide,by decide⟩
-  · exact ⟨{3,15,17,23,41},by decide,by decide⟩
-  · exact ⟨{17,19,23,41},by decide,by decide⟩
-  · exact ⟨{5,15,17,23,41},by decide,by decide⟩
-  · exact ⟨{1,5,15,17,23,41},by decide,by decide⟩
-  · exact ⟨{5,15,19,23,41},by decide,by decide⟩
-  · exact ⟨{15,17,31,41},by decide,by decide⟩
-  · exact ⟨{15,17,19,23,31},by decide,by decide⟩
-  · exact ⟨{15,19,31,41},by decide,by decide⟩
-  · exact ⟨{3,15,17,31,41},by decide,by decide⟩
-  · exact ⟨{17,19,31,41},by decide,by decide⟩
-  · exact ⟨{5,15,17,31,41},by decide,by decide⟩
-  · exact ⟨{15,23,31,41},by decide,by decide⟩
-  · exact ⟨{5,15,19,31,41},by decide,by decide⟩
-  · exact ⟨{17,23,31,41},by decide,by decide⟩
-  · exact ⟨{5,17,19,31,41},by decide,by decide⟩
-  · exact ⟨{19,23,31,41},by decide,by decide⟩
-  · exact ⟨{15,17,19,23,41},by decide,by decide⟩
-  · exact ⟨{1,15,17,19,23,41},by decide,by decide⟩
-  · exact ⟨{5,17,23,31,41},by decide,by decide⟩
-  · exact ⟨{3,15,17,19,23,41},by decide,by decide⟩
-  · exact ⟨{5,19,23,31,41},by decide,by decide⟩
-  · exact ⟨{5,15,17,19,23,41},by decide,by decide⟩
-  · exact ⟨{1,5,15,17,19,23,41},by decide,by decide⟩
-  · exact ⟨{3,5,19,23,31,41},by decide,by decide⟩
-  · exact ⟨{15,17,19,31,41},by decide,by decide⟩
-  · exact ⟨{1,15,17,19,31,41},by decide,by decide⟩
+  exacts [kk_ {31},kk_ {15,17},kk_ {1,15,17},kk_ {15,19},kk_ {3,15,17},kk_ {17,19},kk_ {5,15,17},
+    kk_ {15,23},kk_ {5,15,19},kk_ {17,23},kk_ {41},kk_ {19,23},kk_ {5,15,23},kk_ {3,41},
+    kk_ {5,17,23},kk_ {15,31},kk_ {5,19,23},kk_ {17,31},kk_ {3,15,31},kk_ {19,31},kk_ {15,17,19},
+    kk_ {1,15,17,19},kk_ {5,17,31},kk_ {23,31},kk_ {15,17,23},kk_ {15,41},kk_ {15,19,23},
+    kk_ {17,41},kk_ {17,19,23},kk_ {19,41},kk_ {5,15,41},kk_ {5,15,19,23},kk_ {15,17,31},
+    kk_ {23,41},kk_ {15,19,31},kk_ {3,15,17,31},kk_ {17,19,31},kk_ {5,15,17,31},kk_ {15,23,31},
+    kk_ {5,15,19,31},kk_ {17,23,31},kk_ {31,41},kk_ {19,23,31},kk_ {15,17,19,23},kk_ {15,19,41},
+    kk_ {5,17,23,31},kk_ {17,19,41},kk_ {5,19,23,31},kk_ {15,23,41},kk_ {5,15,19,41},
+    kk_ {17,23,41},kk_ {15,17,19,31},kk_ {19,23,41},kk_ {5,15,23,41},kk_ {3,15,17,19,31},
+    kk_ {15,17,23,31},kk_ {15,31,41},kk_ {15,19,23,31},kk_ {17,31,41},kk_ {17,19,23,31},
+    kk_ {19,31,41},kk_ {15,17,19,41},kk_ {5,15,19,23,31},kk_ {5,17,31,41},kk_ {23,31,41},
+    kk_ {15,17,23,41},kk_ {5,15,17,19,41},kk_ {15,19,23,41},kk_ {3,15,17,23,41},kk_ {17,19,23,41},
+    kk_ {5,15,17,23,41},kk_ {1,5,15,17,23,41},kk_ {5,15,19,23,41},kk_ {15,17,31,41},
+    kk_ {15,17,19,23,31},kk_ {15,19,31,41},kk_ {3,15,17,31,41},kk_ {17,19,31,41},
+    kk_ {5,15,17,31,41},kk_ {15,23,31,41},kk_ {5,15,19,31,41},kk_ {17,23,31,41},
+    kk_ {5,17,19,31,41},kk_ {19,23,31,41},kk_ {15,17,19,23,41},kk_ {1,15,17,19,23,41},
+    kk_ {5,17,23,31,41},kk_ {3,15,17,19,23,41},kk_ {5,19,23,31,41},kk_ {5,15,17,19,23,41},
+    kk_ {1,5,15,17,19,23,41},kk_ {3,5,19,23,31,41},kk_ {15,17,19,31,41},kk_ {1,15,17,19,31,41}]
 
 private def divisorsList : List ℕ := [1, 3, 5, 15, 17, 19, 23, 31, 41, 51, 57, 69, 85, 93, 95, 115, 123, 155, 205, 255, 285, 323, 345, 391, 437, 465, 527, 589, 615, 697, 713, 779, 943, 969, 1173, 1271, 1311, 1581, 1615, 1767, 1955, 2091, 2139, 2185, 2337, 2635, 2829, 2945, 3485, 3565, 3813, 3895, 4715, 4845, 5865, 6355, 6555, 7429, 7905, 8835, 10013, 10455, 10695, 11685, 12121, 13243, 13547, 14145, 16031, 17917, 19065, 21607, 22287, 24149, 29233, 30039, 36363, 37145, 39729, 40641, 48093, 50065, 53751, 60605, 64821, 66215, 67735, 72447, 80155, 87699, 89585, 108035, 111435, 120745, 146165, 150195, 181815, 198645, 203205, 230299, 240465, 268755, 304589, 324105, 362235, 410533, 438495, 496961, 555427, 690897, 913767, 1151495, 1231599, 1490883, 1522945, 1666281, 2052665, 2484805, 2777135, 3454485, 4568835, 6157995, 7454415, 8331405, 9442259, 28326777, 47211295]
 set_option maxRecDepth 6000 in
