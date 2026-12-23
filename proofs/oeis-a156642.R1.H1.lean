@@ -7,306 +7,53 @@ A finite check: for each `1 ≤ n ≤ 300` explicit primes `p, q ≡ 3 (mod 4)` 
 `p + q = 4n + 2` (by `norm_num`).
 -/
 
+open  OMA.R_oeis_a156642_R1 in
+theorem kk_ (n p q : ℕ) (h : p.Prime ∧ q.Prime ∧ p % 4 = 3 ∧ q % 4 = 3 ∧ p + q = 4 * n + 2 := by norm_num) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p % 4 = 3 ∧ q % 4 = 3 ∧ p + q = 4 * n + 2 := ⟨p, q, h⟩
 theorem OMA.solution : OMA.R_oeis_a156642_R1.H1 := by
   intro n hn h1
   interval_cases n
-  · exact ⟨3, 3,by norm_num⟩
-  · exact ⟨3, 7,by norm_num⟩
-  · exact ⟨3, 11,by norm_num⟩
-  · exact ⟨7, 11,by norm_num⟩
-  · exact ⟨3, 19,by norm_num⟩
-  · exact ⟨3, 23,by norm_num⟩
-  · exact ⟨7, 23,by norm_num⟩
-  · exact ⟨3, 31,by norm_num⟩
-  · exact ⟨7, 31,by norm_num⟩
-  · exact ⟨11, 31,by norm_num⟩
-  · exact ⟨3, 43,by norm_num⟩
-  · exact ⟨3, 47,by norm_num⟩
-  · exact ⟨7, 47,by norm_num⟩
-  · exact ⟨11, 47,by norm_num⟩
-  · exact ⟨3, 59,by norm_num⟩
-  · exact ⟨7, 59,by norm_num⟩
-  · exact ⟨3, 67,by norm_num⟩
-  · exact ⟨3, 71,by norm_num⟩
-  · exact ⟨7, 71,by norm_num⟩
-  · exact ⟨3, 79,by norm_num⟩
-  · exact ⟨3, 83,by norm_num⟩
-  · exact ⟨7, 83,by norm_num⟩
-  · exact ⟨11, 83,by norm_num⟩
-  · exact ⟨19, 79,by norm_num⟩
-  · exact ⟨19, 83,by norm_num⟩
-  · exact ⟨3, 103,by norm_num⟩
-  · exact ⟨3, 107,by norm_num⟩
-  · exact ⟨7, 107,by norm_num⟩
-  · exact ⟨11, 107,by norm_num⟩
-  · exact ⟨19, 103,by norm_num⟩
-  · exact ⟨19, 107,by norm_num⟩
-  · exact ⟨3, 127,by norm_num⟩
-  · exact ⟨3, 131,by norm_num⟩
-  · exact ⟨7, 131,by norm_num⟩
-  · exact ⟨3, 139,by norm_num⟩
-  · exact ⟨7, 139,by norm_num⟩
-  · exact ⟨11, 139,by norm_num⟩
-  · exact ⟨3, 151,by norm_num⟩
-  · exact ⟨7, 151,by norm_num⟩
-  · exact ⟨11, 151,by norm_num⟩
-  · exact ⟨3, 163,by norm_num⟩
-  · exact ⟨3, 167,by norm_num⟩
-  · exact ⟨7, 167,by norm_num⟩
-  · exact ⟨11, 167,by norm_num⟩
-  · exact ⟨3, 179,by norm_num⟩
-  · exact ⟨7, 179,by norm_num⟩
-  · exact ⟨11, 179,by norm_num⟩
-  · exact ⟨3, 191,by norm_num⟩
-  · exact ⟨7, 191,by norm_num⟩
-  · exact ⟨3, 199,by norm_num⟩
-  · exact ⟨7, 199,by norm_num⟩
-  · exact ⟨11, 199,by norm_num⟩
-  · exact ⟨3, 211,by norm_num⟩
-  · exact ⟨7, 211,by norm_num⟩
-  · exact ⟨11, 211,by norm_num⟩
-  · exact ⟨3, 223,by norm_num⟩
-  · exact ⟨3, 227,by norm_num⟩
-  · exact ⟨7, 227,by norm_num⟩
-  · exact ⟨11, 227,by norm_num⟩
-  · exact ⟨3, 239,by norm_num⟩
-  · exact ⟨7, 239,by norm_num⟩
-  · exact ⟨11, 239,by norm_num⟩
-  · exact ⟨3, 251,by norm_num⟩
-  · exact ⟨7, 251,by norm_num⟩
-  · exact ⟨11, 251,by norm_num⟩
-  · exact ⟨3, 263,by norm_num⟩
-  · exact ⟨7, 263,by norm_num⟩
-  · exact ⟨3, 271,by norm_num⟩
-  · exact ⟨7, 271,by norm_num⟩
-  · exact ⟨11, 271,by norm_num⟩
-  · exact ⟨3, 283,by norm_num⟩
-  · exact ⟨7, 283,by norm_num⟩
-  · exact ⟨11, 283,by norm_num⟩
-  · exact ⟨47, 251,by norm_num⟩
-  · exact ⟨19, 283,by norm_num⟩
-  · exact ⟨23, 283,by norm_num⟩
-  · exact ⟨3, 307,by norm_num⟩
-  · exact ⟨3, 311,by norm_num⟩
-  · exact ⟨7, 311,by norm_num⟩
-  · exact ⟨11, 311,by norm_num⟩
-  · exact ⟨19, 307,by norm_num⟩
-  · exact ⟨19, 311,by norm_num⟩
-  · exact ⟨3, 331,by norm_num⟩
-  · exact ⟨7, 331,by norm_num⟩
-  · exact ⟨11, 331,by norm_num⟩
-  · exact ⟨83, 263,by norm_num⟩
-  · exact ⟨3, 347,by norm_num⟩
-  · exact ⟨7, 347,by norm_num⟩
-  · exact ⟨11, 347,by norm_num⟩
-  · exact ⟨3, 359,by norm_num⟩
-  · exact ⟨7, 359,by norm_num⟩
-  · exact ⟨3, 367,by norm_num⟩
-  · exact ⟨7, 367,by norm_num⟩
-  · exact ⟨11, 367,by norm_num⟩
-  · exact ⟨3, 379,by norm_num⟩
-  · exact ⟨3, 383,by norm_num⟩
-  · exact ⟨7, 383,by norm_num⟩
-  · exact ⟨11, 383,by norm_num⟩
-  · exact ⟨19, 379,by norm_num⟩
-  · exact ⟨19, 383,by norm_num⟩
-  · exact ⟨23, 383,by norm_num⟩
-  · exact ⟨31, 379,by norm_num⟩
-  · exact ⟨31, 383,by norm_num⟩
-  · exact ⟨59, 359,by norm_num⟩
-  · exact ⟨3, 419,by norm_num⟩
-  · exact ⟨7, 419,by norm_num⟩
-  · exact ⟨11, 419,by norm_num⟩
-  · exact ⟨3, 431,by norm_num⟩
-  · exact ⟨7, 431,by norm_num⟩
-  · exact ⟨3, 439,by norm_num⟩
-  · exact ⟨3, 443,by norm_num⟩
-  · exact ⟨7, 443,by norm_num⟩
-  · exact ⟨11, 443,by norm_num⟩
-  · exact ⟨19, 439,by norm_num⟩
-  · exact ⟨19, 443,by norm_num⟩
-  · exact ⟨3, 463,by norm_num⟩
-  · exact ⟨3, 467,by norm_num⟩
-  · exact ⟨7, 467,by norm_num⟩
-  · exact ⟨11, 467,by norm_num⟩
-  · exact ⟨3, 479,by norm_num⟩
-  · exact ⟨7, 479,by norm_num⟩
-  · exact ⟨3, 487,by norm_num⟩
-  · exact ⟨3, 491,by norm_num⟩
-  · exact ⟨7, 491,by norm_num⟩
-  · exact ⟨3, 499,by norm_num⟩
-  · exact ⟨3, 503,by norm_num⟩
-  · exact ⟨7, 503,by norm_num⟩
-  · exact ⟨11, 503,by norm_num⟩
-  · exact ⟨19, 499,by norm_num⟩
-  · exact ⟨19, 503,by norm_num⟩
-  · exact ⟨3, 523,by norm_num⟩
-  · exact ⟨7, 523,by norm_num⟩
-  · exact ⟨11, 523,by norm_num⟩
-  · exact ⟨47, 491,by norm_num⟩
-  · exact ⟨19, 523,by norm_num⟩
-  · exact ⟨23, 523,by norm_num⟩
-  · exact ⟨3, 547,by norm_num⟩
-  · exact ⟨7, 547,by norm_num⟩
-  · exact ⟨11, 547,by norm_num⟩
-  · exact ⟨59, 503,by norm_num⟩
-  · exact ⟨3, 563,by norm_num⟩
-  · exact ⟨7, 563,by norm_num⟩
-  · exact ⟨3, 571,by norm_num⟩
-  · exact ⟨7, 571,by norm_num⟩
-  · exact ⟨11, 571,by norm_num⟩
-  · exact ⟨23, 563,by norm_num⟩
-  · exact ⟨3, 587,by norm_num⟩
-  · exact ⟨7, 587,by norm_num⟩
-  · exact ⟨11, 587,by norm_num⟩
-  · exact ⟨3, 599,by norm_num⟩
-  · exact ⟨7, 599,by norm_num⟩
-  · exact ⟨3, 607,by norm_num⟩
-  · exact ⟨7, 607,by norm_num⟩
-  · exact ⟨11, 607,by norm_num⟩
-  · exact ⟨3, 619,by norm_num⟩
-  · exact ⟨7, 619,by norm_num⟩
-  · exact ⟨11, 619,by norm_num⟩
-  · exact ⟨3, 631,by norm_num⟩
-  · exact ⟨7, 631,by norm_num⟩
-  · exact ⟨11, 631,by norm_num⟩
-  · exact ⟨3, 643,by norm_num⟩
-  · exact ⟨3, 647,by norm_num⟩
-  · exact ⟨7, 647,by norm_num⟩
-  · exact ⟨11, 647,by norm_num⟩
-  · exact ⟨3, 659,by norm_num⟩
-  · exact ⟨7, 659,by norm_num⟩
-  · exact ⟨11, 659,by norm_num⟩
-  · exact ⟨31, 643,by norm_num⟩
-  · exact ⟨19, 659,by norm_num⟩
-  · exact ⟨23, 659,by norm_num⟩
-  · exact ⟨3, 683,by norm_num⟩
-  · exact ⟨7, 683,by norm_num⟩
-  · exact ⟨3, 691,by norm_num⟩
-  · exact ⟨7, 691,by norm_num⟩
-  · exact ⟨11, 691,by norm_num⟩
-  · exact ⟨23, 683,by norm_num⟩
-  · exact ⟨19, 691,by norm_num⟩
-  · exact ⟨23, 691,by norm_num⟩
-  · exact ⟨59, 659,by norm_num⟩
-  · exact ⟨3, 719,by norm_num⟩
-  · exact ⟨7, 719,by norm_num⟩
-  · exact ⟨3, 727,by norm_num⟩
-  · exact ⟨7, 727,by norm_num⟩
-  · exact ⟨11, 727,by norm_num⟩
-  · exact ⟨3, 739,by norm_num⟩
-  · exact ⟨3, 743,by norm_num⟩
-  · exact ⟨7, 743,by norm_num⟩
-  · exact ⟨3, 751,by norm_num⟩
-  · exact ⟨7, 751,by norm_num⟩
-  · exact ⟨11, 751,by norm_num⟩
-  · exact ⟨23, 743,by norm_num⟩
-  · exact ⟨19, 751,by norm_num⟩
-  · exact ⟨23, 751,by norm_num⟩
-  · exact ⟨59, 719,by norm_num⟩
-  · exact ⟨31, 751,by norm_num⟩
-  · exact ⟨43, 743,by norm_num⟩
-  · exact ⟨3, 787,by norm_num⟩
-  · exact ⟨7, 787,by norm_num⟩
-  · exact ⟨11, 787,by norm_num⟩
-  · exact ⟨59, 743,by norm_num⟩
-  · exact ⟨19, 787,by norm_num⟩
-  · exact ⟨23, 787,by norm_num⟩
-  · exact ⟨3, 811,by norm_num⟩
-  · exact ⟨7, 811,by norm_num⟩
-  · exact ⟨11, 811,by norm_num⟩
-  · exact ⟨3, 823,by norm_num⟩
-  · exact ⟨3, 827,by norm_num⟩
-  · exact ⟨7, 827,by norm_num⟩
-  · exact ⟨11, 827,by norm_num⟩
-  · exact ⟨3, 839,by norm_num⟩
-  · exact ⟨7, 839,by norm_num⟩
-  · exact ⟨11, 839,by norm_num⟩
-  · exact ⟨31, 823,by norm_num⟩
-  · exact ⟨19, 839,by norm_num⟩
-  · exact ⟨3, 859,by norm_num⟩
-  · exact ⟨3, 863,by norm_num⟩
-  · exact ⟨7, 863,by norm_num⟩
-  · exact ⟨11, 863,by norm_num⟩
-  · exact ⟨19, 859,by norm_num⟩
-  · exact ⟨19, 863,by norm_num⟩
-  · exact ⟨3, 883,by norm_num⟩
-  · exact ⟨3, 887,by norm_num⟩
-  · exact ⟨7, 887,by norm_num⟩
-  · exact ⟨11, 887,by norm_num⟩
-  · exact ⟨19, 883,by norm_num⟩
-  · exact ⟨19, 887,by norm_num⟩
-  · exact ⟨3, 907,by norm_num⟩
-  · exact ⟨3, 911,by norm_num⟩
-  · exact ⟨7, 911,by norm_num⟩
-  · exact ⟨3, 919,by norm_num⟩
-  · exact ⟨7, 919,by norm_num⟩
-  · exact ⟨11, 919,by norm_num⟩
-  · exact ⟨23, 911,by norm_num⟩
-  · exact ⟨19, 919,by norm_num⟩
-  · exact ⟨23, 919,by norm_num⟩
-  · exact ⟨59, 887,by norm_num⟩
-  · exact ⟨3, 947,by norm_num⟩
-  · exact ⟨7, 947,by norm_num⟩
-  · exact ⟨11, 947,by norm_num⟩
-  · exact ⟨43, 919,by norm_num⟩
-  · exact ⟨19, 947,by norm_num⟩
-  · exact ⟨3, 967,by norm_num⟩
-  · exact ⟨3, 971,by norm_num⟩
-  · exact ⟨7, 971,by norm_num⟩
-  · exact ⟨11, 971,by norm_num⟩
-  · exact ⟨3, 983,by norm_num⟩
-  · exact ⟨7, 983,by norm_num⟩
-  · exact ⟨3, 991,by norm_num⟩
-  · exact ⟨7, 991,by norm_num⟩
-  · exact ⟨11, 991,by norm_num⟩
-  · exact ⟨23, 983,by norm_num⟩
-  · exact ⟨19, 991,by norm_num⟩
-  · exact ⟨23, 991,by norm_num⟩
-  · exact ⟨47, 971,by norm_num⟩
-  · exact ⟨3, 1019,by norm_num⟩
-  · exact ⟨7, 1019,by norm_num⟩
-  · exact ⟨11, 1019,by norm_num⟩
-  · exact ⟨3, 1031,by norm_num⟩
-  · exact ⟨7, 1031,by norm_num⟩
-  · exact ⟨3, 1039,by norm_num⟩
-  · exact ⟨7, 1039,by norm_num⟩
-  · exact ⟨11, 1039,by norm_num⟩
-  · exact ⟨3, 1051,by norm_num⟩
-  · exact ⟨7, 1051,by norm_num⟩
-  · exact ⟨11, 1051,by norm_num⟩
-  · exact ⟨3, 1063,by norm_num⟩
-  · exact ⟨7, 1063,by norm_num⟩
-  · exact ⟨11, 1063,by norm_num⟩
-  · exact ⟨47, 1031,by norm_num⟩
-  · exact ⟨19, 1063,by norm_num⟩
-  · exact ⟨23, 1063,by norm_num⟩
-  · exact ⟨3, 1087,by norm_num⟩
-  · exact ⟨3, 1091,by norm_num⟩
-  · exact ⟨7, 1091,by norm_num⟩
-  · exact ⟨11, 1091,by norm_num⟩
-  · exact ⟨3, 1103,by norm_num⟩
-  · exact ⟨7, 1103,by norm_num⟩
-  · exact ⟨11, 1103,by norm_num⟩
-  · exact ⟨31, 1087,by norm_num⟩
-  · exact ⟨19, 1103,by norm_num⟩
-  · exact ⟨3, 1123,by norm_num⟩
-  · exact ⟨7, 1123,by norm_num⟩
-  · exact ⟨11, 1123,by norm_num⟩
-  · exact ⟨47, 1091,by norm_num⟩
-  · exact ⟨19, 1123,by norm_num⟩
-  · exact ⟨23, 1123,by norm_num⟩
-  · exact ⟨47, 1103,by norm_num⟩
-  · exact ⟨3, 1151,by norm_num⟩
-  · exact ⟨7, 1151,by norm_num⟩
-  · exact ⟨11, 1151,by norm_num⟩
-  · exact ⟨3, 1163,by norm_num⟩
-  · exact ⟨7, 1163,by norm_num⟩
-  · exact ⟨3, 1171,by norm_num⟩
-  · exact ⟨7, 1171,by norm_num⟩
-  · exact ⟨11, 1171,by norm_num⟩
-  · exact ⟨23, 1163,by norm_num⟩
-  · exact ⟨3, 1187,by norm_num⟩
-  · exact ⟨7, 1187,by norm_num⟩
-  · exact ⟨11, 1187,by norm_num⟩
-  · exact ⟨31, 1171,by norm_num⟩
+  exacts [kk_ _ 3 3, kk_ _ 3 7, kk_ _ 3 11, kk_ _ 7 11, kk_ _ 3 19, kk_ _ 3 23, kk_ _ 7 23,
+    kk_ _ 3 31, kk_ _ 7 31, kk_ _ 11 31, kk_ _ 3 43, kk_ _ 3 47, kk_ _ 7 47, kk_ _ 11 47,
+    kk_ _ 3 59, kk_ _ 7 59, kk_ _ 3 67, kk_ _ 3 71, kk_ _ 7 71, kk_ _ 3 79, kk_ _ 3 83, kk_ _ 7 83,
+    kk_ _ 11 83, kk_ _ 19 79, kk_ _ 19 83, kk_ _ 3 103, kk_ _ 3 107, kk_ _ 7 107, kk_ _ 11 107,
+    kk_ _ 19 103, kk_ _ 19 107, kk_ _ 3 127, kk_ _ 3 131, kk_ _ 7 131, kk_ _ 3 139, kk_ _ 7 139,
+    kk_ _ 11 139, kk_ _ 3 151, kk_ _ 7 151, kk_ _ 11 151, kk_ _ 3 163, kk_ _ 3 167, kk_ _ 7 167,
+    kk_ _ 11 167, kk_ _ 3 179, kk_ _ 7 179, kk_ _ 11 179, kk_ _ 3 191, kk_ _ 7 191, kk_ _ 3 199,
+    kk_ _ 7 199, kk_ _ 11 199, kk_ _ 3 211, kk_ _ 7 211, kk_ _ 11 211, kk_ _ 3 223, kk_ _ 3 227,
+    kk_ _ 7 227, kk_ _ 11 227, kk_ _ 3 239, kk_ _ 7 239, kk_ _ 11 239, kk_ _ 3 251, kk_ _ 7 251,
+    kk_ _ 11 251, kk_ _ 3 263, kk_ _ 7 263, kk_ _ 3 271, kk_ _ 7 271, kk_ _ 11 271, kk_ _ 3 283,
+    kk_ _ 7 283, kk_ _ 11 283, kk_ _ 47 251, kk_ _ 19 283, kk_ _ 23 283, kk_ _ 3 307, kk_ _ 3 311,
+    kk_ _ 7 311, kk_ _ 11 311, kk_ _ 19 307, kk_ _ 19 311, kk_ _ 3 331, kk_ _ 7 331, kk_ _ 11 331,
+    kk_ _ 83 263, kk_ _ 3 347, kk_ _ 7 347, kk_ _ 11 347, kk_ _ 3 359, kk_ _ 7 359, kk_ _ 3 367,
+    kk_ _ 7 367, kk_ _ 11 367, kk_ _ 3 379, kk_ _ 3 383, kk_ _ 7 383, kk_ _ 11 383, kk_ _ 19 379,
+    kk_ _ 19 383, kk_ _ 23 383, kk_ _ 31 379, kk_ _ 31 383, kk_ _ 59 359, kk_ _ 3 419, kk_ _ 7 419,
+    kk_ _ 11 419, kk_ _ 3 431, kk_ _ 7 431, kk_ _ 3 439, kk_ _ 3 443, kk_ _ 7 443, kk_ _ 11 443,
+    kk_ _ 19 439, kk_ _ 19 443, kk_ _ 3 463, kk_ _ 3 467, kk_ _ 7 467, kk_ _ 11 467, kk_ _ 3 479,
+    kk_ _ 7 479, kk_ _ 3 487, kk_ _ 3 491, kk_ _ 7 491, kk_ _ 3 499, kk_ _ 3 503, kk_ _ 7 503,
+    kk_ _ 11 503, kk_ _ 19 499, kk_ _ 19 503, kk_ _ 3 523, kk_ _ 7 523, kk_ _ 11 523, kk_ _ 47 491,
+    kk_ _ 19 523, kk_ _ 23 523, kk_ _ 3 547, kk_ _ 7 547, kk_ _ 11 547, kk_ _ 59 503, kk_ _ 3 563,
+    kk_ _ 7 563, kk_ _ 3 571, kk_ _ 7 571, kk_ _ 11 571, kk_ _ 23 563, kk_ _ 3 587, kk_ _ 7 587,
+    kk_ _ 11 587, kk_ _ 3 599, kk_ _ 7 599, kk_ _ 3 607, kk_ _ 7 607, kk_ _ 11 607, kk_ _ 3 619,
+    kk_ _ 7 619, kk_ _ 11 619, kk_ _ 3 631, kk_ _ 7 631, kk_ _ 11 631, kk_ _ 3 643, kk_ _ 3 647,
+    kk_ _ 7 647, kk_ _ 11 647, kk_ _ 3 659, kk_ _ 7 659, kk_ _ 11 659, kk_ _ 31 643, kk_ _ 19 659,
+    kk_ _ 23 659, kk_ _ 3 683, kk_ _ 7 683, kk_ _ 3 691, kk_ _ 7 691, kk_ _ 11 691, kk_ _ 23 683,
+    kk_ _ 19 691, kk_ _ 23 691, kk_ _ 59 659, kk_ _ 3 719, kk_ _ 7 719, kk_ _ 3 727, kk_ _ 7 727,
+    kk_ _ 11 727, kk_ _ 3 739, kk_ _ 3 743, kk_ _ 7 743, kk_ _ 3 751, kk_ _ 7 751, kk_ _ 11 751,
+    kk_ _ 23 743, kk_ _ 19 751, kk_ _ 23 751, kk_ _ 59 719, kk_ _ 31 751, kk_ _ 43 743,
+    kk_ _ 3 787, kk_ _ 7 787, kk_ _ 11 787, kk_ _ 59 743, kk_ _ 19 787, kk_ _ 23 787, kk_ _ 3 811,
+    kk_ _ 7 811, kk_ _ 11 811, kk_ _ 3 823, kk_ _ 3 827, kk_ _ 7 827, kk_ _ 11 827, kk_ _ 3 839,
+    kk_ _ 7 839, kk_ _ 11 839, kk_ _ 31 823, kk_ _ 19 839, kk_ _ 3 859, kk_ _ 3 863, kk_ _ 7 863,
+    kk_ _ 11 863, kk_ _ 19 859, kk_ _ 19 863, kk_ _ 3 883, kk_ _ 3 887, kk_ _ 7 887, kk_ _ 11 887,
+    kk_ _ 19 883, kk_ _ 19 887, kk_ _ 3 907, kk_ _ 3 911, kk_ _ 7 911, kk_ _ 3 919, kk_ _ 7 919,
+    kk_ _ 11 919, kk_ _ 23 911, kk_ _ 19 919, kk_ _ 23 919, kk_ _ 59 887, kk_ _ 3 947, kk_ _ 7 947,
+    kk_ _ 11 947, kk_ _ 43 919, kk_ _ 19 947, kk_ _ 3 967, kk_ _ 3 971, kk_ _ 7 971, kk_ _ 11 971,
+    kk_ _ 3 983, kk_ _ 7 983, kk_ _ 3 991, kk_ _ 7 991, kk_ _ 11 991, kk_ _ 23 983, kk_ _ 19 991,
+    kk_ _ 23 991, kk_ _ 47 971, kk_ _ 3 1019, kk_ _ 7 1019, kk_ _ 11 1019, kk_ _ 3 1031,
+    kk_ _ 7 1031, kk_ _ 3 1039, kk_ _ 7 1039, kk_ _ 11 1039, kk_ _ 3 1051, kk_ _ 7 1051,
+    kk_ _ 11 1051, kk_ _ 3 1063, kk_ _ 7 1063, kk_ _ 11 1063, kk_ _ 47 1031, kk_ _ 19 1063,
+    kk_ _ 23 1063, kk_ _ 3 1087, kk_ _ 3 1091, kk_ _ 7 1091, kk_ _ 11 1091, kk_ _ 3 1103,
+    kk_ _ 7 1103, kk_ _ 11 1103, kk_ _ 31 1087, kk_ _ 19 1103, kk_ _ 3 1123, kk_ _ 7 1123,
+    kk_ _ 11 1123, kk_ _ 47 1091, kk_ _ 19 1123, kk_ _ 23 1123, kk_ _ 47 1103, kk_ _ 3 1151,
+    kk_ _ 7 1151, kk_ _ 11 1151, kk_ _ 3 1163, kk_ _ 7 1163, kk_ _ 3 1171, kk_ _ 7 1171,
+    kk_ _ 11 1171, kk_ _ 23 1163, kk_ _ 3 1187, kk_ _ 7 1187, kk_ _ 11 1187, kk_ _ 31 1171]

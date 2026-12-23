@@ -2,406 +2,76 @@
 import OMAReductions.R_oeis_a081515_R1_H2_R1_H2_R1
 import Mathlib
 
+open  OMA.R_oeis_a081515_R1_H2_R1_H2_R1 in
+theorem kk_ (n q : ℕ) (h : q.Prime ∧ n*(n+1)/2 ≤ q ∧ q ≤ n*(n+1)/2+n/4 := by refine ⟨by norm_num, by norm_num, by norm_num⟩) :
+    ∃ q : ℕ, q.Prime ∧ n*(n+1)/2 ≤ q ∧ q ≤ n*(n+1)/2+n/4 := ⟨q, h⟩
 theorem OMA.solution : OMA.R_oeis_a081515_R1_H2_R1_H2_R1.H2 := by
   intro n h1 h2
   interval_cases n
-  · exact ⟨180907, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨181513, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨182107, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨182711, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨183317, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨183943, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨184553, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨185137, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨185747, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨186377, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨187003, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨187597, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨188197, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨188827, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨189421, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨190051, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨190657, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨191281, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨191899, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨192529, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨193133, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨193757, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨194377, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨195023, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨195659, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨196271, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨196879, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨197507, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨198139, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨198769, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨199399, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨200029, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨200671, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨201307, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨201937, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨202567, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨203207, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨203843, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨204481, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨205129, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨205763, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨206407, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨207061, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨207709, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨208337, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨208991, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨209639, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨210277, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨210929, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨211583, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨212227, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨212881, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨213533, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨214189, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨214849, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨215497, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨216157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨216829, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨217489, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨218131, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨218797, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨219463, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨220123, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨220783, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨221447, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨222113, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨222779, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨223463, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨224129, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨224797, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨225457, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨226129, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨226813, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨227489, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨228181, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨228829, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨229507, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨230189, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨230861, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨231547, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨232259, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨232907, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨233591, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨234271, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨234959, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨235661, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨236329, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨237019, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨237707, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨238397, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨239087, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨239779, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨240473, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨241169, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨241861, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨242591, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨243259, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨243953, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨244667, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨245383, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨246073, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨246769, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨247463, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨248161, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨248867, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨249583, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨250279, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨250993, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨251701, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨252409, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨253133, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨253853, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨254557, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨255259, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨255971, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨256687, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨257407, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨258127, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨258847, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨259577, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨260317, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨261011, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨261739, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨262459, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨263183, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨263909, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨264631, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨265381, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨266089, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨266821, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨267551, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨268283, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨269023, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨269749, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨270493, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨271217, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨271967, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨272693, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨273433, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨274171, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨274931, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨275657, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨276401, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨277157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨277889, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨278639, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨279397, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨280129, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨280879, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨281627, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨282377, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨283133, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨283909, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨284651, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨285421, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨286163, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨286927, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨287669, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨288427, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨289181, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨289951, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨290707, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨291481, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨292231, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨293021, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨293767, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨294529, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨295313, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨296071, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨296843, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨297607, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨298399, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨299171, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨299933, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨300719, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨301487, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨302261, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨303049, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨303817, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨304597, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨305377, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨306157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨306941, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨307733, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨308507, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨309293, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨310081, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨310867, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨311659, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨312451, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨313241, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨314059, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨314827, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨315617, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨316423, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨317209, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨318007, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨318809, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨319601, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨320401, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨321203, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨322009, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨322807, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨323623, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨324419, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨325229, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨326057, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨326863, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨327647, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨328481, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨329267, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨330097, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨330899, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨331711, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨332561, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨333337, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨334157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨334973, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨335807, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨336613, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨337453, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨338263, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨339091, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨339907, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨340757, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨341557, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨342379, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨343219, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨344039, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨344873, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨345701, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨346529, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨347401, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨348209, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨349039, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨349871, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨350711, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨351551, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨352381, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨353237, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨354073, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨354911, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨355753, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨356591, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨357437, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨358289, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨359129, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨359981, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨360827, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨361679, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨362561, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨363379, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨364241, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨365089, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨365941, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨366811, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨367663, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨368513, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨369407, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨370241, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨371099, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨371957, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨372817, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨373693, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨374557, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨375413, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨376283, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨377147, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨378019, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨378893, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨379777, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨380629, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨381509, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨382391, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨383261, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨384133, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨385013, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨385897, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨386777, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨387641, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨388529, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨389437, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨390289, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨391177, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨392059, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨392957, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨393847, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨394717, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨395611, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨396509, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨397427, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨398287, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨399173, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨400067, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨400963, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨401861, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨402757, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨403661, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨404557, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨405473, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨406361, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨407257, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨408169, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨409063, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨409967, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨410899, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨411779, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨412717, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨413597, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨414521, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨415427, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨416333, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨417251, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨418157, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨419087, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨419999, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨420919, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨421831, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨422749, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨423667, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨424597, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨425519, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨426427, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨427351, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨428297, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨429211, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨430139, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨431063, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨431993, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨432923, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨433847, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨434783, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨435731, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨436649, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨437587, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨438517, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨439459, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨440393, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨441349, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨442271, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨443221, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨444167, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨445097, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨446041, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨447001, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨447943, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨448879, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨449833, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨450787, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨451747, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨452687, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨453631, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨454603, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨455537, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨456499, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨457459, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨458407, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨459373, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨460337, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨461297, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨462263, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨463207, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨464171, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨465133, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨466121, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨467063, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨468029, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨469009, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨469969, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨470941, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨471907, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨472883, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨473857, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨474839, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨475807, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨476783, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨477767, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨478739, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨479749, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨480707, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨481673, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨482659, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨483643, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨484621, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨485609, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨486601, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨487589, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨488567, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨489557, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨490549, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨491537, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨492551, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨493523, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨494519, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨495511, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨496511, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨497507, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨498521, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨499507, by norm_num, by norm_num, by norm_num⟩
-  · exact ⟨500501, by norm_num, by norm_num, by norm_num⟩
+  exacts [kk_ _ 180907, kk_ _ 181513, kk_ _ 182107, kk_ _ 182711, kk_ _ 183317, kk_ _ 183943,
+    kk_ _ 184553, kk_ _ 185137, kk_ _ 185747, kk_ _ 186377, kk_ _ 187003, kk_ _ 187597,
+    kk_ _ 188197, kk_ _ 188827, kk_ _ 189421, kk_ _ 190051, kk_ _ 190657, kk_ _ 191281,
+    kk_ _ 191899, kk_ _ 192529, kk_ _ 193133, kk_ _ 193757, kk_ _ 194377, kk_ _ 195023,
+    kk_ _ 195659, kk_ _ 196271, kk_ _ 196879, kk_ _ 197507, kk_ _ 198139, kk_ _ 198769,
+    kk_ _ 199399, kk_ _ 200029, kk_ _ 200671, kk_ _ 201307, kk_ _ 201937, kk_ _ 202567,
+    kk_ _ 203207, kk_ _ 203843, kk_ _ 204481, kk_ _ 205129, kk_ _ 205763, kk_ _ 206407,
+    kk_ _ 207061, kk_ _ 207709, kk_ _ 208337, kk_ _ 208991, kk_ _ 209639, kk_ _ 210277,
+    kk_ _ 210929, kk_ _ 211583, kk_ _ 212227, kk_ _ 212881, kk_ _ 213533, kk_ _ 214189,
+    kk_ _ 214849, kk_ _ 215497, kk_ _ 216157, kk_ _ 216829, kk_ _ 217489, kk_ _ 218131,
+    kk_ _ 218797, kk_ _ 219463, kk_ _ 220123, kk_ _ 220783, kk_ _ 221447, kk_ _ 222113,
+    kk_ _ 222779, kk_ _ 223463, kk_ _ 224129, kk_ _ 224797, kk_ _ 225457, kk_ _ 226129,
+    kk_ _ 226813, kk_ _ 227489, kk_ _ 228181, kk_ _ 228829, kk_ _ 229507, kk_ _ 230189,
+    kk_ _ 230861, kk_ _ 231547, kk_ _ 232259, kk_ _ 232907, kk_ _ 233591, kk_ _ 234271,
+    kk_ _ 234959, kk_ _ 235661, kk_ _ 236329, kk_ _ 237019, kk_ _ 237707, kk_ _ 238397,
+    kk_ _ 239087, kk_ _ 239779, kk_ _ 240473, kk_ _ 241169, kk_ _ 241861, kk_ _ 242591,
+    kk_ _ 243259, kk_ _ 243953, kk_ _ 244667, kk_ _ 245383, kk_ _ 246073, kk_ _ 246769,
+    kk_ _ 247463, kk_ _ 248161, kk_ _ 248867, kk_ _ 249583, kk_ _ 250279, kk_ _ 250993,
+    kk_ _ 251701, kk_ _ 252409, kk_ _ 253133, kk_ _ 253853, kk_ _ 254557, kk_ _ 255259,
+    kk_ _ 255971, kk_ _ 256687, kk_ _ 257407, kk_ _ 258127, kk_ _ 258847, kk_ _ 259577,
+    kk_ _ 260317, kk_ _ 261011, kk_ _ 261739, kk_ _ 262459, kk_ _ 263183, kk_ _ 263909,
+    kk_ _ 264631, kk_ _ 265381, kk_ _ 266089, kk_ _ 266821, kk_ _ 267551, kk_ _ 268283,
+    kk_ _ 269023, kk_ _ 269749, kk_ _ 270493, kk_ _ 271217, kk_ _ 271967, kk_ _ 272693,
+    kk_ _ 273433, kk_ _ 274171, kk_ _ 274931, kk_ _ 275657, kk_ _ 276401, kk_ _ 277157,
+    kk_ _ 277889, kk_ _ 278639, kk_ _ 279397, kk_ _ 280129, kk_ _ 280879, kk_ _ 281627,
+    kk_ _ 282377, kk_ _ 283133, kk_ _ 283909, kk_ _ 284651, kk_ _ 285421, kk_ _ 286163,
+    kk_ _ 286927, kk_ _ 287669, kk_ _ 288427, kk_ _ 289181, kk_ _ 289951, kk_ _ 290707,
+    kk_ _ 291481, kk_ _ 292231, kk_ _ 293021, kk_ _ 293767, kk_ _ 294529, kk_ _ 295313,
+    kk_ _ 296071, kk_ _ 296843, kk_ _ 297607, kk_ _ 298399, kk_ _ 299171, kk_ _ 299933,
+    kk_ _ 300719, kk_ _ 301487, kk_ _ 302261, kk_ _ 303049, kk_ _ 303817, kk_ _ 304597,
+    kk_ _ 305377, kk_ _ 306157, kk_ _ 306941, kk_ _ 307733, kk_ _ 308507, kk_ _ 309293,
+    kk_ _ 310081, kk_ _ 310867, kk_ _ 311659, kk_ _ 312451, kk_ _ 313241, kk_ _ 314059,
+    kk_ _ 314827, kk_ _ 315617, kk_ _ 316423, kk_ _ 317209, kk_ _ 318007, kk_ _ 318809,
+    kk_ _ 319601, kk_ _ 320401, kk_ _ 321203, kk_ _ 322009, kk_ _ 322807, kk_ _ 323623,
+    kk_ _ 324419, kk_ _ 325229, kk_ _ 326057, kk_ _ 326863, kk_ _ 327647, kk_ _ 328481,
+    kk_ _ 329267, kk_ _ 330097, kk_ _ 330899, kk_ _ 331711, kk_ _ 332561, kk_ _ 333337,
+    kk_ _ 334157, kk_ _ 334973, kk_ _ 335807, kk_ _ 336613, kk_ _ 337453, kk_ _ 338263,
+    kk_ _ 339091, kk_ _ 339907, kk_ _ 340757, kk_ _ 341557, kk_ _ 342379, kk_ _ 343219,
+    kk_ _ 344039, kk_ _ 344873, kk_ _ 345701, kk_ _ 346529, kk_ _ 347401, kk_ _ 348209,
+    kk_ _ 349039, kk_ _ 349871, kk_ _ 350711, kk_ _ 351551, kk_ _ 352381, kk_ _ 353237,
+    kk_ _ 354073, kk_ _ 354911, kk_ _ 355753, kk_ _ 356591, kk_ _ 357437, kk_ _ 358289,
+    kk_ _ 359129, kk_ _ 359981, kk_ _ 360827, kk_ _ 361679, kk_ _ 362561, kk_ _ 363379,
+    kk_ _ 364241, kk_ _ 365089, kk_ _ 365941, kk_ _ 366811, kk_ _ 367663, kk_ _ 368513,
+    kk_ _ 369407, kk_ _ 370241, kk_ _ 371099, kk_ _ 371957, kk_ _ 372817, kk_ _ 373693,
+    kk_ _ 374557, kk_ _ 375413, kk_ _ 376283, kk_ _ 377147, kk_ _ 378019, kk_ _ 378893,
+    kk_ _ 379777, kk_ _ 380629, kk_ _ 381509, kk_ _ 382391, kk_ _ 383261, kk_ _ 384133,
+    kk_ _ 385013, kk_ _ 385897, kk_ _ 386777, kk_ _ 387641, kk_ _ 388529, kk_ _ 389437,
+    kk_ _ 390289, kk_ _ 391177, kk_ _ 392059, kk_ _ 392957, kk_ _ 393847, kk_ _ 394717,
+    kk_ _ 395611, kk_ _ 396509, kk_ _ 397427, kk_ _ 398287, kk_ _ 399173, kk_ _ 400067,
+    kk_ _ 400963, kk_ _ 401861, kk_ _ 402757, kk_ _ 403661, kk_ _ 404557, kk_ _ 405473,
+    kk_ _ 406361, kk_ _ 407257, kk_ _ 408169, kk_ _ 409063, kk_ _ 409967, kk_ _ 410899,
+    kk_ _ 411779, kk_ _ 412717, kk_ _ 413597, kk_ _ 414521, kk_ _ 415427, kk_ _ 416333,
+    kk_ _ 417251, kk_ _ 418157, kk_ _ 419087, kk_ _ 419999, kk_ _ 420919, kk_ _ 421831,
+    kk_ _ 422749, kk_ _ 423667, kk_ _ 424597, kk_ _ 425519, kk_ _ 426427, kk_ _ 427351,
+    kk_ _ 428297, kk_ _ 429211, kk_ _ 430139, kk_ _ 431063, kk_ _ 431993, kk_ _ 432923,
+    kk_ _ 433847, kk_ _ 434783, kk_ _ 435731, kk_ _ 436649, kk_ _ 437587, kk_ _ 438517,
+    kk_ _ 439459, kk_ _ 440393, kk_ _ 441349, kk_ _ 442271, kk_ _ 443221, kk_ _ 444167,
+    kk_ _ 445097, kk_ _ 446041, kk_ _ 447001, kk_ _ 447943, kk_ _ 448879, kk_ _ 449833,
+    kk_ _ 450787, kk_ _ 451747, kk_ _ 452687, kk_ _ 453631, kk_ _ 454603, kk_ _ 455537,
+    kk_ _ 456499, kk_ _ 457459, kk_ _ 458407, kk_ _ 459373, kk_ _ 460337, kk_ _ 461297,
+    kk_ _ 462263, kk_ _ 463207, kk_ _ 464171, kk_ _ 465133, kk_ _ 466121, kk_ _ 467063,
+    kk_ _ 468029, kk_ _ 469009, kk_ _ 469969, kk_ _ 470941, kk_ _ 471907, kk_ _ 472883,
+    kk_ _ 473857, kk_ _ 474839, kk_ _ 475807, kk_ _ 476783, kk_ _ 477767, kk_ _ 478739,
+    kk_ _ 479749, kk_ _ 480707, kk_ _ 481673, kk_ _ 482659, kk_ _ 483643, kk_ _ 484621,
+    kk_ _ 485609, kk_ _ 486601, kk_ _ 487589, kk_ _ 488567, kk_ _ 489557, kk_ _ 490549,
+    kk_ _ 491537, kk_ _ 492551, kk_ _ 493523, kk_ _ 494519, kk_ _ 495511, kk_ _ 496511,
+    kk_ _ 497507, kk_ _ 498521, kk_ _ 499507, kk_ _ 500501]
