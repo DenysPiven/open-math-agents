@@ -1,56 +1,94 @@
 import OMAReductions.R_mo_315679_R1_H1_R1_H1_R1
 import Mathlib
 
+open  OMA.R_mo_315679_R1_H1_R1_H1_R1 in
+theorem OMA.k (p q : ℕ) (h : q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> norm_num) :
+    ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := ⟨q, h⟩
+
+
 namespace OMA.Sol_mo_315679_R1_H1_R1_H1_R1_H2
 
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C8001 : ∀ p : ℕ, 8001 ≤ p → p ≤ 8500 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x0; norm_num; done) | (absurd x1; decide; done) | skip
+  exacts [OMA.k _ 103, OMA.k _ 37, OMA.k _ 43, OMA.k _ 31, OMA.k _ 19, OMA.k _ 181, OMA.k _ 79,
+    OMA.k _ 19, OMA.k _ 19, OMA.k _ 19, OMA.k _ 37, OMA.k _ 13, OMA.k _ 43, OMA.k _ 43, OMA.k _ 19,
+    OMA.k _ 73, OMA.k _ 61, OMA.k _ 13, OMA.k _ 103, OMA.k _ 31, OMA.k _ 13, OMA.k _ 19,
+    OMA.k _ 19, OMA.k _ 31, OMA.k _ 61, OMA.k _ 43, OMA.k _ 19, OMA.k _ 13]
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C8501 : ∀ p : ℕ, 8501 ≤ p → p ≤ 9000 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x1; decide; done) | (absurd x0; norm_num; done) | skip
+  exacts [OMA.k _ 13, OMA.k _ 13, OMA.k _ 109, OMA.k _ 13, OMA.k _ 31, OMA.k _ 37, OMA.k _ 13,
+    OMA.k _ 31, OMA.k _ 13, OMA.k _ 19, OMA.k _ 13, OMA.k _ 19, OMA.k _ 13, OMA.k _ 67, OMA.k _ 31,
+    OMA.k _ 13, OMA.k _ 139, OMA.k _ 13, OMA.k _ 19, OMA.k _ 37, OMA.k _ 13, OMA.k _ 31,
+    OMA.k _ 31, OMA.k _ 19, OMA.k _ 127, OMA.k _ 37, OMA.k _ 19, OMA.k _ 31, OMA.k _ 19]
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C9001 : ∀ p : ℕ, 9001 ≤ p → p ≤ 9500 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x0; norm_num; done) | (absurd x1; decide; done) | skip
+  exacts [OMA.k _ 31, OMA.k _ 19, OMA.k _ 13, OMA.k _ 67, OMA.k _ 19, OMA.k _ 37, OMA.k _ 79,
+    OMA.k _ 127, OMA.k _ 31, OMA.k _ 37, OMA.k _ 31, OMA.k _ 19, OMA.k _ 13, OMA.k _ 61,
+    OMA.k _ 13, OMA.k _ 139, OMA.k _ 31, OMA.k _ 19, OMA.k _ 13, OMA.k _ 37, OMA.k _ 13,
+    OMA.k _ 37, OMA.k _ 127, OMA.k _ 13, OMA.k _ 97, OMA.k _ 31, OMA.k _ 13, OMA.k _ 181,
+    OMA.k _ 37, OMA.k _ 13]
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C9501 : ∀ p : ℕ, 9501 ≤ p → p ≤ 10000 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x0; norm_num; done) | (absurd x1; decide; done) | skip
+  exacts [OMA.k _ 43, OMA.k _ 37, OMA.k _ 19, OMA.k _ 37, OMA.k _ 31, OMA.k _ 13, OMA.k _ 157,
+    OMA.k _ 19, OMA.k _ 13, OMA.k _ 331, OMA.k _ 19, OMA.k _ 31, OMA.k _ 61, OMA.k _ 31,
+    OMA.k _ 31, OMA.k _ 79, OMA.k _ 19, OMA.k _ 13, OMA.k _ 43, OMA.k _ 109, OMA.k _ 61,
+    OMA.k _ 13, OMA.k _ 13, OMA.k _ 103, OMA.k _ 73, OMA.k _ 19, OMA.k _ 37, OMA.k _ 43,
+    OMA.k _ 73]
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C10001 : ∀ p : ℕ, 10001 ≤ p → p ≤ 10500 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x0; norm_num; done) | (absurd x1; decide; done) | skip
+  exacts [OMA.k _ 79, OMA.k _ 61, OMA.k _ 79, OMA.k _ 73, OMA.k _ 37, OMA.k _ 13, OMA.k _ 19,
+    OMA.k _ 31, OMA.k _ 13, OMA.k _ 13, OMA.k _ 19, OMA.k _ 43, OMA.k _ 31, OMA.k _ 13, OMA.k _ 13,
+    OMA.k _ 13, OMA.k _ 19, OMA.k _ 79, OMA.k _ 127, OMA.k _ 13, OMA.k _ 19, OMA.k _ 67]
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C10501 : ∀ p : ℕ, 10501 ≤ p → p ≤ 11000 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x0; norm_num; done) | (absurd x1; decide; done) | skip
+  exacts [OMA.k _ 13, OMA.k _ 31, OMA.k _ 19, OMA.k _ 13, OMA.k _ 37, OMA.k _ 19, OMA.k _ 79,
+    OMA.k _ 13, OMA.k _ 19, OMA.k _ 13, OMA.k _ 19, OMA.k _ 13, OMA.k _ 13, OMA.k _ 37, OMA.k _ 13,
+    OMA.k _ 61, OMA.k _ 61, OMA.k _ 109, OMA.k _ 43, OMA.k _ 31, OMA.k _ 13, OMA.k _ 109,
+    OMA.k _ 73, OMA.k _ 19, OMA.k _ 31, OMA.k _ 37, OMA.k _ 37, OMA.k _ 13]
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C11001 : ∀ p : ℕ, 11001 ≤ p → p ≤ 11500 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x0; norm_num; done) | (absurd x1; decide; done) | skip
+  exacts [OMA.k _ 13, OMA.k _ 67, OMA.k _ 19, OMA.k _ 61, OMA.k _ 43, OMA.k _ 139, OMA.k _ 13,
+    OMA.k _ 67, OMA.k _ 13, OMA.k _ 31, OMA.k _ 43, OMA.k _ 19, OMA.k _ 31, OMA.k _ 19, OMA.k _ 19,
+    OMA.k _ 61, OMA.k _ 73, OMA.k _ 67, OMA.k _ 19, OMA.k _ 67, OMA.k _ 13, OMA.k _ 43, OMA.k _ 37,
+    OMA.k _ 13, OMA.k _ 13, OMA.k _ 13]
 set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxHeartbeats 8000000 in
 theorem C11501 : ∀ p : ℕ, 11501 ≤ p → p ≤ 12000 → p.Prime → p % 3 = 1 → 
     ∃ q : ℕ, q ≤ p ∧ 7 < q ∧ q.Prime ∧ q % 3 = 1 ∧ (p * q - 2).Prime := by
   intro p h1 h2 x0 x1
-  interval_cases p <;> first | (norm_num at x0 <;> done) | omega | (refine ⟨13, ?_⟩; norm_num <;> done) | (refine ⟨19, ?_⟩; norm_num <;> done) | (refine ⟨31, ?_⟩; norm_num <;> done) | (refine ⟨37, ?_⟩; norm_num <;> done) | (refine ⟨43, ?_⟩; norm_num <;> done) | (refine ⟨61, ?_⟩; norm_num <;> done) | (refine ⟨79, ?_⟩; norm_num <;> done) | (refine ⟨67, ?_⟩; norm_num <;> done) | (refine ⟨73, ?_⟩; norm_num <;> done) | (refine ⟨109, ?_⟩; norm_num <;> done) | (refine ⟨127, ?_⟩; norm_num <;> done) | (refine ⟨103, ?_⟩; norm_num <;> done) | (refine ⟨181, ?_⟩; norm_num <;> done) | (refine ⟨139, ?_⟩; norm_num <;> done) | (refine ⟨97, ?_⟩; norm_num <;> done) | (refine ⟨157, ?_⟩; norm_num <;> done) | (refine ⟨331, ?_⟩; norm_num <;> done)
+  interval_cases p <;> first | (absurd x0; norm_num; done) | (absurd x1; decide; done) | skip
+  exacts [OMA.k _ 31, OMA.k _ 79, OMA.k _ 19, OMA.k _ 19, OMA.k _ 13, OMA.k _ 19, OMA.k _ 13,
+    OMA.k _ 31, OMA.k _ 13, OMA.k _ 19, OMA.k _ 13, OMA.k _ 13, OMA.k _ 31, OMA.k _ 43, OMA.k _ 13,
+    OMA.k _ 37, OMA.k _ 31, OMA.k _ 31, OMA.k _ 109, OMA.k _ 181, OMA.k _ 13, OMA.k _ 13,
+    OMA.k _ 19, OMA.k _ 13]
 
 end OMA.Sol_mo_315679_R1_H1_R1_H1_R1_H2
 
