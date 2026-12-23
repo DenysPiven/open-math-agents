@@ -10,6 +10,8 @@ absorbs overlaps even when a prefix prime occurs with higher multiplicity.
 open Finset
 private def wt (s : Finset ℕ) := ∑ x ∈ s, x
 private def hits (s : Finset ℕ) (i : ℕ) := ∃ t ⊆ s, wt t = i
+private lemma kk_ {s : Finset ℕ} {i : ℕ} (t : Finset ℕ) (a : t ⊆ s := by decide)
+    (b : wt t = i := by decide) : hits s i := ⟨t,a,b⟩
 private def band (s : Finset ℕ) (a : ℕ) :=
   ∀ i, a ≤ i → i + a ≤ wt s → hits s i
 
@@ -196,126 +198,30 @@ private lemma initial : band start 40 := by
   change i+40 ≤ 199 at hi
   have top : i ≤ 159 := by omega
   interval_cases i
-  · exact ⟨{3,37},by decide,by decide⟩
-  · exact ⟨{41},by decide,by decide⟩
-  · exact ⟨{5,37},by decide,by decide⟩
-  · exact ⟨{43},by decide,by decide⟩
-  · exact ⟨{3,41},by decide,by decide⟩
-  · exact ⟨{45},by decide,by decide⟩
-  · exact ⟨{9,37},by decide,by decide⟩
-  · exact ⟨{1,9,37},by decide,by decide⟩
-  · exact ⟨{5,43},by decide,by decide⟩
-  · exact ⟨{3,9,37},by decide,by decide⟩
-  · exact ⟨{9,41},by decide,by decide⟩
-  · exact ⟨{5,9,37},by decide,by decide⟩
-  · exact ⟨{15,37},by decide,by decide⟩
-  · exact ⟨{1,15,37},by decide,by decide⟩
-  · exact ⟨{9,45},by decide,by decide⟩
-  · exact ⟨{3,15,37},by decide,by decide⟩
-  · exact ⟨{15,41},by decide,by decide⟩
-  · exact ⟨{5,15,37},by decide,by decide⟩
-  · exact ⟨{15,43},by decide,by decide⟩
-  · exact ⟨{3,15,41},by decide,by decide⟩
-  · exact ⟨{15,45},by decide,by decide⟩
-  · exact ⟨{9,15,37},by decide,by decide⟩
-  · exact ⟨{1,9,15,37},by decide,by decide⟩
-  · exact ⟨{5,15,43},by decide,by decide⟩
-  · exact ⟨{3,9,15,37},by decide,by decide⟩
-  · exact ⟨{9,15,41},by decide,by decide⟩
-  · exact ⟨{5,9,15,37},by decide,by decide⟩
-  · exact ⟨{9,15,43},by decide,by decide⟩
-  · exact ⟨{3,9,15,41},by decide,by decide⟩
-  · exact ⟨{9,15,45},by decide,by decide⟩
-  · exact ⟨{5,9,15,41},by decide,by decide⟩
-  · exact ⟨{1,5,9,15,41},by decide,by decide⟩
-  · exact ⟨{5,9,15,43},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,41},by decide,by decide⟩
-  · exact ⟨{5,9,15,45},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,43},by decide,by decide⟩
-  · exact ⟨{1,3,5,9,15,43},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,45},by decide,by decide⟩
-  · exact ⟨{37,41},by decide,by decide⟩
-  · exact ⟨{1,37,41},by decide,by decide⟩
-  · exact ⟨{37,43},by decide,by decide⟩
-  · exact ⟨{3,37,41},by decide,by decide⟩
-  · exact ⟨{37,45},by decide,by decide⟩
-  · exact ⟨{5,37,41},by decide,by decide⟩
-  · exact ⟨{41,43},by decide,by decide⟩
-  · exact ⟨{5,37,43},by decide,by decide⟩
-  · exact ⟨{41,45},by decide,by decide⟩
-  · exact ⟨{9,37,41},by decide,by decide⟩
-  · exact ⟨{43,45},by decide,by decide⟩
-  · exact ⟨{9,37,43},by decide,by decide⟩
-  · exact ⟨{3,9,37,41},by decide,by decide⟩
-  · exact ⟨{9,37,45},by decide,by decide⟩
-  · exact ⟨{5,9,37,41},by decide,by decide⟩
-  · exact ⟨{15,37,41},by decide,by decide⟩
-  · exact ⟨{1,15,37,41},by decide,by decide⟩
-  · exact ⟨{15,37,43},by decide,by decide⟩
-  · exact ⟨{3,15,37,41},by decide,by decide⟩
-  · exact ⟨{15,37,45},by decide,by decide⟩
-  · exact ⟨{5,15,37,41},by decide,by decide⟩
-  · exact ⟨{15,41,43},by decide,by decide⟩
-  · exact ⟨{5,15,37,43},by decide,by decide⟩
-  · exact ⟨{15,41,45},by decide,by decide⟩
-  · exact ⟨{9,15,37,41},by decide,by decide⟩
-  · exact ⟨{15,43,45},by decide,by decide⟩
-  · exact ⟨{9,15,37,43},by decide,by decide⟩
-  · exact ⟨{3,9,15,37,41},by decide,by decide⟩
-  · exact ⟨{9,15,37,45},by decide,by decide⟩
-  · exact ⟨{5,9,15,37,41},by decide,by decide⟩
-  · exact ⟨{9,15,41,43},by decide,by decide⟩
-  · exact ⟨{5,9,15,37,43},by decide,by decide⟩
-  · exact ⟨{9,15,41,45},by decide,by decide⟩
-  · exact ⟨{3,9,15,41,43},by decide,by decide⟩
-  · exact ⟨{9,15,43,45},by decide,by decide⟩
-  · exact ⟨{5,9,15,41,43},by decide,by decide⟩
-  · exact ⟨{1,5,9,15,41,43},by decide,by decide⟩
-  · exact ⟨{5,9,15,41,45},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,41,43},by decide,by decide⟩
-  · exact ⟨{5,9,15,43,45},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,41,45},by decide,by decide⟩
-  · exact ⟨{1,3,5,9,15,41,45},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,43,45},by decide,by decide⟩
-  · exact ⟨{37,41,43},by decide,by decide⟩
-  · exact ⟨{1,37,41,43},by decide,by decide⟩
-  · exact ⟨{37,41,45},by decide,by decide⟩
-  · exact ⟨{3,37,41,43},by decide,by decide⟩
-  · exact ⟨{37,43,45},by decide,by decide⟩
-  · exact ⟨{5,37,41,43},by decide,by decide⟩
-  · exact ⟨{1,5,37,41,43},by decide,by decide⟩
-  · exact ⟨{5,37,41,45},by decide,by decide⟩
-  · exact ⟨{41,43,45},by decide,by decide⟩
-  · exact ⟨{9,37,41,43},by decide,by decide⟩
-  · exact ⟨{1,9,37,41,43},by decide,by decide⟩
-  · exact ⟨{9,37,41,45},by decide,by decide⟩
-  · exact ⟨{3,9,37,41,43},by decide,by decide⟩
-  · exact ⟨{9,37,43,45},by decide,by decide⟩
-  · exact ⟨{5,9,37,41,43},by decide,by decide⟩
-  · exact ⟨{15,37,41,43},by decide,by decide⟩
-  · exact ⟨{1,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{15,37,41,45},by decide,by decide⟩
-  · exact ⟨{3,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{15,37,43,45},by decide,by decide⟩
-  · exact ⟨{5,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{1,5,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{5,15,37,41,45},by decide,by decide⟩
-  · exact ⟨{15,41,43,45},by decide,by decide⟩
-  · exact ⟨{9,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{1,9,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{9,15,37,41,45},by decide,by decide⟩
-  · exact ⟨{3,9,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{9,15,37,43,45},by decide,by decide⟩
-  · exact ⟨{5,9,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{1,5,9,15,37,41,43},by decide,by decide⟩
-  · exact ⟨{5,9,15,37,41,45},by decide,by decide⟩
-  · exact ⟨{9,15,41,43,45},by decide,by decide⟩
-  · exact ⟨{5,9,15,37,43,45},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,37,41,45},by decide,by decide⟩
-  · exact ⟨{3,9,15,41,43,45},by decide,by decide⟩
-  · exact ⟨{3,5,9,15,37,43,45},by decide,by decide⟩
-  · exact ⟨{5,9,15,41,43,45},by decide,by decide⟩
-  · exact ⟨{1,5,9,15,41,43,45},by decide,by decide⟩
+  exacts [kk_ {3,37},kk_ {41},kk_ {5,37},kk_ {43},kk_ {3,41},kk_ {45},kk_ {9,37},kk_ {1,9,37},
+    kk_ {5,43},kk_ {3,9,37},kk_ {9,41},kk_ {5,9,37},kk_ {15,37},kk_ {1,15,37},kk_ {9,45},
+    kk_ {3,15,37},kk_ {15,41},kk_ {5,15,37},kk_ {15,43},kk_ {3,15,41},kk_ {15,45},kk_ {9,15,37},
+    kk_ {1,9,15,37},kk_ {5,15,43},kk_ {3,9,15,37},kk_ {9,15,41},kk_ {5,9,15,37},kk_ {9,15,43},
+    kk_ {3,9,15,41},kk_ {9,15,45},kk_ {5,9,15,41},kk_ {1,5,9,15,41},kk_ {5,9,15,43},
+    kk_ {3,5,9,15,41},kk_ {5,9,15,45},kk_ {3,5,9,15,43},kk_ {1,3,5,9,15,43},kk_ {3,5,9,15,45},
+    kk_ {37,41},kk_ {1,37,41},kk_ {37,43},kk_ {3,37,41},kk_ {37,45},kk_ {5,37,41},kk_ {41,43},
+    kk_ {5,37,43},kk_ {41,45},kk_ {9,37,41},kk_ {43,45},kk_ {9,37,43},kk_ {3,9,37,41},
+    kk_ {9,37,45},kk_ {5,9,37,41},kk_ {15,37,41},kk_ {1,15,37,41},kk_ {15,37,43},kk_ {3,15,37,41},
+    kk_ {15,37,45},kk_ {5,15,37,41},kk_ {15,41,43},kk_ {5,15,37,43},kk_ {15,41,45},
+    kk_ {9,15,37,41},kk_ {15,43,45},kk_ {9,15,37,43},kk_ {3,9,15,37,41},kk_ {9,15,37,45},
+    kk_ {5,9,15,37,41},kk_ {9,15,41,43},kk_ {5,9,15,37,43},kk_ {9,15,41,45},kk_ {3,9,15,41,43},
+    kk_ {9,15,43,45},kk_ {5,9,15,41,43},kk_ {1,5,9,15,41,43},kk_ {5,9,15,41,45},
+    kk_ {3,5,9,15,41,43},kk_ {5,9,15,43,45},kk_ {3,5,9,15,41,45},kk_ {1,3,5,9,15,41,45},
+    kk_ {3,5,9,15,43,45},kk_ {37,41,43},kk_ {1,37,41,43},kk_ {37,41,45},kk_ {3,37,41,43},
+    kk_ {37,43,45},kk_ {5,37,41,43},kk_ {1,5,37,41,43},kk_ {5,37,41,45},kk_ {41,43,45},
+    kk_ {9,37,41,43},kk_ {1,9,37,41,43},kk_ {9,37,41,45},kk_ {3,9,37,41,43},kk_ {9,37,43,45},
+    kk_ {5,9,37,41,43},kk_ {15,37,41,43},kk_ {1,15,37,41,43},kk_ {15,37,41,45},
+    kk_ {3,15,37,41,43},kk_ {15,37,43,45},kk_ {5,15,37,41,43},kk_ {1,5,15,37,41,43},
+    kk_ {5,15,37,41,45},kk_ {15,41,43,45},kk_ {9,15,37,41,43},kk_ {1,9,15,37,41,43},
+    kk_ {9,15,37,41,45},kk_ {3,9,15,37,41,43},kk_ {9,15,37,43,45},kk_ {5,9,15,37,41,43},
+    kk_ {1,5,9,15,37,41,43},kk_ {5,9,15,37,41,45},kk_ {9,15,41,43,45},kk_ {5,9,15,37,43,45},
+    kk_ {3,5,9,15,37,41,45},kk_ {3,9,15,41,43,45},kk_ {3,5,9,15,37,43,45},kk_ {5,9,15,41,43,45},
+    kk_ {1,5,9,15,41,43,45}]
 
 private def divisorsList : List ℕ := [1, 3, 5, 9, 15, 37, 41, 43, 45, 47, 53, 111, 123, 129, 141, 159, 185, 205, 215, 235, 265, 333, 369, 387, 423, 477, 555, 615, 645, 705, 795, 1517, 1591, 1665, 1739, 1763, 1845, 1927, 1935, 1961, 2021, 2115, 2173, 2279, 2385, 2491, 4551, 4773, 5217, 5289, 5781, 5883, 6063, 6519, 6837, 7473, 7585, 7955, 8695, 8815, 9635, 9805, 10105, 10865, 11395, 12455, 13653, 14319, 15651, 15867, 17343, 17649, 18189, 19557, 20511, 22419, 22755, 23865, 26085, 26445, 28905, 29415, 30315, 32595, 34185, 37365, 65231, 68265, 71299, 71595, 74777, 78255, 79335, 80401, 82861, 84323, 86715, 88245, 90945, 92167, 93439, 97785, 102131, 102555, 107113, 112095, 195693, 213897, 224331, 241203, 248583, 252969, 276501, 280317, 306393, 321339, 326155, 356495, 373885, 402005, 414305, 421615, 460835, 467195, 510655, 535565, 587079, 641691, 672993, 723609, 745749, 758907, 829503, 840951, 919179, 964017, 978465, 1069485, 1121655, 1206015, 1242915, 1264845, 1382505, 1401585, 1531965, 1606695, 2935395, 3065857, 3208455, 3364965, 3457243, 3618045, 3728745, 3778847, 3794535, 3963181, 4147515, 4204755, 4391633, 4595895, 4820085, 9197571, 10371729, 11336541, 11889543, 13174899, 15329285, 17286215, 18894235, 19815905, 21958165, 27592713, 31115187, 34009623, 35668629, 39524697, 45987855, 51858645, 56682705, 59447715, 65874495, 137963565, 155575935, 162490421, 170048115, 178343145, 197623485, 487471263, 812452105, 1462413789, 2437356315]
 set_option maxRecDepth 6000 in
@@ -573,8 +479,4 @@ theorem OMA.solution : OMA.R_Erdos470_erdos_470_variants_odd_weird_10_pow_21_R1_
     omega
   have cases : E = 6 ∨ E = 12 ∨ E = 18 ∨ E = 24 ∨ E = 30 := by omega
   rcases cases with rfl|rfl|rfl|rfl|rfl
-  · exact ⟨{1,5},by decide,by decide⟩
-  · exact ⟨{3,9},by decide,by decide⟩
-  · exact ⟨{3,15},by decide,by decide⟩
-  · exact ⟨{9,15},by decide,by decide⟩
-  · exact ⟨{1,5,9,15},by decide,by decide⟩
+  exacts [kk_ {1,5},kk_ {3,9},kk_ {3,15},kk_ {9,15},kk_ {1,5,9,15}]
