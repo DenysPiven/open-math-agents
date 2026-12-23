@@ -9,6 +9,8 @@ divisor sum forces a congruence. The size bound limits the free exponents.
 open Finset
 private def wt (s : Finset ℕ) := ∑ x ∈ s, x
 private def hits (s : Finset ℕ) (i : ℕ) := ∃ t ⊆ s, wt t = i
+private lemma kk_ {s : Finset ℕ} {i : ℕ} (t : Finset ℕ) (a : t ⊆ s := by decide)
+    (b : wt t = i := by decide) : hits s i := ⟨t,a,b⟩
 private def band (s : Finset ℕ) (a : ℕ) :=
   ∀ i, a ≤ i → i + a ≤ wt s → hits s i
 
@@ -251,63 +253,16 @@ private lemma first : band seed 27 := by
   change i+27 ≤ 110 at hi
   have top : i ≤ 83 := by omega
   interval_cases i
-  · exact ⟨{27},by decide,by decide⟩
-  · exact ⟨{7,21},by decide,by decide⟩
-  · exact ⟨{1,7,21},by decide,by decide⟩
-  · exact ⟨{9,21},by decide,by decide⟩
-  · exact ⟨{31},by decide,by decide⟩
-  · exact ⟨{11,21},by decide,by decide⟩
-  · exact ⟨{3,9,21},by decide,by decide⟩
-  · exact ⟨{7,27},by decide,by decide⟩
-  · exact ⟨{3,11,21},by decide,by decide⟩
-  · exact ⟨{9,27},by decide,by decide⟩
-  · exact ⟨{7,9,21},by decide,by decide⟩
-  · exact ⟨{11,27},by decide,by decide⟩
-  · exact ⟨{7,11,21},by decide,by decide⟩
-  · exact ⟨{9,31},by decide,by decide⟩
-  · exact ⟨{9,11,21},by decide,by decide⟩
-  · exact ⟨{11,31},by decide,by decide⟩
-  · exact ⟨{7,9,27},by decide,by decide⟩
-  · exact ⟨{3,9,11,21},by decide,by decide⟩
-  · exact ⟨{7,11,27},by decide,by decide⟩
-  · exact ⟨{3,7,9,27},by decide,by decide⟩
-  · exact ⟨{9,11,27},by decide,by decide⟩
-  · exact ⟨{21,27},by decide,by decide⟩
-  · exact ⟨{1,21,27},by decide,by decide⟩
-  · exact ⟨{3,9,11,27},by decide,by decide⟩
-  · exact ⟨{3,21,27},by decide,by decide⟩
-  · exact ⟨{21,31},by decide,by decide⟩
-  · exact ⟨{1,21,31},by decide,by decide⟩
-  · exact ⟨{7,9,11,27},by decide,by decide⟩
-  · exact ⟨{7,21,27},by decide,by decide⟩
-  · exact ⟨{1,7,21,27},by decide,by decide⟩
-  · exact ⟨{9,21,27},by decide,by decide⟩
-  · exact ⟨{27,31},by decide,by decide⟩
-  · exact ⟨{11,21,27},by decide,by decide⟩
-  · exact ⟨{3,9,21,27},by decide,by decide⟩
-  · exact ⟨{9,21,31},by decide,by decide⟩
-  · exact ⟨{3,11,21,27},by decide,by decide⟩
-  · exact ⟨{11,21,31},by decide,by decide⟩
-  · exact ⟨{7,9,21,27},by decide,by decide⟩
-  · exact ⟨{7,27,31},by decide,by decide⟩
-  · exact ⟨{7,11,21,27},by decide,by decide⟩
-  · exact ⟨{9,27,31},by decide,by decide⟩
-  · exact ⟨{9,11,21,27},by decide,by decide⟩
-  · exact ⟨{11,27,31},by decide,by decide⟩
-  · exact ⟨{7,11,21,31},by decide,by decide⟩
-  · exact ⟨{3,9,11,21,27},by decide,by decide⟩
-  · exact ⟨{9,11,21,31},by decide,by decide⟩
-  · exact ⟨{3,7,11,21,31},by decide,by decide⟩
-  · exact ⟨{7,9,27,31},by decide,by decide⟩
-  · exact ⟨{7,9,11,21,27},by decide,by decide⟩
-  · exact ⟨{7,11,27,31},by decide,by decide⟩
-  · exact ⟨{3,7,9,27,31},by decide,by decide⟩
-  · exact ⟨{9,11,27,31},by decide,by decide⟩
-  · exact ⟨{21,27,31},by decide,by decide⟩
-  · exact ⟨{1,21,27,31},by decide,by decide⟩
-  · exact ⟨{3,9,11,27,31},by decide,by decide⟩
-  · exact ⟨{3,21,27,31},by decide,by decide⟩
-  · exact ⟨{1,3,21,27,31},by decide,by decide⟩
+  exacts [kk_ {27},kk_ {7,21},kk_ {1,7,21},kk_ {9,21},kk_ {31},kk_ {11,21},kk_ {3,9,21},
+    kk_ {7,27},kk_ {3,11,21},kk_ {9,27},kk_ {7,9,21},kk_ {11,27},kk_ {7,11,21},kk_ {9,31},
+    kk_ {9,11,21},kk_ {11,31},kk_ {7,9,27},kk_ {3,9,11,21},kk_ {7,11,27},kk_ {3,7,9,27},
+    kk_ {9,11,27},kk_ {21,27},kk_ {1,21,27},kk_ {3,9,11,27},kk_ {3,21,27},kk_ {21,31},
+    kk_ {1,21,31},kk_ {7,9,11,27},kk_ {7,21,27},kk_ {1,7,21,27},kk_ {9,21,27},kk_ {27,31},
+    kk_ {11,21,27},kk_ {3,9,21,27},kk_ {9,21,31},kk_ {3,11,21,27},kk_ {11,21,31},kk_ {7,9,21,27},
+    kk_ {7,27,31},kk_ {7,11,21,27},kk_ {9,27,31},kk_ {9,11,21,27},kk_ {11,27,31},kk_ {7,11,21,31},
+    kk_ {3,9,11,21,27},kk_ {9,11,21,31},kk_ {3,7,11,21,31},kk_ {7,9,27,31},kk_ {7,9,11,21,27},
+    kk_ {7,11,27,31},kk_ {3,7,9,27,31},kk_ {9,11,27,31},kk_ {21,27,31},kk_ {1,21,27,31},
+    kk_ {3,9,11,27,31},kk_ {3,21,27,31},kk_ {1,3,21,27,31}]
 
 private def start : Finset ℕ := insert 81 (insert 77 (insert 63 (insert 59 (insert 33 (seed)))))
 private lemma init : band start 27 := by
@@ -582,31 +537,31 @@ private lemma solve {a b c : ℕ} {p0 p1 p2 p3 a0 a1 a2 a3 : ℕ}
   by_cases ne : ¬ (E = 2 ∨ E = 5 ∨ E = 6 ∨ E = 26)
   · clear * - E pos lo ne
     interval_cases E
-    · exact ⟨{1},by decide,by decide⟩
+    · exact kk_ {1}
     · omega
-    · exact ⟨{3},by decide,by decide⟩
-    · exact ⟨{1,3},by decide,by decide⟩
+    · exact kk_ {3}
+    · exact kk_ {1,3}
     · omega
     · omega
-    · exact ⟨{7},by decide,by decide⟩
-    · exact ⟨{1,7},by decide,by decide⟩
-    · exact ⟨{9},by decide,by decide⟩
-    · exact ⟨{3,7},by decide,by decide⟩
-    · exact ⟨{11},by decide,by decide⟩
-    · exact ⟨{3,9},by decide,by decide⟩
-    · exact ⟨{1,3,9},by decide,by decide⟩
-    · exact ⟨{3,11},by decide,by decide⟩
-    · exact ⟨{1,3,11},by decide,by decide⟩
-    · exact ⟨{7,9},by decide,by decide⟩
-    · exact ⟨{1,7,9},by decide,by decide⟩
-    · exact ⟨{7,11},by decide,by decide⟩
-    · exact ⟨{3,7,9},by decide,by decide⟩
-    · exact ⟨{9,11},by decide,by decide⟩
-    · exact ⟨{21},by decide,by decide⟩
-    · exact ⟨{1,21},by decide,by decide⟩
-    · exact ⟨{3,9,11},by decide,by decide⟩
-    · exact ⟨{3,21},by decide,by decide⟩
-    · exact ⟨{1,3,21},by decide,by decide⟩
+    · exact kk_ {7}
+    · exact kk_ {1,7}
+    · exact kk_ {9}
+    · exact kk_ {3,7}
+    · exact kk_ {11}
+    · exact kk_ {3,9}
+    · exact kk_ {1,3,9}
+    · exact kk_ {3,11}
+    · exact kk_ {1,3,11}
+    · exact kk_ {7,9}
+    · exact kk_ {1,7,9}
+    · exact kk_ {7,11}
+    · exact kk_ {3,7,9}
+    · exact kk_ {9,11}
+    · exact kk_ {21}
+    · exact kk_ {1,21}
+    · exact kk_ {3,9,11}
+    · exact kk_ {3,21}
+    · exact kk_ {1,3,21}
     · omega
   have eq : E = 2 ∨ E = 5 ∨ E = 6 ∨ E = 26 := not_not.mp ne
   exfalso
